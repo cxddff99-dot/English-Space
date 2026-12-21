@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f3ee"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="English Space"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-180.png"><title>English Space — личный кабинет английского</title>
+<meta name="theme-color" content="#faf7f1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="English Space"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-180.png"><title>English Space — личный кабинет английского</title>
 <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body><div class="app">
@@ -13,8 +13,8 @@
 <button data-page="practice"><span class="ico">✎</span>Тренировка</button>
 <button data-page="progress"><span class="ico">↗</span>Прогресс</button>
 </nav></div></aside>
-<main><div id="planBar" class="card" hidden></div><div class="top"><span>Твоё пространство английского</span><span class="topright"><span id="date"></span><button class="theme" id="theme">◐</button></span></div>
-<section class="section active" id="page-home"><h1 id="hello">Hello, Sergey!</h1>
+<main><div id="planBar" class="card" hidden></div><div class="top"><span>Твоё пространство английского</span><span class="topright"><span id="date"></span><button class="theme" id="theme" aria-label="Сменить тему">◐</button></span></div>
+<section class="section active" id="page-home"><div class="welcome"><h1 id="hello">Hello, Sergey!</h1><div class="book-art" aria-hidden="true"><i></i><b></b><span>✦</span></div></div>
 <div class="stats"><div class="stat"><strong id="sUnits">24</strong><span class="muted">пройдено юнитов</span></div><div class="stat"><strong id="sWords">0</strong><span class="muted">слов в словаре</span></div><div class="stat"><strong id="sDue">0</strong><span class="muted">слов к повторению</span></div><div class="stat"><strong id="sAccuracy">—</strong><span class="muted">точность тестов</span></div></div>
 <div class="grid"><div class="card"><h2>Продолжить курс</h2><p class="muted">Грамматика · Cambridge Essential Grammar in Use</p><div class="barrow" style="margin-top:20px"><span>Прогресс трекера</span><b id="coursePct">0%</b></div><div class="progress"><span id="courseBar"></span></div><p class="note" id="nextUnit" style="margin:15px 0"></p><button class="primary" data-goto="course">Открыть курс</button></div>
 <div class="card"><h2>План на сегодня</h2><div id="daily" style="margin-top:12px"></div></div></div>
@@ -34,7 +34,7 @@
 <div class="stats"><div class="stat"><strong id="pUnits">0</strong><span class="muted">юнитов</span></div><div class="stat"><strong id="pWords">0</strong><span class="muted">слов</span></div><div class="stat"><strong id="pAnswers">0</strong><span class="muted">ответов</span></div><div class="stat"><strong id="pAccuracy">—</strong><span class="muted">точность</span></div></div>
 <div class="card"><h2>Твоя траектория</h2><p class="muted">A0 → A1 → A2 → B1</p><div id="levels" style="margin-top:16px"></div><p class="note">Проценты уровней — ориентировочные ориентиры по твоему трекеру, а не официальная оценка CEFR.</p></div>
 <div class="card"><h2>Имя в приветствии</h2><form id="names" class="row"><input class="field" id="username" maxlength="32" required aria-label="Имя"><button class="secondary">Сохранить</button></form></div><div class="card"><h2>Резервная копия</h2><p class="note">Данные хранятся локально в браузере на этом устройстве. Экспортируй резервную копию перед переносом или очисткой данных браузера.</p><div class="row wrap"><button class="primary" id="export">Экспортировать данные</button><button class="secondary" id="import">Импортировать</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="note" style="margin-top:12px">Для переноса на другое устройство: экспортируй файл здесь, открой приложение там и импортируй его.</p></div>
-</section><footer>English Space · Личное учебное пространство · Версия 1.7 · индивидуальная практика</footer>
+</section><footer>English Space · Личное учебное пространство · Версия 1.8 · индивидуальная практика</footer>
 </main></div>
 <nav class="mobile"><button class="active" data-page="home"><span>⌂</span>Главная</button><button data-page="course"><span>▤</span>Курс</button><button data-page="vocab"><span>▣</span>Слова</button><button data-page="practice"><span>✎</span>Тест</button><button data-page="progress"><span>↗</span>Прогресс</button></nav>
 <script src="./data/lessons/units.js" defer></script>

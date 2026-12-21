@@ -42,3 +42,46 @@ main{min-width:0}#page-home h1,#page-course h1{margin-bottom:24px;overflow-wrap:
 .unit-mark{font-size:12px;padding:8px}.taskLink{background:none;border:0;text-align:left;flex:1;padding:6px 0}.done .taskLink{text-decoration:line-through;color:var(--muted)}
 body.dark .primary{color:#20231f}.is-correct>b{color:#397347}body.dark .is-correct>b{color:#a7d6a0}
 @media(max-width:500px){.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-course .card{padding:12px}#unitLesson .barrow{flex-wrap:wrap}#unitTitle{overflow-wrap:anywhere}}
+
+/* Ink, paper and apricot */
+:root {
+  --bg:#faf7f1; --paper:#fffdfa; --ink:#201c31; --muted:#655e6a;
+  --line:#b8afba; --soft:#f0ebed; --green:#493752; --green2:#ffdfbf;
+  --red:#9f353e; --blue:#eeeaf3; --shadow:none;
+  font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body.dark {
+  --bg:#1a1725; --paper:#252132; --ink:#fff8ee; --muted:#cbc1ce;
+  --line:#686073; --soft:#322c40; --green:#ffc293; --green2:#49374a;
+  --blue:#353045; --shadow:none;
+}
+main {align-self:start;margin:0 auto}
+aside {background:#201c31;color:#fff8ef}
+.logo span {color:#ffbf91}
+aside .eyebrow,aside .nav button {color:#d8d1dc}
+aside .nav button.active,aside .nav button:hover {background:#ffbf91;color:#211d30;border-radius:22px}
+h1,h2,h3,.stat strong,.flash .word,.flash .translation {
+  font-family:inherit;font-weight:750;letter-spacing:-.04em;
+}
+.welcome {background:#211c32;color:#fff9f0;padding:clamp(20px,4vw,48px);border-radius:29px 29px 64px 29px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;overflow:hidden}
+#page-home .welcome h1 {margin:0;min-width:0}
+.book-art {position:relative;width:132px;height:99px;flex:none;transform:rotate(-9deg)}
+.book-art i,.book-art b {position:absolute;width:55px;height:66px;bottom:7px;border:3px solid #211c32;background:repeating-linear-gradient(0deg,#ffefd8 0 11px,#a18e85 12px,#ffefd8 13px);border-radius:8px 13px 3px 4px;box-shadow:0 4px #ffbd89}
+.book-art i {left:6px;transform:skewY(13deg)}
+.book-art b {left:60px;transform:skewY(-13deg);border-radius:13px 8px 4px 3px}
+.book-art span {position:absolute;right:4px;top:-16px;color:#ffbd89;font-size:34px}
+.card,.stat,.unit-tile {border:1px solid var(--line);border-radius:18px}
+.stat {background:var(--paper)}.stat:first-child {background:#ffdfbf;color:#241e32}.stat:first-child .muted {color:#574452}
+.primary,body.dark .primary {background:#ffbf91;color:#211c32;border:1px solid #483848;border-radius:30px;font-weight:700}
+.secondary,.theme,.pill {border-radius:24px}
+.pill.active {background:var(--ink);color:var(--paper)}
+.unit-tile.done {border-color:var(--green);background:var(--green2)}
+.progress {height:9px}.progress span {background:var(--green)}
+.flash {background:var(--green2);color:var(--ink);border-color:var(--line)}
+.flash .hint {color:var(--muted)}
+body.dark .field {background:var(--paper)}
+.option.correct,.option.wrong {color:#211c32}
+.mobile,body.dark .mobile {background:#211c32}
+.mobile button {color:#d6cddd}.mobile button.active {color:#ffc49a}
+:focus-visible,.field:focus-visible {outline:3px solid #a15d31;outline-offset:2px}
+@media(max-width:500px){.welcome{padding:21px 16px;border-radius:20px 20px 40px 20px}.book-art{zoom:.68}.welcome h1{font-size:30px}}
