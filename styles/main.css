@@ -85,3 +85,55 @@ body.dark .field {background:var(--paper)}
 .mobile button {color:#d6cddd}.mobile button.active {color:#ffc49a}
 :focus-visible,.field:focus-visible {outline:3px solid #a15d31;outline-offset:2px}
 @media(max-width:500px){.welcome{padding:21px 16px;border-radius:20px 20px 40px 20px}.book-art{zoom:.68}.welcome h1{font-size:30px}}
+
+/* Graphite notebook */
+:root {
+  --bg:#f4f1e9; --paper:#fffdf6; --ink:#2e2c29; --muted:#635f58;
+  --line:#bbb6a9; --soft:#eeeae0; --green:#423e37; --green2:#e8e4d8;
+  --blue:#ebe7de; --red:#963e32; --accent:#f2bb7d;
+}
+body.dark {
+  --bg:#232321; --paper:#2e2e2b; --ink:#f5f1e6; --muted:#c5c1b6;
+  --line:#706d62; --soft:#383833; --green:#e3ddcf; --green2:#41413a;
+  --blue:#34342f; --accent:#e7ad70;
+}
+body,.card,.primary,.lesson {background-image:url('../art/paper.png')}
+.app {display:block;max-width:1020px}
+main {padding:0 clamp(16px,4vw,48px) 60px}
+.mast {display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:3px double var(--ink);margin-bottom:28px}
+.mast .logo {margin-right:auto;white-space:nowrap;color:var(--ink)}
+.mast .logo span {color:var(--muted)}
+.mast nav {display:flex;gap:4px}
+.mast nav button,.tools button {background:none;border:0;padding:9px 13px;color:var(--muted);font-weight:600}
+.mast nav button.active {color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-style:wavy}
+.courseHead {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 3% 15px}
+.courseHead img {width:clamp(100px,24vw,215px);height:auto}
+body.dark .courseHead img {filter:invert(.88) grayscale(.85)}
+.courseHead small,#courseProgress {color:var(--muted);font-size:13px}
+h1,h2,h3,#unitTitle {font-family:Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-.035em}
+#page-course .courseHead h1 {margin:4px 0 8px;font-size:clamp(32px,5vw,58px)}
+#page-course>.card {background:transparent;border:0;padding:0}
+#switcher,.unit-tile,.card,.field,.choice-option,.primary,.secondary,.flash {
+ border-radius:10px 6px 12px 5px / 6px 11px 5px 12px;
+}
+#switcher {background:var(--ink);color:var(--paper);padding:13px 18px;font-weight:650}
+#unitLesson {padding:clamp(16px,3vw,34px);border:1px solid var(--ink);box-shadow:2px 3px 0 var(--line)}
+#unitTheory,#unitExercises {background:transparent;padding:0}
+#unitTheory .theory-block {border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:12px 0;background:transparent}
+#unitTheory p,#unitTheory li {max-width:76ch}
+.example {background:var(--soft);border-color:var(--ink)}
+.jump,.tools button {color:var(--ink);text-underline-offset:4px;white-space:nowrap}
+.tools button {text-decoration:underline;padding-left:0;margin-right:10px}
+.primary,body.dark .primary,summary {background-color:var(--accent);color:#292620;font-weight:700}
+summary {width:fit-content;padding:11px 18px;border:1px solid #494438;border-radius:8px 4px;cursor:pointer}
+details[open] summary {margin-bottom:18px}
+.unit-tile.done {border-color:var(--line)}
+.unit-tile small {color:var(--muted)}
+#review .flash {background:var(--soft);color:var(--ink)}
+@media(max-width:500px){
+ .mast {gap:4px;padding:12px 0;margin-bottom:16px}
+ .mast .logo {font-size:23px}
+ .mast nav button {padding:10px 8px}
+ .courseHead {padding:0 0 12px}
+ #page-course>.card {padding:0}
+}

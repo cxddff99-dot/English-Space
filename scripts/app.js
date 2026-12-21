@@ -20,12 +20,11 @@ try{data=JSON.parse(localStorage.getItem(KEY))}catch{}
 data=restoreData(data);
 
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Не удалось сохранить данные. Возможно, хранилище браузера заполнено. Экспортируй резервную копию.')}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
-function goto(p){$('planBar').hidden=true;if(p==='practice'&&bulkSession?.questions.length===3)makeBulkSet();document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'})}
+function goto(p){if(p==='practice'&&bulkSession?.questions.length===3)makeBulkSet();document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.goto)));
 let filter='all';
 
-function renderUnits(){let list=allUnits.filter(u=>filter==='all'||(filter==='done'?data.units.includes(u.n):!data.units.includes(u.n)));$('unitGrid').innerHTML=list.map(u=>`<div class="unit-tile ${data.units.includes(u.n)?'done':''}"><button class="unit-open" data-open-unit="${u.n}" title="${esc(u.title)}" aria-label="Unit ${u.n}: ${esc(u.title)}"><b>${u.n}</b><br><span class="topic">${esc(u.title)}</span></button><button class="unit-mark" data-mark-unit="${u.n}" title="Отметить как пройденный">${data.units.includes(u.n)?'✓ Пройден':'○ Отметить'}</button></div>`).join('');$('unitCount').textContent=data.units.length+' / 115';let pct=Math.round(data.units.length/115*100),next=allUnits.find(u=>!data.units.includes(u.n));$('coursePct').textContent=pct+'%';$('courseBar').style.width=pct+'%';$('nextUnit').textContent=next?`Следующий непройденный юнит: Unit ${next.n} — ${next.title}.`:'Все юниты отмечены!';$('sUnits').textContent=data.units.length;$('pUnits').textContent=data.units.length}
+function renderUnits(){let list=allUnits.filter(u=>filter==='all'||(filter==='done'?data.units.includes(u.n):!data.units.includes(u.n)));$('unitGrid').innerHTML=list.map(u=>`<div class="unit-tile ${data.units.includes(u.n)?'done':''}"><button class="unit-open" data-open-unit="${u.n}" title="${esc(u.title)}" aria-label="Unit ${u.n}: ${esc(u.title)}"><b>${u.n}</b><br><span class="topic">${esc(u.title)}</span></button><small>${data.units.includes(u.n)?'✓ Пройден':''}</small></div>`).join('');$('unitCount').textContent=data.units.length+' / 115';$('courseProgress').textContent='Пройдено '+data.units.length+' из '+allUnits.length;$('pUnits').textContent=data.units.length}
 
 let unitSession=null,bulkSession=null;
 function sentenceFor(item){return item.pre+item.correct+item.post;}
@@ -36,7 +35,7 @@ function theoryMistakes(u){
 function fold(closed){
  const b=$('switcher'),u=allUnits[+$('unitLesson').dataset.unit-1];
  b.hidden=!u;$('catalog').hidden=closed;
- if(u){b.textContent='Unit '+u.n+' · '+u.title+(closed?'  ▾':'  ▴');b.setAttribute('aria-expanded',String(!closed));b.scrollIntoView({block:'start'});}
+ if(u){b.textContent='Unit '+u.n+' · '+u.title+(closed?'  ▾':'  ▴');b.setAttribute('aria-expanded',String(!closed));}
 }
 $('switcher').addEventListener('click',()=>fold(!$('catalog').hidden));
 function openUnit(n){
@@ -61,21 +60,28 @@ function openUnit(n){
     '<button class="primary" id="submitUnitExercises">Проверить все задания</button><div class="lesson" id="unitAssessment" hidden aria-live="polite"></div>';
   $('unitLesson').dataset.unit=n;$('unitFeedback').textContent='';
   $('completeUnit').textContent=data.units.includes(n)?'✓ Юнит пройден':'Отметить юнит пройденным';
-  fold(true);
+  data.lastUnit=n;persist();$('completeUnit').hidden=true;fold(true);
 }
 $('unitGrid').addEventListener('click',e=>{
-  let open=e.target.closest('[data-open-unit]'),mark=e.target.closest('[data-mark-unit]');
-  if(open){openUnit(+open.dataset.openUnit);return}
-  if(mark){let n=+mark.dataset.markUnit;data.units.includes(n)?data.units=data.units.filter(x=>x!==n):data.units.push(n);persist();renderUnits();renderStats();if(+$('unitLesson').dataset.unit===n)$('completeUnit').textContent=data.units.includes(n)?'✓ Юнит пройден':'Отметить юнит пройденным';}
+  const tile=e.target.closest('[data-open-unit]');
+  if(tile)openUnit(Number(tile.dataset.openUnit));
 });
-$('closeUnit').addEventListener('click',()=>{$('unitLesson').hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;$('unitGrid').scrollIntoView()});
-$('unitExercises').addEventListener('click',e=>{if(e.target.id==='submitUnitExercises'&&unitSession)evaluateSet(unitSession,'uq','unitAssessment')});
-$('completeUnit').addEventListener('click',()=>{
-  let n=+$('unitLesson').dataset.unit;
+$('unitExercises').addEventListener('input',()=>{$('completeUnit').hidden=true});
+$('unitExercises').addEventListener('click',e=>{
+  if(e.target.id!=='submitUnitExercises')return;
+  evaluateSet(unitSession,'uq','unitAssessment');
+  if(unitSession.right!==unitSession.questions.length)return;
+  const n=Number($('unitLesson').dataset.unit);
   if(!data.units.includes(n))data.units.push(n);
-  persist();renderUnits();renderStats();$('unitFeedback').textContent='Юнит отмечен как пройденный.';$('completeUnit').textContent='✓ Юнит пройден';
+  persist();renderUnits();
+  $('completeUnit').textContent=n<allUnits.length?'Следующий юнит →':'К каталогу';
+  $('completeUnit').hidden=false;
 });
-
+$('completeUnit').addEventListener('click',()=>{
+  const n=Number($('unitLesson').dataset.unit);
+  if(n<allUnits.length)openUnit(n+1);else fold(false);
+  $('switcher').scrollIntoView({block:'start'});
+});
 $('unitFilters').addEventListener('click',e=>{if(!e.target.dataset.filter)return;filter=e.target.dataset.filter;document.querySelectorAll('#unitFilters .pill').forEach(x=>x.classList.toggle('active',x===e.target));renderUnits()});
 let wi=0,flipped=false;
 function dueWords(){let now=Date.now();return data.words.filter(w=>!w.due||w.due<=now)}
@@ -85,7 +91,7 @@ function flip(){if(!currentWord())return;flipped=!flipped;renderCard()}$('flash'
 function rateWord(known){let w=currentWord();if(!w)return;if(known){w.interval=w.interval?Math.min(30,w.interval*2):1;w.due=Date.now()+w.interval*86400000}else{w.interval=0;w.due=Date.now()+10*60*1000}w.seen=(w.seen||0)+1;wi=0;flipped=false;persist();renderCard();renderStats()}
 $('known').addEventListener('click',()=>rateWord(true));$('again').addEventListener('click',()=>rateWord(false));$('shuffle').addEventListener('click',()=>{data.words.sort(()=>Math.random()-.5);wi=0;flipped=false;renderCard()});
 $('wordForm').addEventListener('submit',e=>{e.preventDefault();let en=$('en').value.trim(),ru=$('ru').value.trim();if(en&&ru){data.words.push({id:Date.now(),en,ru,custom:true,due:0,interval:0,seen:0});$('en').value='';$('ru').value='';persist();render()}});$('customWords').addEventListener('click',e=>{let b=e.target.closest('[data-delword]');if(b){data.words.splice(+b.dataset.delword,1);persist();render()}});
-function renderWordsList(){$('customWords').innerHTML=data.words.map((w,i)=>w.custom?`<div class="task"><span style="flex:1"><b>${esc(w.en)}</b> — ${esc(w.ru)}</span><button class="secondary" data-delword="${i}">Удалить</button></div>`:'').join('')||'<div class="empty">Добавленные тобой слова появятся здесь.</div>'}
+function renderWordsList(){$('customWords').innerHTML=data.words.map((w,i)=>`<div class="task"><span style="flex:1"><b>${esc(w.en)}</b> — ${esc(w.ru)}</span>${w.custom?'<button class="secondary" data-delword="'+i+'">Удалить</button>':''}</div>`).join('')||'<div class="empty">Добавленные тобой слова появятся здесь.</div>'}
 
 // Mixed practice uses the same individual unit questions and common feedback.
 function makeBulkSet(){$('setCount').textContent='24 задания';
@@ -94,28 +100,15 @@ function makeBulkSet(){$('setCount').textContent='24 задания';
   $('bulkPracticeResult').hidden=true;
   $('bulkPractice').innerHTML=bulkSession.questions.map((q,i)=>renderQuestion(q,i,'bq')).join('');
 }
-$('newPracticeSet').addEventListener('click',()=>{$('planBar').hidden=true;makeBulkSet()});
+$('newPracticeSet').addEventListener('click',()=>{makeBulkSet()});
 $('checkBulkPractice').addEventListener('click',()=>evaluateSet(bulkSession,'bq','bulkPracticeResult'));
-const dailyTasks=['Повторить слова 5 минут','Изучить один юнит','Составить 3 предложения'];function renderDaily(){$('daily').innerHTML=dailyTasks.map((x,i)=>`<div class="task"><input type="checkbox" aria-label="Выполнено" data-daily="${i}" ${data.daily[today()]?.includes(i)?'checked':''}><button class="taskLink" data-start="${i}">${x} →</button></div>`).join('')}
-$('daily').addEventListener('change',e=>{if(e.target.dataset.daily===undefined)return;data.daily[today()]=data.daily[today()]||[];let i=+e.target.dataset.daily;if(e.target.checked&&!data.daily[today()].includes(i))data.daily[today()].push(i);else data.daily[today()]=data.daily[today()].filter(x=>x!==i);persist()});
-function renderStats(){let pct=data.quiz.total?Math.round(data.quiz.right/data.quiz.total*100):0,due=dueWords().length;$('sWords').textContent=data.words.length;$('sDue').textContent=due;$('sAccuracy').textContent=data.quiz.total?pct+'%':'—';$('pWords').textContent=data.words.length;$('pAnswers').textContent=data.quiz.total;$('pAccuracy').textContent=data.quiz.total?pct+'%':'—';$('levels').innerHTML=[['A0','Старт и основы',Math.min(100,Math.round(data.units.length/10*100))],['A1','Базовое общение',Math.min(100,Math.round(data.units.length/35*100))],['A2','Повседневные ситуации',Math.min(100,Math.round(data.units.length/70*100))],['B1','Самостоятельное использование',Math.min(100,Math.round(data.units.length/115*100))]].map(([l,d,v])=>`<div style="margin:15px 0"><div class="barrow"><b>${l}</b><span class="muted">${d} · ${v}%</span></div><div class="progress"><span style="width:${v}%"></span></div></div>`).join('')}
-function greet(){ $('username').value=data.userName||'Sergey';$('hello').textContent='Hello, '+$('username').value+'!' }
-$('names').addEventListener('submit',e=>{e.preventDefault();data.userName=$('username').value.trim();persist();greet();goto('home')});
-function render(){greet();document.body.classList.toggle('dark',data.theme==='dark');renderUnits();renderWordsList();renderCard();renderDaily();renderStats()}
+function renderStats(){let pct=data.quiz.total?Math.round(data.quiz.right/data.quiz.total*100):0,due=dueWords().length;$('pWords').textContent=data.words.length;$('pAnswers').textContent=data.quiz.total;$('pAccuracy').textContent=data.quiz.total?pct+'%':'—';$('levels').innerHTML=[['A0','Старт и основы',Math.min(100,Math.round(data.units.length/10*100))],['A1','Базовое общение',Math.min(100,Math.round(data.units.length/35*100))],['A2','Повседневные ситуации',Math.min(100,Math.round(data.units.length/70*100))],['B1','Самостоятельное использование',Math.min(100,Math.round(data.units.length/115*100))]].map(([l,d,v])=>`<div style="margin:15px 0"><div class="barrow"><b>${l}</b><span class="muted">${d} · ${v}%</span></div><div class="progress"><span style="width:${v}%"></span></div></div>`).join('')}
+function render(){document.body.classList.toggle('dark',data.theme==='dark');renderUnits();renderWordsList();renderCard();renderStats()}
 $('theme').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';persist();render()});
 $('export').addEventListener('click',()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='english-space-backup.json';a.click();URL.revokeObjectURL(u)});
-$('import').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.units)||!Array.isArray(d.words)||!d.quiz)throw Error();data=restoreData(d);unitSession=null;$("unitLesson").hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;makeBulkSet();persist();render();alert('Резервная копия восстановлена.')}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''});
-render();makeBulkSet();
-
-function planStep(i){
- if(i===1){goto('course');openUnit((allUnits.find(u=>!data.units.includes(u.n))||allUnits[0]).n)}
- else if(i===2){goto('practice');$('setCount').textContent='3 предложения';bulkSession={questions:shuffleArray(allUnits.flatMap(questionsForUnit).filter(q=>q.type==='order')).slice(0,3)};
- $('bulkPracticeResult').hidden=true;$('bulkPractice').innerHTML=bulkSession.questions.map((q,i)=>renderQuestion(q,i,'bq')).join('');}
- else goto('vocab');
- const bar=$('planBar');bar.hidden=false;
- $('page-'+['vocab','course','practice'][i]).insertBefore(bar,$('page-'+['vocab','course','practice'][i]).querySelector('.card:not(#planBar)'));
- bar.innerHTML='<button class="secondary">Завершить · '+['К юниту','К трём предложениям','К плану'][i]+' →</button>';
- bar.querySelector('button').onclick=()=>{const a=(data.daily[today()]??=[]);if(!a.includes(i))a.push(i);persist();renderDaily();bar.hidden=true;if(i===2){makeBulkSet();goto('home')}else planStep(i+1)};
- bar.scrollIntoView({block:'start',behavior:'instant'});
+$('import').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.units)||!Array.isArray(d.words)||!d.quiz)throw Error();data=restoreData(d);unitSession=null;$("unitLesson").hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;makeBulkSet();persist();render();resumeCourse();alert('Резервная копия восстановлена.')}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''});
+function resumeCourse(){
+  const next=allUnits.find(u=>u.n===data.lastUnit)||allUnits.find(u=>!data.units.includes(u.n))||allUnits[0];
+  openUnit(next.n);
 }
-$('daily').addEventListener('click',e=>{if(e.target.dataset.start!==undefined)planStep(+e.target.dataset.start)});
+render();makeBulkSet();resumeCourse();goto('course');
