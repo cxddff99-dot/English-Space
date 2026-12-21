@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-space-v2';
+const CACHE_NAME = 'english-space-v3';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './styles/main.css', './scripts/app.js',
