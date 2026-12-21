@@ -1,11 +1,12 @@
-name: Install project structure
+name: English Space Auto Update
 
 on:
   push:
     branches:
       - Development
     paths:
-      - "english_space_restructured.zip"
+      - "*.zip"
+      - ".github/workflows/install-structure.yml"
 
 permissions:
   contents: write
@@ -13,21 +14,70 @@ permissions:
 jobs:
   unpack:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Check out Development
+      - name: Checkout Development
         uses: actions/checkout@v4
         with:
           ref: Development
+          fetch-depth: 0
 
-      - name: Unpack project files
+      - name: Find and unpack project
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
-          unzip -o english_space_restructured.zip -d .
-          rm english_space_restructured.zip
+          set -e
 
-      - name: Commit project structure
+          mapfile -d '' files < <(
+            git diff --name-only -z --diff-filter=AM \
+              "$BEFORE" "$AFTER" -- ':(top,glob)*.zip'
+          )
+
+          if [ "${#files[@]}" -eq 1 ]; then
+            ZIP="${files[0]}"
+          elif [ "${#files[@]}" -eq 0 ] && \
+            [ -f "English_Space_v1.7_Development.zip" ]; then
+            ZIP="English_Space_v1.7_Development.zip"
+          else
+            echo "Upload one ZIP at a time"
+            exit 1
+          fi
+
+          echo "Installing: $ZIP"
+
+          python3 - "$ZIP" <<'PY'
+          import sys, zipfile, pathlib, shutil
+
+          root = pathlib.Path.cwd()
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              names = archive.namelist()
+              if "index.html" not in names:
+                  raise ValueError("Missing index.html")
+
+              for item in archive.infolist():
+                  path = pathlib.Path(item.filename)
+                  dest = (root / path).resolve()
+                  if (not dest.is_relative_to(root)
+                      or any(p.startswith(".") for p in path.parts)
+                      or dest.suffix.lower() == ".zip"
+                      or item.filename.startswith("__MACOSX/")):
+                      continue
+                  if item.is_dir():
+                      continue
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with archive.open(item) as src, dest.open("wb") as out:
+                      shutil.copyfileobj(src, out)
+          PY
+
+          rm -- "$ZIP"
+
+      - name: Save updated application
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Restructure English Space project" || echo "No changes to commit"
-          git push origin Development
+          git diff --cached --quiet && exit 0
+          git commit -m "Update English Space"
+          git push origin HEAD:Development
