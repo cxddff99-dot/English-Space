@@ -1,0 +1,138 @@
+// Common assessment for course and mixed practice. No server or AI is required.
+const exerciseTypes={fill:'Вставь пропущенную форму',choice:'Выбери правильный вариант',fix:'Исправь предложение',order:'Составь предложение из слов',translate:'Переведи на английский',multi:'Заполни все пропуски'};
+const apostrophes=s=>String(s??'').replace(/[’‘`]/g,"'");
+function normalizeAnswer(s){
+  return apostrophes(s).toLowerCase().replace(/[.,!?;:—–"“”]/g,' ').replace(/\s+/g,' ').trim();
+}
+function answerVariants(value){
+  const basic=normalizeAnswer(value);
+  let variants=[basic];
+  const expansions=[
+    [/\b(i)'m\b/g,'$1 am'],[/\b(you|we|they)'re\b/g,'$1 are'],
+    [/\b(he|she|it|that|there|here|what|where|who|how)'s\b/g,'$1 is'],
+    [/\b(he|she|it|that|there|here|what|where|who|how)'s\b/g,'$1 has'],
+    [/\b(i|you|we|they)'ve\b/g,'$1 have'],[/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will'],
+    [/\b(i|you|he|she|it|we|they)'d\b/g,'$1 would'],[/\b(i|you|he|she|it|we|they)'d\b/g,'$1 had'],
+    [/\bcan't\b/g,'can not'],[/\bcannot\b/g,'can not'],[/\bwon't\b/g,'will not'],[/\bshan't\b/g,'shall not'],
+    [/\b(is|are|was|were|do|does|did|have|has|had|could|would|should|must|might|need)n't\b/g,'$1 not']
+  ];
+  for(const [pattern,replacement] of expansions){
+    variants=[...new Set(variants.flatMap(v=>[v,v.replace(pattern,replacement)]))];
+  }
+  return variants;
+}
+function matchesAnswer(given,expected,extra=[]){
+  const g=normalizeAnswer(given),e=normalizeAnswer(expected);
+  if(!g)return false;
+  // A positive short answer requires the full auxiliary, not a trailing contraction.
+  if(/\byes\b/.test(e)&&/\b(am|is|are|have|has|will|would)$/.test(e)&&/\b\w+'(m|s|re|ve|ll|d)$/.test(g))return false;
+  // The expected contraction has a specific meaning in the model sentence.
+  const canonical=x=>apostrophes(x).replace(/\b(he|she|it|that|there|here|what|where|who|how)'s\b/gi,(m,pronoun,offset,full)=>{
+    const rest=full.slice(offset+m.length);
+    return pronoun+(/^(?:\s+(?:just|already|never))?\s+(?:got|been|done|finished|arrived|left|lost|broken|forgotten|seen|taken|eaten|met|paid|sent)\b/i.test(rest)?' has':' is');
+  }).replace(/\b(i|you|he|she|it|we|they)'d\b/gi,'$1 would');
+  const accepted=new Set([expected,...extra].flatMap(x=>answerVariants(canonical(x))));
+  return answerVariants(given).some(x=>accepted.has(x));
+}
+function shuffleArray(items){
+  const out=items.slice();
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+  return out;
+}
+function unitQuestion(u,item,i){
+  const sentence=item.pre+item.correct+item.post,incorrect=item.pre+item.wrong+item.post;
+  let type=['fill','translate','choice','choice','fix','order'][i%6];
+  if(type==='translate'&&!item.ru)type='fill';
+  // Dialogue word order would be unnecessarily ambiguous.
+  if(type==='order'&&/[—–]/.test(sentence))type='fix';
+  const options=shuffleArray([sentence,incorrect]);
+  const words=shuffleArray(sentence.replace(/[.,!?;:—–]/g,'').split(/\s+/).filter(Boolean));
+  if(words.join(' ')===sentence.replace(/[.,!?;:—–]/g,''))words.reverse();
+  const why=item.why;
+  return {id:u.n+'-'+i,unit:u.n,type,pre:item.pre,post:item.post,target:item.correct,wrong:item.wrong,sentence,incorrect,note:item.note,ru:item.ru,options,words,why,alts:item.alts||[]};
+}
+function questionsForUnit(u){
+  const questions=u.items.map((item,i)=>unitQuestion(u,item,i));
+  if(u.n===1)questions.push({id:'1-multi',unit:1,type:'multi',segments:['I ',' not hungry, but my friends ',' hungry.'],targets:['am','are'],sentence:'I am not hungry, but my friends are hungry.',why:'I требует am; my friends = they (множественное число), поэтому are.'});
+  return questions;
+}
+function fieldHtml(id,label){
+  return '<input class="field" maxlength="300" id="'+id+'" aria-label="'+esc(label)+'" placeholder="Твой ответ" autocomplete="off" autocapitalize="off" spellcheck="false">';
+}
+function renderQuestion(q,i,prefix){
+  const key=prefix+i,kind=exerciseTypes[q.type];let prompt='',control='';
+  if(q.type==='multi'){
+    prompt=q.segments.map((seg,j)=>esc(seg)+(j<q.targets.length?' <b>___</b> ':'')).join('');
+    control=q.targets.map((_,j)=>'<label class="gap-input"><span>Пропуск '+(j+1)+'</span>'+fieldHtml(key+'-'+j,'Пропуск '+(j+1))+'</label>').join('');
+  }else if(q.type==='fill'){
+    prompt=esc(q.pre)+'<b>___</b>'+esc(q.post);
+    const variants=shuffleArray([q.target,q.wrong]);
+    control='<p class="note">Используй одну из форм: '+variants.map(esc).join(' / ')+'</p>'+fieldHtml(key,kind);
+  }else if(q.type==='choice'){
+    control='<div class="choice-options">'+q.options.map((o,j)=>'<label class="choice-option"><input type="radio" name="'+key+'" value="'+j+'"> <span>'+esc(o)+'</span></label>').join('')+'</div>';
+  }else if(q.type==='fix'){
+    prompt=esc(q.incorrect);control=fieldHtml(key,kind);
+  }else if(q.type==='translate'){
+    prompt=esc(q.ru);control=q.alts.length?fieldHtml(key,kind):'<p class="note">Составь перевод из данных слов (можно использовать сокращения): '+q.words.map(esc).join(' / ')+'</p>'+fieldHtml(key,kind);
+  }else{
+    prompt=q.words.map(esc).join(' / ');control=fieldHtml(key,kind);
+  }
+  const note=q.note?'<p class="note">'+esc(q.note)+'</p>':'';
+  return '<div class="exercise-set assessment-question" id="'+key+'-question"><b>'+ (i+1)+'. '+kind+'</b>'+(prompt?'<p class="question-prompt">'+prompt+'</p>':'')+note+control+'<div class="item-feedback" id="'+key+'-feedback" hidden aria-live="polite"></div></div>';
+}
+function targetedCorrection(q){
+  return esc(q.pre)+'<u>'+esc(q.target)+'</u>'+esc(q.post);
+}
+// Mark words missing or changed in full-sentence answers, not the entire sentence.
+function sentenceCorrection(expected,given,q){
+  const a=expected.split(/\s+/),b=String(given).trim().split(/\s+/);
+  const an=a.map(normalizeAnswer),bn=b.map(normalizeAnswer);
+  const dp=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)dp[i][j]=an[i]===bn[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+  const keep=new Set();let i=0,j=0;
+  while(i<a.length&&j<b.length){if(an[i]===bn[j]){keep.add(i);i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+  // If only extra words were supplied, highlight the grammar target and show the correct model.
+  if(!keep.size||keep.size===a.length)return targetedCorrection(q);
+  return a.map((w,k)=>keep.has(k)?esc(w):'<u>'+esc(w)+'</u>').join(' ');
+}
+function evaluateQuestion(q,i,prefix){
+  const key=prefix+i;
+  if(q.type==='multi'){
+    const vals=q.targets.map((_,j)=>$(key+'-'+j).value.trim());
+    if(vals.every(x=>!x))return {answered:false,ok:false};
+    const checks=q.targets.map((target,j)=>matchesAnswer(vals[j],target));
+    return {answered:true,ok:checks.every(Boolean),correction:q.segments.map((s,j)=>esc(s)+(j<q.targets.length?(checks[j]?esc(q.targets[j]):'<u>'+esc(q.targets[j])+'</u>'):'')).join('')};
+  }
+  let given;
+  if(q.type==='choice'){
+    const radio=document.querySelector('input[name="'+key+'"]:checked');
+    given=radio?q.options[+radio.value]:'';
+  }else given=$(key).value.trim();
+  if(!given)return {answered:false,ok:false};
+  const ok=q.type==='choice'?given===q.sentence:(matchesAnswer(given,q.sentence,q.alts)||(q.type==='fill'&&matchesAnswer(q.pre+given+q.post,q.sentence,q.alts)));
+  return {answered:true,ok,correction:q.type==='fill'||q.type==='choice'?targetedCorrection(q):sentenceCorrection(q.sentence,given,q)};
+}
+function evaluateSet(session,prefix,summaryId){
+  let right=0,answered=0;
+  session.questions.forEach((q,i)=>{
+    const result=evaluateQuestion(q,i,prefix),feedback=$(prefix+i+'-feedback');
+    if(result.answered)answered++;if(result.ok)right++;
+    feedback.hidden=false;
+    feedback.className='item-feedback '+(result.ok?'is-correct':result.answered?'is-wrong':'is-empty');
+    feedback.innerHTML=result.ok?'<b>Правильно</b>':!result.answered?'<b>Не отвечено</b>':'<b>Неправильно</b><p class="correction">'+result.correction+'</p><p class="note">'+esc(q.why)+'</p>';
+  });
+  const result=$(summaryId);
+  result.hidden=false;
+  result.textContent='Результат: '+right+' из '+session.questions.length+(answered<session.questions.length?' · Не отвечено: '+(session.questions.length-answered):'');
+  // Updating the same attempt must not keep adding duplicate results.
+  data.quiz.total=Math.max(0,data.quiz.total+answered-(session.counted||0));
+  data.quiz.right=Math.max(0,data.quiz.right+right-(session.right||0));
+  session.counted=answered;session.right=right;persist();renderStats();
+}
+
+for(const [id,prefix,result] of [['unitExercises','uq','unitAssessment'],['bulkPractice','bq','bulkPracticeResult']]){
+ document.getElementById(id).addEventListener('input',e=>{
+ const key=e.target.name||e.target.id||'';
+ if(key.startsWith(prefix)){const f=$(key.split('-')[0]+'-feedback');if(f)f.hidden=true;$(result).hidden=true}
+ });
+}
