@@ -1,2 +1,23 @@
-# English-Space
-Personal English learning application with grammar lessons, exercises and progress tracking.
+# English Space
+
+Личное приложение для изучения английского языка.
+
+## Структура
+
+- `index.html` — каркас страницы.
+- `styles/main.css` — оформление.
+- `scripts/app.js` — логика приложения и текущие данные уроков.
+- `data/lessons/` — место для будущих отдельных файлов уроков.
+- `data/vocabulary/` — место для будущей отдельной базы слов.
+- `icons/` — иконки PWA.
+- `manifest.webmanifest` — настройки установки приложения.
+- `service-worker.js` — офлайн-кэширование.
+
+## Публикация
+
+Проект публикуется через GitHub Pages из корня ветки `main`.
+Рабочая ветка для изменений: `development`.
+
+## Важно о сохранении прогресса
+
+Ключ локального хранилища `english_space_v1` сохранён без изменений.
