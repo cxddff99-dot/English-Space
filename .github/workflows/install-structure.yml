@@ -1,0 +1,33 @@
+name: Install project structure
+
+on:
+  push:
+    branches:
+      - development
+    paths:
+      - "english_space_restructured.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out development
+        uses: actions/checkout@v4
+        with:
+          ref: development
+
+      - name: Unpack project files
+        run: |
+          unzip -o english_space_restructured.zip -d .
+          rm english_space_restructured.zip
+
+      - name: Commit project structure
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Restructure English Space project" || echo "No changes to commit"
+          git push origin development
