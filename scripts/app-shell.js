@@ -27,7 +27,6 @@ function renderHome() {
   $('resumeStatus').textContent = data.units.includes(unit.n) ? 'Юнит пройден · можно повторить' : 'Теория и упражнения';
   $('homeProgress').textContent = data.units.length + ' / ' + allUnits.length;
   $('homeBar').style.width = Math.min(100,data.units.length / allUnits.length * 100) + '%';
-  $('errorCount').textContent = Object.keys(data.mistakes || {}).length + ' заданий';
   $('dueCount').textContent = dueWords().length + ' слов';
   const days = Array.from({length:7},(_,i) => {
     const date = new Date(); date.setDate(date.getDate()-6+i);
@@ -49,31 +48,62 @@ function lessonTab(tab) {
 }
 $('showTheory').onclick = () => lessonTab('theory');
 $('showExercises').onclick = () => lessonTab('exercises');
-function recordPracticeResult(question,result) {
-  data.mistakes ||= {};
-  if (result.ok) delete data.mistakes[question.id];
-  else if (result.answered) data.mistakes[question.id] = true;
+
+const selectedPracticeUnits = new Set([data.lastUnit || 1]);
+function practiceUnitNumbers() {
+  if(practiceMode==='blocks') return practiceBlocks[Number($('blockSelect').value)||0].units;
+  if($('practiceScope').value==='completed') return allUnits.filter(u=>data.units.includes(u.n)).map(u=>u.n);
+  if($('practiceScope').value==='multiple') return [...selectedPracticeUnits].sort((a,b)=>a-b);
+  return [Number($('practiceUnit').value)];
 }
 function buildPractice() {
-  let pool = allUnits.flatMap(questionsForUnit);
-  if (practiceMode === 'errors') pool = pool.filter(q => data.mistakes?.[q.id]);
-  else if ($('practiceUnit').value) pool = pool.filter(q=>q.unit===Number($('practiceUnit').value));
-  bulkSession = {questions:shuffleArray(pool).slice(0,24), counted:0, right:0};
-  $('bulkPractice').innerHTML = bulkSession.questions.map((q,i)=>renderQuestion(q,i,'bq')).join('') || '<p class="empty">Сохранённых ошибок пока нет. Они появятся после проверки заданий.</p>';
-  $('setCount').textContent = bulkSession.questions.length + ' заданий';
-  $('bulkPracticeResult').hidden = true;
-  $('checkBulkPractice').hidden = !bulkSession.questions.length;
-  $('practiceTitle').textContent = practiceMode === 'errors' ? 'Мои ошибки' : 'Практика по юнитам';
-  $('practiceErrors').classList.toggle('active',practiceMode==='errors');
+  const numbers = practiceUnitNumbers();
+  const buckets = numbers.map(n=>shuffleArray(questionsForUnit(allUnits[n-1])));
+  // One question per unit in each round keeps every selected topic represented.
+  const questions = [];
+  const limit = Math.max(24,numbers.length);
+  for(let round=0;questions.length<limit;round++){
+    let added=false;
+    for(const bucket of buckets){
+      if(bucket[round] && questions.length<limit){questions.push(bucket[round]);added=true}
+    }
+    if(!added)break;
+  }
+  bulkSession={questions,counted:0,right:0};
+  $('bulkPractice').innerHTML=questions.map((q,i)=>renderQuestion(q,i,'bq')).join('') ||
+    '<p class="empty">'+($('practiceScope').value==='completed'?'Пройденных юнитов пока нет. Можно выбрать один или несколько юнитов.':'Выбери хотя бы один юнит.')+'</p>';
+  $('setCount').textContent=questions.length+' заданий';
+  $('practiceCoverage').textContent=numbers.length?'Юниты: '+numbers.join(', '):'';
+  $('selectedCount').textContent='Выбрано юнитов: '+selectedPracticeUnits.size;
+  $('bulkPracticeResult').hidden=true;
+  $('checkBulkPractice').hidden=!questions.length;
+  $('practiceTitle').textContent=practiceMode==='blocks'?'Тематический тест':'Практика по юнитам';
   $('practiceUnits').classList.toggle('active',practiceMode==='units');
-  $('practiceUnit').hidden = practiceMode === 'errors';
+  $('practiceBlocks').classList.toggle('active',practiceMode==='blocks');
+  $('unitPracticeControls').hidden=practiceMode!=='units';
+  $('blockControls').hidden=practiceMode!=='blocks';
+  $('practiceUnit').hidden=$('practiceScope').value!=='single';
+  $('multiPicker').hidden=$('practiceScope').value!=='multiple';
+  const block=practiceBlocks[Number($('blockSelect').value)||0];
+  const passed=block.units.filter(n=>data.units.includes(n)).length;
+  $('blockDescription').textContent='Additional exercises '+block.exercises+' · юниты '+block.ranges+
+    '. Пройдено '+passed+' из '+block.units.length+'. Структура блока сверена с PDF. Задания взяты из упражнений приложения.';
 }
-$('practiceUnit').innerHTML = '<option value="">Все юниты</option>' + allUnits.map(u=>'<option value="'+u.n+'">'+u.n+' · '+esc(u.title)+'</option>').join('');
-$('practiceUnit').onchange = buildPractice;
-$('practiceErrors').onclick = () => {practiceMode='errors';buildPractice()};
-$('practiceUnits').onclick = () => {practiceMode='units';buildPractice()};
+$('practiceUnit').innerHTML=allUnits.map(u=>'<option value="'+u.n+'">'+u.n+' · '+esc(u.title)+'</option>').join('');
+$('practiceUnit').value=String(data.lastUnit||1);
+$('practiceChoices').innerHTML=allUnits.map(u=>'<label><input type="checkbox" value="'+u.n+'" '+(selectedPracticeUnits.has(u.n)?'checked':'')+'> '+u.n+' · '+esc(u.title)+'</label>').join('');
+$('blockSelect').innerHTML=practiceBlocks.map((b,i)=>'<option value="'+i+'">'+b.exercises+' · '+esc(b.title)+' · юниты '+b.ranges+'</option>').join('');
+$('practiceChoices').onchange=e=>{
+  const n=Number(e.target.value);
+  if(e.target.checked)selectedPracticeUnits.add(n);else selectedPracticeUnits.delete(n);
+  buildPractice();
+};
+$('practiceScope').onchange=buildPractice;
+$('practiceUnit').onchange=buildPractice;
+$('blockSelect').onchange=buildPractice;
+$('practiceBlocks').onclick=()=>{practiceMode='blocks';buildPractice()};
+$('practiceUnits').onclick=()=>{practiceMode='units';buildPractice()};
 $('newPracticeSet').addEventListener('click',buildPractice);
-$('reviewErrors').onclick = () => {practiceMode='errors';buildPractice();goto('practice')};
 $('reviewWords').onclick = () => {goto('vocab');$('review').open=true};
 $('profileName').value = data.userName || 'Сергей';
 $('profileForm').onsubmit = e => {

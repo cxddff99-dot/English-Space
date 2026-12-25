@@ -1,7 +1,7 @@
-const CACHE_NAME = 'english-space-v8';
+const CACHE_NAME = 'english-space-v9';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
-  './art/paper.png','./art/study.png','./styles/app-shell.css','./scripts/app-shell.js','./styles/main.css', './scripts/app.js', './scripts/assessment.js', './data/lessons/units.js',
+  './art/paper.png','./art/study.png','./styles/app-shell.css','./scripts/app-shell.js','./data/practice-blocks.js','./styles/main.css', './scripts/app.js', './scripts/assessment.js', './data/lessons/units.js',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
 ];
 self.addEventListener('install', event => {
