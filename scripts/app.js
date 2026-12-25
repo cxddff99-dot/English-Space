@@ -72,14 +72,15 @@ $('unitExercises').addEventListener('click',e=>{
   evaluateSet(unitSession,'uq','unitAssessment');
   if(unitSession.right!==unitSession.questions.length)return;
   const n=Number($('unitLesson').dataset.unit);
-  if(!data.units.includes(n))data.units.push(n);
-  persist();renderUnits();
-  $('completeUnit').textContent=n<allUnits.length?'Следующий юнит →':'К каталогу';
+  if(!data.units.includes(n)){data.units.push(n); data.unitReviews ||= {}; data.unitReviews[n]={completed:Date.now(),step:0};}
+  persist();renderUnits();if(typeof renderRoute==='function')renderRoute();
+  $('completeUnit').textContent=routeUnits.some(id=>!data.units.includes(id))?'Следующий юнит маршрута →':'К каталогу';
   $('completeUnit').hidden=false;
 });
 $('completeUnit').addEventListener('click',()=>{
   const n=Number($('unitLesson').dataset.unit);
-  if(n<allUnits.length)openUnit(n+1);else fold(false);
+  const next=routeUnits.find(id=>!data.units.includes(id));
+  if(next)openUnit(next);else fold(false);
   $('switcher').scrollIntoView({block:'start'});
 });
 $('unitFilters').addEventListener('click',e=>{if(!e.target.dataset.filter)return;filter=e.target.dataset.filter;document.querySelectorAll('#unitFilters .pill').forEach(x=>x.classList.toggle('active',x===e.target));renderUnits()});
@@ -108,7 +109,7 @@ $('theme').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':
 $('export').addEventListener('click',()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='english-space-backup.json';a.click();URL.revokeObjectURL(u)});
 $('import').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.units)||!Array.isArray(d.words)||!d.quiz)throw Error();data=restoreData(d);unitSession=null;$("unitLesson").hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;makeBulkSet();persist();render();resumeCourse();if(typeof buildPractice==="function")buildPractice();alert('Резервная копия восстановлена.')}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''});
 function resumeCourse(){
-  const next=allUnits.find(u=>u.n===data.lastUnit)||allUnits.find(u=>!data.units.includes(u.n))||allUnits[0];
+  const next=allUnits.find(u=>u.n===data.lastUnit && !data.units.includes(u.n))||allUnits.find(u=>u.n===routeUnits.find(n=>!data.units.includes(n)))||allUnits[0];
   openUnit(next.n);
 }
 render();makeBulkSet();resumeCourse();

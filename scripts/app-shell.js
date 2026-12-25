@@ -18,7 +18,7 @@ function updateShell(page = activePage) {
   renderHome();
 }
 function renderHome() {
-  const unit = allUnits.find(u => u.n === data.lastUnit) || allUnits[0];
+  const unit = allUnits.find(u => u.n === data.lastUnit && !data.units.includes(u.n)) || allUnits.find(u => u.n === routeUnits.find(n => !data.units.includes(n))) || allUnits[0];
   const name = data.userName || 'Сергей';
   $('greeting').textContent = 'Привет, ' + name;
   $('sideName').textContent = name;
@@ -51,6 +51,7 @@ $('showExercises').onclick = () => lessonTab('exercises');
 
 const selectedPracticeUnits = new Set([data.lastUnit || 1]);
 function practiceUnitNumbers() {
+  if(practiceMode==='route') return routePracticeNumbers();
   if(practiceMode==='blocks') return practiceBlocks[Number($('blockSelect').value)||0].units;
   if($('practiceScope').value==='completed') return allUnits.filter(u=>data.units.includes(u.n)).map(u=>u.n);
   if($('practiceScope').value==='multiple') return [...selectedPracticeUnits].sort((a,b)=>a-b);
@@ -71,13 +72,16 @@ function buildPractice() {
   }
   bulkSession={questions,counted:0,right:0};
   $('bulkPractice').innerHTML=questions.map((q,i)=>renderQuestion(q,i,'bq')).join('') ||
-    '<p class="empty">'+($('practiceScope').value==='completed'?'Пройденных юнитов пока нет. Можно выбрать один или несколько юнитов.':'Выбери хотя бы один юнит.')+'</p>';
+    '<p class="empty">'+(practiceMode==='route'?'На сегодня повторений пока нет.':$('practiceScope').value==='completed'?'Пройденных юнитов пока нет. Можно выбрать один или несколько юнитов.':'Выбери хотя бы один юнит.')+'</p>';
   $('setCount').textContent=questions.length+' заданий';
   $('practiceCoverage').textContent=numbers.length?'Юниты: '+numbers.join(', '):'';
   $('selectedCount').textContent='Выбрано юнитов: '+selectedPracticeUnits.size;
   $('bulkPracticeResult').hidden=true;
   $('checkBulkPractice').hidden=!questions.length;
-  $('practiceTitle').textContent=practiceMode==='blocks'?'Тематический тест':'Практика по юнитам';
+  $('practiceTitle').textContent=practiceMode==='route'?'Маршрут и повторение':practiceMode==='blocks'?'Тематический тест':'Практика по юнитам';
+  $('practiceRoute').classList.toggle('active',practiceMode==='route');
+  $('routePracticeControls').hidden=practiceMode!=='route';
+  if(practiceMode==='route' && typeof updateRoutePracticeDescription==='function')updateRoutePracticeDescription();
   $('practiceUnits').classList.toggle('active',practiceMode==='units');
   $('practiceBlocks').classList.toggle('active',practiceMode==='blocks');
   $('unitPracticeControls').hidden=practiceMode!=='units';
