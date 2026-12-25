@@ -116,7 +116,7 @@ function evaluateSet(session,prefix,summaryId){
   let right=0,answered=0;
   session.questions.forEach((q,i)=>{
     const result=evaluateQuestion(q,i,prefix),feedback=$(prefix+i+'-feedback');
-    if(result.answered)answered++;if(result.ok)right++;
+    if(typeof recordPracticeResult==='function')recordPracticeResult(q,result);if(result.answered)answered++;if(result.ok)right++;
     feedback.hidden=false;
     feedback.className='item-feedback '+(result.ok?'is-correct':result.answered?'is-wrong':'is-empty');
     feedback.innerHTML=result.ok?'<b>Правильно</b>':!result.answered?'<b>Не отвечено</b>':'<b>Неправильно</b><p class="correction">'+result.correction+'</p><p class="note">'+esc(q.why)+'</p>';

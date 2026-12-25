@@ -7,7 +7,7 @@ const allUnits=courseUnits;
 let data;
 function restoreData(source){
   if(!source || typeof source!=='object')source={};
-  if(!Array.isArray(source.units))source.units=knownUnits.slice();
+  if(!Array.isArray(source.units))source.units=[];
   if(!Array.isArray(source.words))source.words=starterWords.map(([en,ru],i)=>({id:i+1,en,ru,custom:false,due:0,interval:0,seen:0}));
   if(!source.quiz || typeof source.quiz!=='object')source.quiz={right:0,total:0};
   source.quiz.total=Math.max(0,Number(source.quiz.total)||0);
@@ -20,7 +20,7 @@ try{data=JSON.parse(localStorage.getItem(KEY))}catch{}
 data=restoreData(data);
 
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Не удалось сохранить данные. Возможно, хранилище браузера заполнено. Экспортируй резервную копию.')}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function goto(p){if(p==='practice'&&bulkSession?.questions.length===3)makeBulkSet();document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'})}
+function goto(p){if(p==='practice'&&bulkSession?.questions.length===3)makeBulkSet();document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'instant'});if(typeof updateShell==='function')updateShell(p)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.goto)));
 let filter='all';
 
@@ -60,7 +60,7 @@ function openUnit(n){
     '<button class="primary" id="submitUnitExercises">Проверить все задания</button><div class="lesson" id="unitAssessment" hidden aria-live="polite"></div>';
   $('unitLesson').dataset.unit=n;$('unitFeedback').textContent='';
   $('completeUnit').textContent=data.units.includes(n)?'✓ Юнит пройден':'Отметить юнит пройденным';
-  data.lastUnit=n;persist();$('completeUnit').hidden=true;fold(true);
+  data.lastUnit=n;persist();if(typeof restoreDraft==='function')restoreDraft(n);$('completeUnit').hidden=true;fold(true);if(typeof lessonTab==='function')lessonTab('theory');
 }
 $('unitGrid').addEventListener('click',e=>{
   const tile=e.target.closest('[data-open-unit]');
@@ -111,4 +111,4 @@ function resumeCourse(){
   const next=allUnits.find(u=>u.n===data.lastUnit)||allUnits.find(u=>!data.units.includes(u.n))||allUnits[0];
   openUnit(next.n);
 }
-render();makeBulkSet();resumeCourse();goto('course');
+render();makeBulkSet();resumeCourse();
