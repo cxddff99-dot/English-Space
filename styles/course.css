@@ -26,7 +26,8 @@
 #routePanel .lessonRow[aria-current]{background:var(--green2);color:var(--green);border-radius:8px;border-color:transparent}
 .lessonRow small{display:block;color:var(--muted)}
 .lessonRow i{width:18px;height:18px;border:1px solid var(--muted);border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px/1 sans-serif}
-.lessonRow.done i{color:#fff;background:#064bff;border:0}
+.lessonRow.done i{background:#064bff;border:0}
+.lessonRow .doneLabel262{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .lessonRow[aria-current]:not(.done) i{border:3px solid var(--green2);background:var(--green)}
 #lessonTop{color:var(--green);font-size:17px}
 #backBlocks{display:none}

@@ -46,7 +46,7 @@ function renderRoute(focus=false){
  const k=j++,open=opened.has(String(k))||((focus||first)&&ids.includes(n))
  return '<details data-key="'+k+'" '+(open?'open':'')+'><summary>'+title+'</summary>'+ids.map(id=>{
  const done=data.units.includes(id)
- return '<button class="lessonRow '+(done?'done':'')+'" data-route-unit="'+id+'" '+(id===n?'aria-current="true"':'')+'><i aria-hidden="true">'+(done?'✓':'')+'</i><span>Unit '+id+' · '+shortTitle[id-1]+(status(id)&&!done?'<small>'+status(id)+'</small>':'')+'</span>'+(done?'<small hidden>Пройден</small>':'')+'</button>'
+ return '<button class="lessonRow '+(done?'done':'')+'" data-route-unit="'+id+'" '+(id===n?'aria-current="true"':'')+'><i aria-hidden="true"></i><span>Unit '+id+' · '+shortTitle[id-1]+(status(id)&&!done?'<small>'+status(id)+'</small>':'')+'</span>'+(done?'<span class="doneLabel262">Пройден</span>':'')+'</button>'
  }).join('')+'</details>'
  }).join('')+([2,5].includes(si)?'<div class="exam">'+action('stage:'+si,stageTest(si))+'</div>':'')
  }).join('')

@@ -54,7 +54,7 @@ function lessonTab(tab) {
 $('showTheory').onclick = () => lessonTab('theory');
 $('showExercises').onclick = () => lessonTab('exercises');
 
-$('reviewWords').onclick = () => {goto('vocab');$('review').open=true};
+$('reviewWords').onclick = () => {goto('vocab');window.openVocabulary(3)};
 $('profileName').value = data.userName || 'Сергей';
 $('profileForm').onsubmit = e => {
   e.preventDefault();
