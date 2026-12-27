@@ -101,12 +101,19 @@
  }
  function start(key,name,ns,qs){
   session={key,name,ns,questions:qs,counted:0,right:0}
+  document.getElementById("session26").dataset.exam=String(key==='stage:2'||key==='stage:5')
   tab('session26')
   $('trainingHead').innerHTML='<div class="pFlex">'+link('‹ К выбору тем','back26')+'<span id="num26"></span></div><div class="progress"><span id="answered26"></span></div><h2>'+esc(name)+'</h2><p class="muted">'+(ns.length<=3?ns.map(title).join(' / '):units(ns.length)+' · '+qs.length+' заданий')+'</p><div id="jumps">'+qs.map((_,i)=>'<button data-jump="'+i+'">'+(i+1)+'</button>').join('')+'</div>'
   $('back26').onclick=home
   $('bulkPractice').innerHTML=qs.map((q,i)=>renderQuestion(q,i,'bq')).join('')
   $('bulkPracticeResult').hidden=true
   $('jumps').onclick=e=>{if(e.target.dataset.jump!=null)jump(+e.target.dataset.jump)}
+  qs.forEach((q,i)=>$('bq'+i+'-question').dataset.sourceUnit=q.unit)
+  if($('session26').dataset.exam==='true'){
+   const label=document.createElement('label')
+   label.innerHTML='<input type="checkbox" id="examLookup" checked> Перевод по нажатию'
+   $('trainingHead').append(label)
+  }
   progress()
  }
  function jump(i){$('bq'+i+'-question').scrollIntoView({block:'center',behavior:reduced()?'instant':'smooth'})}

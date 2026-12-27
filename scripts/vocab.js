@@ -22,7 +22,7 @@ const groups=w=>w.vGroups??defaults.flatMap(([n,s])=>s.split(' ').includes(norm(
 const members=n=>data.words.filter(w=>groups(w).includes(sets()[n]))
 const examples=allUnits.map(u=>u.examples.filter(([en,ru])=>en&&ru))
 const ipa=Object.fromEntries(starterWords.map(([s],i)=>[s,'əˈbaʊt əˈfreɪd əˈɡen ˈɔːlweɪz ˈɑːnsə ˈbjuːtɪfəl bɪˈkɒz bɪˈfɔː bɪˈɡɪn bɪˈtwiːn ˈbrekfəst ˈbɪzi ˈkeəfəl tʃeɪndʒ tʃuːz ˈsɪti kliːn kləʊðz ˈdɪfrənt ˈɜːli ɪˈnʌf ˈevriweə ɪkˈspensɪv ˈfæməli ˈfrendli ɪmˈpɔːtənt lɜːn liːv ˈjuːʒuəli ˈsʌmtaɪmz ˈnevə ˈɒfən ˈkwaɪət rɪˈmembə ɪmˈpruːv ˈdʒɜːni ɔːlˈðəʊ θruː θɔːt təˈɡeðə ˈweðə ɪnˈdʒɔɪ pəˈhæps ɔːlˈredi stɪl ˈɔːlməʊst ˈbɒrəʊ lend dɪˈsaɪd'.split(' ')[i]]))
-const phon=w=>Object.hasOwn(ipa,norm(w.en))?'<small>/'+ipa[norm(w.en)]+'/</small>':''
+const phon=w=>w.ipa?'<small>/'+esc(w.ipa)+'/</small>':Object.hasOwn(ipa,norm(w.en))?'<small>/'+ipa[norm(w.en)]+'/</small>':''
 const knownExamples={journey:['The journey took two hours.','Поездка заняла два часа.'],improve:['I want to improve my English.','Я хочу улучшить свой английский.']}
 const example=w=>w.example?[w.example,w.exampleRu]:Object.hasOwn(knownExamples,norm(w.en))?knownExamples[norm(w.en)]:examples.flat().find(([s])=>(' '+norm(s).replace(/[.,!?]/g,'')+' ').includes(' '+norm(w.en)+' '))
 let tab=0,folder=-1,query='',fav=false,expanded=-1,queue=[],pos=0,back=false,unit=1,onlyDone=false

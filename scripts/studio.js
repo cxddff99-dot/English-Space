@@ -440,9 +440,9 @@ function draw(){
  words.split('|').forEach(pair=>{
  const [en,ru]=pair.split('='),b=document.createElement('button')
  b.className='secondary';b.textContent=en+' — '+ru
- const sync=()=>{b.disabled=data.words.some(x=>x.en===en);b.textContent=en+' — '+ru+(b.disabled?' ✓':' ＋')}
+ const sync=()=>{b.disabled=data.words.some(x=>x.en.toLowerCase()===en.toLowerCase());b.textContent=en+' — '+ru+(b.disabled?' ✓':' ＋')}
  b.onclick=()=>{data.words.push({id:Date.now(),en,ru,custom:true,due:0,interval:0,seen:0});persist();render();sync()}
- sync();$('gloss').append(b)
+ b.sync28=sync;sync();$('gloss').append(b)
  })
  shuffleArray(list).forEach(a=>{const b=document.createElement('button');b.className='secondary';b.textContent=a;b.onclick=()=>{$('checkRead').textContent=a===correct?'Правильно':'Прочитай ещё раз и попробуй другой ответ.'};$('answers').append(b)})
  $('toWrite').onclick=()=>choose(3)
