@@ -30,7 +30,6 @@ function renderHome() {
   $('sideAvatar').innerHTML = avatarContent(selectedAvatar());
   $('resumeTitle').textContent = 'Unit ' + unit.n + ' · ' + unit.title;
   $('resumeStatus').textContent = data.units.includes(unit.n) ? 'Юнит пройден · можно повторить' : 'Теория и упражнения';
-  if(!data.units.length&&!data.skipIntro&&(data.intro24||[]).length<8){$('resumeTitle').textContent='Pre-A1 · Знакомство с английским';$('resumeStatus').textContent='Мини-уроки · '+(data.intro24||[]).length+' / 8'}
   $('homeProgress').textContent = data.units.length + ' / ' + allUnits.length;
   $('homeBar').style.width = Math.min(100,data.units.length / allUnits.length * 100) + '%';
   $('dueCount').textContent = dueWords().length + ' слов';
@@ -45,7 +44,7 @@ function renderHome() {
 function lessonTab(tab) {
   const theory = tab === 'theory';
   $('unitTheory').hidden = !theory;
-  $('unitExamples').hidden = !theory;
+  $('unitExamples').hidden = !theory; $('toExercises').hidden=!theory; $('unitFeedback').parentElement.hidden=theory;
   $('unitExercises').hidden = theory;
   $('showTheory').classList.toggle('active',theory);
   $('showExercises').classList.toggle('active',!theory);
@@ -159,7 +158,10 @@ lessonTab('theory');buildPractice();goto('home');
 function restoreDraft(n) {
   const values = data.drafts?.[n] || {};
   document.querySelectorAll('#unitExercises input').forEach(input=>{
-    if(input.type==='radio') input.checked=values[input.name]===input.value;
+    if(input.type==='radio'){
+      const chosen=data.choiceTexts?.[n]?.[input.name]
+      input.checked=chosen!==undefined?chosen===input.nextElementSibling.textContent.trim():values[input.name]===input.value
+    }
     else input.value=values[input.id] || '';
   });
 }
@@ -168,6 +170,9 @@ $('unitExercises').addEventListener('input',e=>{
   data.drafts ||= {};
   const draft=data.drafts[data.lastUnit] ||= {};
   draft[e.target.name||e.target.id]=e.target.value;
+  if(e.target.type==='radio'){
+   data.choiceTexts??={};(data.choiceTexts[data.lastUnit]??={})[e.target.name]=e.target.nextElementSibling.textContent.trim()
+  }
   persist();
 });
 restoreDraft(data.lastUnit);

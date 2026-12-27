@@ -16,21 +16,21 @@ function restoreData(source){
   if(!source.theme)source.theme='light';
   return source;
 }
-const previousKey=KEY+'_before_24'
+const previousKey=KEY+'_before_251'
 try{
  const original=localStorage.getItem(KEY)
  data=JSON.parse(original)
  if(original&&Array.isArray(data?.units)&&!localStorage.getItem(previousKey)){
    try{localStorage.setItem(previousKey,original)}catch{console.warn('Недостаточно места для копии')}
  }
- if(localStorage.getItem(previousKey)){
+ for(const snapshot of [previousKey,KEY+'_before_24'])if(localStorage.getItem(snapshot)){
    const backup=document.createElement('button')
    backup.className='secondary'
-   backup.textContent='Скачать копию до обновления 2.4'
+   backup.textContent='Скачать копию до обновления '+(snapshot===previousKey?'2.5.1':'2.4')
    backup.onclick=()=>{
     const a=document.createElement('a')
-    a.href=URL.createObjectURL(new Blob([localStorage.getItem(previousKey)],{type:'application/json'}))
-    a.download='English_Space_before_2.4.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+    a.href=URL.createObjectURL(new Blob([localStorage.getItem(snapshot)],{type:'application/json'}))
+    a.download='English_Space_before_'+(snapshot===previousKey?'2.5.1':'2.4')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
    }
    $('export').after(backup)
  }
@@ -42,7 +42,7 @@ function goto(p){if(p==='practice'&&bulkSession?.questions.length===3)makeBulkSe
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.goto)));
 let filter='all';
 
-function renderUnits(){let list=allUnits.filter(u=>filter==='all'||(filter==='done'?data.units.includes(u.n):!data.units.includes(u.n)));$('unitGrid').innerHTML=list.map(u=>`<div class="unit-tile ${data.units.includes(u.n)?'done':''}"><button class="unit-open" data-open-unit="${u.n}" title="${esc(u.title)}" aria-label="Unit ${u.n}: ${esc(u.title)}"><b>${u.n}</b><br><span class="topic">${esc(u.title)}</span></button><small>${data.units.includes(u.n)?'✓ Пройден':''}</small></div>`).join('');$('unitCount').textContent=data.units.length+' / 115';$('courseProgress').textContent='Пройдено '+data.units.length+' из '+allUnits.length;$('pUnits').textContent=data.units.length}
+function renderUnits(){let list=allUnits.filter(u=>filter==='all'||(filter==='done'?data.units.includes(u.n):!data.units.includes(u.n)));$('unitGrid').innerHTML=list.map(u=>`<div class="unit-tile ${data.units.includes(u.n)?'done':''}"><button class="unit-open" data-open-unit="${u.n}" title="${esc(u.title)}" aria-label="Unit ${u.n}: ${esc(u.title)}"><b>${u.n}</b><br><span class="topic">${esc(u.title)}</span></button><small>${data.units.includes(u.n)?'✓ Пройден':''}</small></div>`).join('');$('unitCount').textContent=data.units.length+' / 115';$('courseProgress').textContent=data.units.length+' из '+allUnits.length;$('pUnits').textContent=data.units.length}
 
 let unitSession=null,bulkSession=null;
 function sentenceFor(item){return item.pre+item.correct+item.post;}
@@ -50,17 +50,11 @@ function theoryExamples(u){return u.examples || u.items.filter(x=>x.ru).map(x=>[
 function theoryMistakes(u){
   return u.mistakes || u.items.slice(2,5).map(x=>[x.pre+x.wrong+x.post,sentenceFor(x),x.why]);
 }
-function fold(closed){
- const b=$('switcher'),u=allUnits[+$('unitLesson').dataset.unit-1];
- b.hidden=!u;$('catalog').hidden=closed;
- if(u){b.textContent='Unit '+u.n+' · '+u.title+(closed?'  ▾':'  ▴');b.setAttribute('aria-expanded',String(!closed));}
-}
-$('switcher').addEventListener('click',()=>fold(!$('catalog').hidden));
 function openUnit(n){
- if(!$('unitLesson').hidden&&+$('unitLesson').dataset.unit===n){fold(true);return}
+ if(!$('unitLesson').hidden&&+$('unitLesson').dataset.unit===n){showLesson(n);return}
   const u=allUnits[n-1];if(!u)return;
   $('unitLesson').hidden=false;
-  $('unitLabel').textContent='UNIT '+u.n+' · '+u.topic;
+  $('unitLabel').textContent='Unit '+n;
   $('unitTitle').textContent=u.title;
   let theory='<div class="theory-block"><h3>Главное правило</h3><p>'+esc(u.rule)+'</p></div>';
   if(u.n===1){
@@ -72,37 +66,45 @@ function openUnit(n){
   if(u.context25){
     theory+='<div class="theory-block"><h3>Почему здесь выбрана эта форма</h3>'+u.context25.map(([ru,en,why])=>'<div class="mistake"><p>'+esc(ru)+'</p><p><b>'+esc(en)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
   }else theory+='<div class="theory-block"><h3>Типичные ошибки</h3>'+theoryMistakes(u).map(([bad,good,why])=>'<div class="mistake"><p><span class="error-text">'+esc(bad)+'</span></p><p><b>'+esc(good)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
-  $('unitTheory').innerHTML=theory;
+  $('unitTheory').innerHTML=(n===103?timeGuide:'')+theory;
   $('unitExamples').innerHTML='<h3>Примеры с переводом</h3>'+theoryExamples(u).map(([en,ru])=>'<div class="example"><b>'+esc(en)+'</b><br><span class="muted">'+esc(ru)+'</span></div>').join('');
   unitSession={questions:questionsForUnit(u),counted:0,right:0};
-  $('unitExercises').innerHTML='<h3>Практика по теме юнита</h3><p class="muted">'+unitSession.questions.length+' заданий · ответь и проверь всё вместе.</p>'+
+  $('unitExercises').innerHTML='<h3>Практика по теме юнита</h3><p class="muted">'+unitSession.questions.length+' заданий · Для зачёта ответь на все вопросы и набери минимум 80%.</p>'+
     unitSession.questions.map((q,i)=>renderQuestion(q,i,'uq')).join('')+
     '<button class="primary" id="submitUnitExercises">Проверить все задания</button><div class="lesson" id="unitAssessment" hidden aria-live="polite"></div>';
   $('unitLesson').dataset.unit=n;$('unitFeedback').textContent='';
   $('completeUnit').textContent=data.units.includes(n)?'✓ Юнит пройден':'Отметить юнит пройденным';
-  data.lastUnit=n;persist();if(typeof restoreDraft==='function')restoreDraft(n);$('completeUnit').hidden=true;fold(true);if(typeof lessonTab==='function')lessonTab('theory');
+  restoreDraft(n);$('completeUnit').hidden=true;lessonTab('theory');showLesson(n);
 }
 $('unitGrid').addEventListener('click',e=>{
   const tile=e.target.closest('[data-open-unit]');
   if(tile)openUnit(Number(tile.dataset.openUnit));
 });
-$('unitExercises').addEventListener('input',()=>{$('completeUnit').hidden=true});
+$('unitExercises').addEventListener('input',()=>{
+ $('completeUnit').hidden=true;$('unitAssessment').hidden=true;$('unitFeedback').textContent='Проверь ответы после изменений.'
+});
 $('unitExercises').addEventListener('click',e=>{
-  if(e.target.id!=='submitUnitExercises')return;
-  evaluateSet(unitSession,'uq','unitAssessment');
-  if(unitSession.right!==unitSession.questions.length)return;
-  const n=Number($('unitLesson').dataset.unit);
-  if(!data.units.includes(n)){data.units.push(n); data.unitReviews ||= {}; data.unitReviews[n]={completed:Date.now(),step:0};}
-  persist();renderUnits();if(typeof renderRoute==='function')renderRoute();
-  $('completeUnit').textContent=routeUnits.some(id=>!data.units.includes(id))?'Следующий юнит маршрута →':'К каталогу';
-  $('completeUnit').hidden=false;
-});
-$('completeUnit').addEventListener('click',()=>{
-  const n=Number($('unitLesson').dataset.unit);
-  const next=routeUnits.find(id=>!data.units.includes(id));
-  if(next)openUnit(next);else fold(false);
-  $('switcher').scrollIntoView({block:'start'});
-});
+ if(e.target.id!=='submitUnitExercises')return
+ evaluateSet(unitSession,'uq','unitAssessment')
+ const n=Number($('unitLesson').dataset.unit),total=unitSession.questions.length
+ const right=unitSession.right,pct=Math.floor(100*right/total)
+ const missing=total-unitSession.counted
+ const pass=!missing&&right*5>=total*4
+ data.lessonResults??={}
+ data.lessonResults[n]={right,total,pct,missing}
+ if(pass&&!data.units.includes(n)){
+  data.units.push(n);data.unitReviews??={};data.unitReviews[n]={completed:Date.now(),step:0}
+ }
+ persist();renderUnits();renderRoute();renderHome()
+ $('unitFeedback').textContent=pct+'% · '+(pass?'✓ Юнит пройден. Прогресс сохранён.':missing?'Осталось без ответа '+missing+'. Заполни все поля и проверь снова.':'Нужно закрепить. Для зачёта верных ответов должно быть не меньше '+Math.ceil(.8*total)+' из '+total+'.')+(!pass&&data.units.includes(n)?' Предыдущий зачёт сохранён.':'')
+ $('completeUnit').textContent='Завершить юнит →'
+ $('completeUnit').hidden=!pass
+ $('unitFeedback').scrollIntoView({block:'center'})
+})
+$('completeUnit').onclick=()=>{
+ const next=routeUnits.find(n=>!data.units.includes(n))
+ if(next)openUnit(next);else showBlocks()
+}
 $('unitFilters').addEventListener('click',e=>{if(!e.target.dataset.filter)return;filter=e.target.dataset.filter;document.querySelectorAll('#unitFilters .pill').forEach(x=>x.classList.toggle('active',x===e.target));renderUnits()});
 let wi=0,flipped=false;
 function dueWords(){let now=Date.now();return data.words.filter(w=>!w.due||w.due<=now)}
@@ -132,4 +134,4 @@ function resumeCourse(){
   const next=allUnits.find(u=>u.n===data.lastUnit && !data.units.includes(u.n))||allUnits.find(u=>u.n===routeUnits.find(n=>!data.units.includes(n)))||allUnits[0];
   openUnit(next.n);
 }
-render();makeBulkSet();if(data.lastUnit)resumeCourse();fold(false);
+render();makeBulkSet();

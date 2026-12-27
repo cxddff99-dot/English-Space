@@ -99,7 +99,7 @@ function evaluateQuestion(q,i,prefix){
   const key=prefix+i;
   if(q.type==='multi'){
     const vals=q.targets.map((_,j)=>$(key+'-'+j).value.trim());
-    if(vals.every(x=>!x))return {answered:false,ok:false};
+    if(vals.some(x=>!x))return {answered:false,ok:false};
     const checks=q.targets.map((target,j)=>matchesAnswer(vals[j],target));
     return {answered:true,ok:checks.every(Boolean),correction:q.segments.map((s,j)=>esc(s)+(j<q.targets.length?(checks[j]?esc(q.targets[j]):'<u>'+esc(q.targets[j])+'</u>'):'')).join('')};
   }

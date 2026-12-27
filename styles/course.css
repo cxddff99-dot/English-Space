@@ -1,0 +1,85 @@
+#navigation .nav-icon{display:none}
+#navigation svg.phone-symbol{display:block;width:24px;height:24px;flex:none;color:var(--ink)}
+.phone #navigation .active svg{color:var(--green)}
+#page-course [hidden]{display:none!important}
+#courseTop,#courseMeter,#lessonTop,#blockHead{display:flex;align-items:center;gap:14px}
+#courseTop{justify-content:space-between;margin-bottom:20px}
+#courseTop h1{margin:0;font-size:32px}
+#courseMeter{font-weight:550;white-space:nowrap;flex:0 1 48%}
+#courseMeter .progress{flex:1;margin:0;height:8px;min-width:40px}
+#courseSplit{display:grid;grid-template-columns:minmax(265px,38%) minmax(0,1fr);gap:16px;height:calc(100dvh - 116px)}
+#blockSide,#page-course #unitLesson{min-width:0;margin:0!important;border:1px solid var(--line);border-radius:16px;padding:20px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--paper);overflow-wrap:anywhere}
+#blockHead h2{font-size:26px;margin:0}
+#catalog{position:relative}
+#page-course .course-view{position:absolute;top:0;right:0;margin:0}
+#page-course .course-view button{background:transparent;color:var(--green);border:0;font-size:13px;padding:6px 0}
+#page-course .course-view .active{display:none}
+#routePanel h3{margin:20px 0 7px;font-size:19px;color:var(--green)}
+#routePanel details{border-top:1px solid var(--line)}
+#routePanel summary{margin:0;padding:12px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;font-weight:500;list-style:none;background:transparent;color:var(--ink);border:0;width:100%;line-height:1.35}
+#routePanel summary::-webkit-details-marker{display:none}
+#routePanel summary:after{content:'';flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px}
+#routePanel details[open] summary{font-weight:700}
+#routePanel details[open] summary:after{transform:rotate(225deg);margin-top:8px}
+#routePanel .lessonRow{font:inherit;font-size:15px;display:flex;gap:11px;width:100%;text-align:left;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);background:none;min-height:44px;padding:10px}
+#routePanel .lessonRow:last-child{border-bottom:0}
+#routePanel .lessonRow[aria-current]{background:var(--green2);color:var(--green);border-radius:8px;border-color:transparent}
+.lessonRow small{display:block;color:var(--muted)}
+.lessonRow i{width:18px;height:18px;border:1px solid var(--muted);border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px/1 sans-serif}
+.lessonRow.done i{color:#fff;background:#064bff;border:0}
+.lessonRow[aria-current]:not(.done) i{border:3px solid var(--green2);background:var(--green)}
+#lessonTop{color:var(--green);font-size:17px}
+#backBlocks{display:none}
+#passedTag{margin-left:auto;font-size:14px;text-align:right}
+#lessonName{font-size:clamp(23px,2.4vw,34px);line-height:1.18;margin:12px 0 6px}
+#unitTitle{color:var(--muted);line-height:1.4;letter-spacing:0;margin:0;font-family:inherit;font-size:18px;font-weight:500}
+#page-course .lesson-tabs{border-bottom:1px solid var(--line);margin:18px 0 12px;gap:10px}
+#page-course .lesson-tabs .pill{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);font-size:17px;padding:12px 16px}
+#page-course .lesson-tabs .active{border-color:var(--green);color:var(--ink);font-weight:700}
+#unitTheory,#unitExamples{font-size:16px;line-height:1.55}
+#unitTheory h3{font-size:21px;margin:8px 0}
+#unitTheory .guide p{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+#unitTheory .guide strong{color:var(--green)}
+#unitTheory .guide .tip{border:0;padding:12px;margin:16px 0;background:var(--green2);border-radius:8px}
+#blockExtras{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+#blockExtras button,.exam button{background:var(--soft);border:0;color:var(--ink);border-radius:10px;padding:10px 12px}
+.exam button{width:100%;margin-top:8px;font-weight:600}
+#unitLesson #completeUnit{background:#064bff;color:white;min-height:44px}
+#unitLesson #unitFeedback{flex:1 1 180px}
+#page-course.active~footer{display:none}
+@media(min-width:641px) and (max-width:1050px){
+html:not(.phone) .app:has(#page-course.active){grid-template-columns:154px minmax(0,1fr)}
+html:not(.phone) .app:has(#page-course.active) .sidebar{padding:22px 8px}
+html:not(.phone) .app:has(#page-course.active) .logo{font-size:19px}
+html:not(.phone) .app:has(#page-course.active) #navigation button{gap:7px;padding:0 15px 0 4px}
+html:not(.phone) .app:has(#page-course.active) .nav-label{font-size:14px}
+#courseSplit{grid-template-columns:minmax(215px,37%) minmax(0,1fr);gap:10px}
+#blockSide,#page-course #unitLesson{padding:12px}
+#blockHead h2{font-size:21px}
+#routePanel .lessonRow{padding:9px 3px;gap:7px;font-size:14px}
+}
+.phone #courseSplit{display:block;height:auto}
+.phone #blockSide,.phone #page-course #unitLesson{border:0;overflow:visible;padding:0;background:none}
+.phone #courseTop{display:block;border-bottom:1px solid var(--line);padding-bottom:16px}
+.phone #courseTop h1{font-size:30px;margin-bottom:17px}
+.phone #courseMeter{font-size:15px}
+.phone #page-course.reading #blockSide,.phone #page-course.reading #courseTop,.phone #page-course:not(.reading) #unitLesson{display:none}
+.phone #backBlocks{display:block;background:none;color:var(--green);font-size:18px;padding:0;border:0;margin-right:auto}
+.phone #lessonTop{flex-wrap:wrap;gap:4px}
+.phone #passedTag:not(:empty){width:100%;text-align:left}
+.phone #lessonName{font-size:28px}
+.phone #unitTitle{font-size:17px}
+.phone .app:has(#page-course.active:not(.reading)) .identity{display:grid;position:absolute;right:var(--edge);top:calc(12px + env(safe-area-inset-top));padding:0;place-items:center;border:0;width:44px;height:44px;z-index:2}
+@media(prefers-reduced-motion:no-preference){
+.phone #page-course.reading #unitLesson{animation:lessonIn .23s ease-out}
+.phone #page-course:not(.reading) #blockSide{animation:blocksIn .2s ease-out}
+@keyframes lessonIn{from{transform:translateX(20px);opacity:.2}}
+@keyframes blocksIn{from{transform:translateX(-20px);opacity:.2}}
+}
+#navigation svg.phone-symbol{order:-1}#page-course #courseProgress{font-size:15px;color:var(--ink)}
+#guidePractice{margin-bottom:16px}
+#page-course #unitLesson .muted{font-size:15px}
+#page-course .lesson-tabs{scroll-margin-top:12px}
+#page-course #routePanel .lessonRow[aria-current]{background:var(--green2)}
+#page-course #routeView{font-size:13px}
+@media(min-width:641px) and (max-width:950px){#page-course #routeView{font-size:0}#page-course #routeView:after{content:'К блокам';font-size:13px}}

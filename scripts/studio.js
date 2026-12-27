@@ -1,7 +1,7 @@
 (()=>{
 // Each parallel text has explicit target units, a comprehension check and a writing task.
 const lessons=[
-['Pre-A1','Знакомство',[],'I am Anna. I am from London. I am a student. I am at home. My brother is at school.',
+['A1','Знакомство',[],'I am Anna. I am from London. I am a student. I am at home. My brother is at school.',
 'Я Анна. Я из Лондона. Я студентка. Я дома. Мой брат в школе.','Где Анна?','Дома|В школе|В парке','Представься в трёх фразах. Напиши своё имя, откуда ты и где ты сейчас.','10–20','student=студент, студентка|at home=дома'],
 ['A1.1','В студии',[1,2],'I am Max. I am an artist. I am in Rome. The studio is small. The windows are big. It is warm here. Is the studio quiet? Yes, it is.',
 'Я Макс. Я художник. Я в Риме. Студия маленькая. Окна большие. Здесь тепло. В студии тихо? Да.','Какие окна в студии?','Большие|Маленькие|Узкие','Напиши знакомому о своей комнате. Опиши её двумя прилагательными и задай вопрос с is или are.','20–30','quiet=тихий|warm=тёплый|window=окно'],
@@ -403,13 +403,14 @@ const texts24=[
 ]
 texts24.forEach(([en,ru,q,yes,no,task,word],j)=>{
  const [title,ids]=blocks24[j],level=learningStages.find(s=>s.blocks.includes(blocks24[j])).name.split(' ')[0]
- lessons.push([level,'Блок '+(j+1)+' · '+title,ids,en,ru,q,yes+'|'+no,task,j<5?'10–25':j<16?'25–50':j<27?'40–70':'60–100',word])
+ lessons.push([level,title,ids,en,ru,q,yes+'|'+no,task,j<5?'10–25':j<16?'25–50':j<27?'40–70':'60–100',word])
 })
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-story]')
  if(!b)return
  index=baseCount+Number(b.dataset.story);pos=0;dir=0;size=0;goto('practice');choose(Number(b.dataset.mode))
 })
+lessons.forEach(l=>l[0]=l[0].split('.')[0])
 const modes=['Грамматика и тесты','Чтение','Перевод','Письмо','История']
 let mode=0,index=0,dir=0,size=0,pos=0
 const root=$('studio'),ready=l=>l[2].every(n=>data.units.includes(n))
