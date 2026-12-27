@@ -58,8 +58,7 @@ function renderRoute(focus=false){
  if(row&&(row.getBoundingClientRect().bottom>side.getBoundingClientRect().bottom||row.getBoundingClientRect().top<side.getBoundingClientRect().top))side.scrollTop+=row.getBoundingClientRect().top-side.getBoundingClientRect().top-side.clientHeight/2
  }
 }
-function routePracticeNumbers(){
- const value=$('routeTestSelect').value;
+function routePracticeNumbers(value){
  if(value==='review')return dueReviewUnits();
  const [type,a,b]=value.split(':');
  if(type==='prior')return routeUnits.slice(0,routeUnits.indexOf(blocks24[a][1][0])).filter(n=>data.units.includes(n));
@@ -67,38 +66,13 @@ function routePracticeNumbers(){
  if(type==='stage')return learningStages.slice(0,+a+1).flatMap(s=>s.blocks.flatMap(x=>x[1]));
  return [];
 }
-function updateRoutePracticeDescription(){
- const review=$('routeTestSelect').value==='review';
- $('routeTestDescription').textContent=review?'К повторению: '+dueReviewUnits().length+' юнитов. Для каждого юнита нужно набрать 85%.':'Тест использует существующие задания приложения. 85% и выше — можно двигаться дальше; при меньшем результате рекомендуется повторить темы.';
-}
-function startRoutePractice(value){
- if(value.startsWith('prior:')&&!Array.from($('routeTestSelect').options).some(o=>o.value===value))$('routeTestSelect').add(new Option('Повторение · '+blocks24[value.split(':')[1]][0],value));
- practiceMode='route';$('routeTestSelect').value=value;goto('practice');buildPractice();
-}
-$('routeTestSelect').innerHTML='<option value="review">Повторение на сегодня</option>'+learningStages.map((s,si)=>'<optgroup label="'+esc(s.name.replace(/\.\d/,'').replace(/^(A1|A2) · /,'$1 · '))+'">'+s.blocks.map((b,bi)=>'<option value="block:'+si+':'+bi+'">'+esc(b[0])+'</option>').join('')+'<option value="stage:'+si+'">'+stageTest(si)+'</option></optgroup>').join('');
+function startRoutePractice(key){goto('practice');window.practice26.route(key)}
 $('routePanel').addEventListener('click',e=>{
  const unit=e.target.closest('[data-route-unit]');if(unit){openUnit(Number(unit.dataset.routeUnit));return}
  const test=e.target.closest('[data-route-test]');if(test)startRoutePractice(test.dataset.routeTest);
 });
 $('routeView').onclick=()=>{ $('routePanel').hidden=false;$('catalogPanel').hidden=true;$('routeView').classList.add('active');$('catalogView').classList.remove('active');renderRoute() };
 $('catalogView').onclick=()=>{ $('routePanel').hidden=true;$('catalogPanel').hidden=false;$('catalogView').classList.add('active');$('routeView').classList.remove('active') };
-$('practiceRoute').onclick=()=>startRoutePractice('review');
-$('routeTestSelect').onchange=buildPractice;
-$('checkBulkPractice').addEventListener('click',()=>{
- if(practiceMode!=='route'||!bulkSession.questions.length)return;
- const key=$('routeTestSelect').value,pct=Math.floor(100*bulkSession.right/bulkSession.questions.length)
- $('bulkPracticeResult').textContent+=' · '+pct+'% · '+masteryLabel(pct)
- if(key==='review'){
- for(const [n,list] of Object.entries(bulkSession.scores)){
- if(!bulkSession.advanced)bulkSession.advanced=new Set()
- if(!bulkSession.advanced.has(n)&&list.filter(Boolean).length/list.length>=.85){data.unitReviews[n].step++;bulkSession.advanced.add(n)}
- }
- updateRoutePracticeDescription()
- }else if(!key.startsWith('prior:')){
- data.tests24??={};data.tests24[key]=Math.max(data.tests24[key]||0,pct)
- }
- persist();renderRoute()
-});
 $('blockExtras').onclick=e=>{const b=e.target.closest('[data-route-test]');if(b)startRoutePractice(b.dataset.routeTest)}
 $('backBlocks').onclick=showBlocks
 $('toExercises').onclick=()=>{$('showExercises').click();$('showExercises').scrollIntoView({block:'start'})}

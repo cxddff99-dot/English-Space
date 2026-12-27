@@ -418,12 +418,11 @@ const init=()=>data.studio??={drafts:{},history:[]}
 const opts=(a,v)=>a.map((s,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+esc(s)+'</option>').join('')
 function choose(m){
  mode=m
- $('grammarCard').hidden=!!m;root.hidden=!m
- $('skills').innerHTML=modes.map((s,i)=>'<button class="secondary" aria-pressed="'+(i===m)+'">'+s+'</button>').join('')
- Array.from($('skills').children).forEach((b,i)=>b.onclick=()=>choose(i))
+ root.hidden=!m
  if(m) draw()
 }
 function draw(){
+ window.practice26.studio(mode)
  const db=init()
  if(mode===4){
  root.innerHTML='<h2>Проверенные работы</h2><p>Работы хранятся на этом устройстве и входят в резервную копию профиля.</p>'+ (db.history.map(h=>'<details><summary>'+esc(h.title)+' · '+esc(new Date(h.date).toLocaleString('ru'))+'</summary><p>'+esc(h.task)+'</p><h3>Мой ответ</h3><p class="reply">'+esc(h.answer)+'</p><h3>Разбор</h3><div class="reply">'+esc(h.reply)+'</div></details>').join('')||'<p class="note">Здесь появятся сохранённые разборы переводов и писем.</p>')
@@ -504,7 +503,5 @@ function draw(){
  db.history.unshift(item);persist();$('saved').textContent='Работа добавлена в историю.';$('archive').disabled=true
  }
 }
-document.addEventListener('click',e=>{if(e.target.closest('[data-route-test],[data-goto="practice"]'))choose(0)
- if(e.target.closest('[data-page="practice"]')&&mode)draw()})
-index=lessons.findLastIndex(ready);choose(0)
+index=lessons.findLastIndex(ready);window.openStudio=choose
 })()

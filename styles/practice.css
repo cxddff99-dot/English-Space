@@ -1,0 +1,97 @@
+#page-practice [hidden]{display:none!important}
+#page-practice{overflow-wrap:anywhere}
+#page-practice.active~footer{display:none}
+#pHome{display:grid;grid-template-columns:clamp(225px,31%,345px) minmax(0,1fr);gap:16px;height:calc(100dvh - 117px);min-height:420px}
+#pHome>.card{margin:0;padding:clamp(14px,1.6vw,24px);min-width:0;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#pHome h2,#session26 h2{margin:0;font-size:clamp(21px,2.1vw,30px)}
+#directions{position:static;display:block;background:var(--paper);color:var(--ink)}
+#directions section{border-bottom:1px solid var(--line);padding:14px 0}
+#directions section:last-child{border:0}
+#directions h3{margin:0 0 6px}
+#directions button,#pList .pRow,.plink,#analysis26 button{background:none;color:inherit;text-align:left;border:0;font:inherit;cursor:pointer}
+#directions button{padding:7px 10px;width:100%;border-radius:8px;display:block;min-height:36px}
+#directions button[aria-pressed=true]{background:var(--green2);color:var(--green);font-weight:600}
+#directions button:hover,#pList .pRow:hover{background:var(--soft)}
+#picker{display:flex;flex-direction:column;gap:12px}
+#pList{flex:1;overflow:auto;scrollbar-width:thin;min-height:120px}
+#pList .pRow{display:flex;align-items:center;width:100%;border-radius:0;border-bottom:1px solid var(--line);padding:14px 5px;gap:14px;min-height:50px;justify-content:space-between}
+#pList label.pRow{justify-content:flex-start}
+#pList small{display:block;color:var(--muted);margin-top:5px}
+#find26{position:sticky;top:0;background:var(--paper);padding:13px;font-size:16px}
+#pList input[type=checkbox]{width:21px;height:21px;accent-color:#064bff;flex:none;margin:0}
+#pBottom,.pFlex,.pActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#pBottom:not(:empty){border-top:1px solid var(--line);padding-top:14px;font-weight:600}
+#pBottom .primary{margin-left:auto}
+#pBottom button:disabled{opacity:.5}
+#page-practice .plink,#return26{color:var(--green);font-weight:550;padding:6px 0}
+#studioBack,#dirBack{display:none}
+.pFlex{justify-content:space-between}
+#trainingHead h2{margin-top:18px}
+#trainingHead .progress{height:5px;margin:7px 0 0}
+#jumps{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0;max-height:130px;overflow:auto;padding:2px}
+#jumps button{background:var(--soft);border:0;color:var(--ink);border-radius:8px;padding:7px 11px;min-width:38px;min-height:35px;font-size:15px}
+#jumps .filled{background:var(--green2);color:var(--green);font-weight:700}
+#session26 .assessment-question{margin:0;padding:19px 0;border:0;border-radius:0;border-top:1px solid var(--line);font-size:16px;scroll-margin:20px}
+#session26 .question-prompt{margin:8px 0}
+#session26 .choice-option{min-height:40px;margin:0}
+#session26 .pActions{position:sticky;bottom:0;background:var(--paper);justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;z-index:2}
+#session26 #checkBulkPractice{width:auto;margin:0!important}
+#report{padding:0 6px 32px}
+#report .scoreLine{margin:20px 0 8px;flex-wrap:nowrap}
+#report h2,#score26{font-size:clamp(25px,3vw,42px);line-height:1.15;margin:0;letter-spacing:-.03em}
+#score26{position:relative;flex:none;margin-right:8px}
+.spark{position:absolute;height:8px;width:4px;top:50%;right:35%;border-radius:2px;pointer-events:none}
+#report .progress{height:7px;margin:20px 0 36px}
+#scoreBar{transition:none;background:#064bff;width:0}
+#report h3{font-size:24px;margin:0}
+.heading26{margin-bottom:18px}
+#analysis26 details{border-top:1px solid var(--line)}
+#analysis26 details:last-child{border-bottom:1px solid var(--line)}
+#analysis26 summary{display:flex;align-items:center;list-style:none;border:0;border-radius:0;width:100%;background:transparent;color:var(--ink);margin:0;padding:16px 3px;gap:12px;font-weight:400;font-size:17px}
+#analysis26 summary::-webkit-details-marker{display:none}
+#analysis26 summary span{margin-left:auto;text-align:right;font-size:15px}
+#analysis26 summary small{color:var(--muted)}
+#analysis26 [open] summary small{display:none}
+#analysis26 summary:after{content:'';flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 5px}
+#analysis26 details[open] summary:after{transform:rotate(225deg);margin-top:6px}
+.unitTabs{display:flex;gap:18px;flex-wrap:wrap}
+#analysis26 .unitTabs button{color:var(--green);border-radius:0;padding:6px 3px}
+#analysis26 .unitTabs [aria-pressed=true]{box-shadow:inset 0 -3px var(--green);font-weight:700}
+.reviewContent{padding:0 8px 16px}
+.reviewContent h4{margin:12px 0;color:var(--muted);font-weight:500}
+.reviewItem{font-size:17px;line-height:1.55;margin-bottom:8px}
+.reviewItem small{display:block;color:var(--muted);margin-top:4px}
+.reviewItem del{color:#c6382e;font-weight:600}
+.reviewItem ins{color:#078144;text-decoration:none;font-weight:650}
+.dark .reviewItem del{color:#ff938e}.dark .reviewItem ins{color:#6dd9a3}
+#report .pActions{margin-top:24px;gap:22px}
+.phone #pHome{display:block;height:auto}
+.phone #pHome>.card{height:auto;overflow:visible}
+.phone #pHome.picked #directions,.phone #pHome:not(.picked) #picker,.phone #pHome:not(.picked) #studio{display:none}
+.phone #dirBack,.phone #studioBack{display:block}
+.phone #pList{overflow:visible}
+.phone #pBottom:not(:empty){background:var(--paper);position:sticky;bottom:calc(74px + var(--bottom));padding:10px 0;gap:6px}
+.phone #pBottom .primary{width:100%}
+.phone #find26{top:env(safe-area-inset-top)}
+.phone #session26 .pActions{position:static}
+.phone #session26 #checkBulkPractice{width:100%}
+.phone #analysis26 summary{gap:7px;font-size:16px}
+.phone #analysis26 summary small{display:none}
+.phone #analysis26 summary span{font-size:13px;flex-shrink:0;max-width:38%}
+.phone #report{padding:0}
+.phone #report h3{font-size:21px}
+.phone #report .progress{margin-bottom:23px}
+.phone .unitTabs{gap:10px}
+.phone #pHome #directions button{min-height:44px}
+.phone #jumps{max-height:155px}
+.phone #jumps button{min-width:43px}
+@media(min-width:641px) and (max-width:1000px){
+html:not(.phone) .app:has(#page-practice.active){grid-template-columns:153px minmax(0,1fr)}
+.app:has(#page-practice.active) .sidebar{padding:18px 8px}
+.app:has(#page-practice.active) .logo{font-size:19px}
+.app:has(#page-practice.active) #navigation button{gap:7px;padding:0 13px 0 4px}
+.app:has(#page-practice.active) .nav-label{font-size:14px}
+#pHome{gap:9px;grid-template-columns:198px minmax(0,1fr)}
+#pHome>.card{padding:12px}
+#directions button{font-size:14px}
+}

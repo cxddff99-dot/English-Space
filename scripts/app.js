@@ -38,7 +38,7 @@ try{
 data=restoreData(data);
 
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Не удалось сохранить данные. Возможно, хранилище браузера заполнено. Экспортируй резервную копию.')}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function goto(p){if(p==='practice'&&bulkSession?.questions.length===3)makeBulkSet();document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'instant'});if(typeof updateShell==='function')updateShell(p)}
+function goto(p){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'instant'});if(typeof updateShell==='function')updateShell(p)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.goto)));
 let filter='all';
 
@@ -116,22 +116,13 @@ $('known').addEventListener('click',()=>rateWord(true));$('again').addEventListe
 $('wordForm').addEventListener('submit',e=>{e.preventDefault();let en=$('en').value.trim(),ru=$('ru').value.trim();if(en&&ru){data.words.push({id:Date.now(),en,ru,custom:true,due:0,interval:0,seen:0});$('en').value='';$('ru').value='';persist();render()}});$('customWords').addEventListener('click',e=>{let b=e.target.closest('[data-delword]');if(b){data.words.splice(+b.dataset.delword,1);persist();render()}});
 function renderWordsList(){$('customWords').innerHTML=data.words.map((w,i)=>`<div class="task"><span style="flex:1"><b>${esc(w.en)}</b> — ${esc(w.ru)}</span>${w.custom?'<button class="secondary" data-delword="'+i+'">Удалить</button>':''}</div>`).join('')||'<div class="empty">Добавленные тобой слова появятся здесь.</div>'}
 
-// Mixed practice uses the same individual unit questions and common feedback.
-function makeBulkSet(){$('setCount').textContent='24 задания';
-  const pool=allUnits.flatMap(u=>questionsForUnit(u));
-  bulkSession={questions:shuffleArray(pool).slice(0,24),counted:0,right:0};
-  $('bulkPracticeResult').hidden=true;
-  $('bulkPractice').innerHTML=bulkSession.questions.map((q,i)=>renderQuestion(q,i,'bq')).join('');
-}
-$('newPracticeSet').addEventListener('click',()=>{makeBulkSet()});
-$('checkBulkPractice').addEventListener('click',()=>evaluateSet(bulkSession,'bq','bulkPracticeResult'));
 function renderStats(){let pct=data.quiz.total?Math.round(data.quiz.right/data.quiz.total*100):0,due=dueWords().length;$('pWords').textContent=data.words.length;$('pAnswers').textContent=data.quiz.total;$('pAccuracy').textContent=data.quiz.total?pct+'%':'—';$('levels').innerHTML=[['A0','Старт и основы',Math.min(100,Math.round(data.units.length/10*100))],['A1','Базовое общение',Math.min(100,Math.round(data.units.length/35*100))],['A2','Повседневные ситуации',Math.min(100,Math.round(data.units.length/70*100))],['B1','Самостоятельное использование',Math.min(100,Math.round(data.units.length/115*100))]].map(([l,d,v])=>`<div style="margin:15px 0"><div class="barrow"><b>${l}</b><span class="muted">${d} · ${v}%</span></div><div class="progress"><span style="width:${v}%"></span></div></div>`).join('')}
 function render(){document.body.classList.toggle('dark',data.theme==='dark');renderUnits();renderWordsList();renderCard();renderStats()}
 $('theme').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';persist();render()});
 $('export').addEventListener('click',()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='english-space-backup.json';a.click();URL.revokeObjectURL(u)});
-$('import').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.units)||!Array.isArray(d.words)||!d.quiz)throw Error();data=restoreData(d);unitSession=null;$("unitLesson").hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;makeBulkSet();localStorage.setItem(KEY,JSON.stringify(data));location.reload();return}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''});
+$('import').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.units)||!Array.isArray(d.words)||!d.quiz)throw Error();data=restoreData(d);unitSession=null;$("unitLesson").hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;localStorage.setItem(KEY,JSON.stringify(data));location.reload();return}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''});
 function resumeCourse(){
   const next=allUnits.find(u=>u.n===data.lastUnit && !data.units.includes(u.n))||allUnits.find(u=>u.n===routeUnits.find(n=>!data.units.includes(n)))||allUnits[0];
   openUnit(next.n);
 }
-render();makeBulkSet();
+render();

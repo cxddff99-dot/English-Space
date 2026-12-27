@@ -54,65 +54,6 @@ function lessonTab(tab) {
 $('showTheory').onclick = () => lessonTab('theory');
 $('showExercises').onclick = () => lessonTab('exercises');
 
-const selectedPracticeUnits = new Set([data.lastUnit || 1]);
-function practiceUnitNumbers() {
-  if(practiceMode==='route') return routePracticeNumbers();
-  if(practiceMode==='blocks') return practiceBlocks[Number($('blockSelect').value)||0].units;
-  if($('practiceScope').value==='completed') return allUnits.filter(u=>data.units.includes(u.n)).map(u=>u.n);
-  if($('practiceScope').value==='multiple') return [...selectedPracticeUnits].sort((a,b)=>a-b);
-  return [Number($('practiceUnit').value)];
-}
-function buildPractice() {
-  const numbers = practiceUnitNumbers();
-  const buckets = numbers.map(n=>shuffleArray(questionsForUnit(allUnits[n-1])));
-  // One question per unit in each round keeps every selected topic represented.
-  const questions = [];
-  const limit = Math.max(24,numbers.length);
-  for(let round=0;questions.length<limit;round++){
-    let added=false;
-    for(const bucket of buckets){
-      if(bucket[round] && questions.length<limit){questions.push(bucket[round]);added=true}
-    }
-    if(!added)break;
-  }
-  bulkSession={questions,counted:0,right:0};
-  $('bulkPractice').innerHTML=questions.map((q,i)=>renderQuestion(q,i,'bq')).join('') ||
-    '<p class="empty">'+(practiceMode==='route'?'На сегодня повторений пока нет.':$('practiceScope').value==='completed'?'Пройденных юнитов пока нет. Можно выбрать один или несколько юнитов.':'Выбери хотя бы один юнит.')+'</p>';
-  $('setCount').textContent=questions.length+' заданий';
-  $('practiceCoverage').textContent=numbers.length?'Юниты: '+numbers.join(', '):'';
-  $('selectedCount').textContent='Выбрано юнитов: '+selectedPracticeUnits.size;
-  $('bulkPracticeResult').hidden=true;
-  $('checkBulkPractice').hidden=!questions.length;
-  $('practiceTitle').textContent=practiceMode==='route'?'Маршрут и повторение':practiceMode==='blocks'?'Тематический тест':'Практика по юнитам';
-  $('practiceRoute').classList.toggle('active',practiceMode==='route');
-  $('routePracticeControls').hidden=practiceMode!=='route';
-  if(practiceMode==='route' && typeof updateRoutePracticeDescription==='function')updateRoutePracticeDescription();
-  $('practiceUnits').classList.toggle('active',practiceMode==='units');
-  $('practiceBlocks').classList.toggle('active',practiceMode==='blocks');
-  $('unitPracticeControls').hidden=practiceMode!=='units';
-  $('blockControls').hidden=practiceMode!=='blocks';
-  $('practiceUnit').hidden=$('practiceScope').value!=='single';
-  $('multiPicker').hidden=$('practiceScope').value!=='multiple';
-  const block=practiceBlocks[Number($('blockSelect').value)||0];
-  const passed=block.units.filter(n=>data.units.includes(n)).length;
-  $('blockDescription').textContent='Additional exercises '+block.exercises+' · юниты '+block.ranges+
-    '. Пройдено '+passed+' из '+block.units.length+'. Структура блока сверена с PDF. Задания взяты из упражнений приложения.';
-}
-$('practiceUnit').innerHTML=allUnits.map(u=>'<option value="'+u.n+'">'+u.n+' · '+esc(u.title)+'</option>').join('');
-$('practiceUnit').value=String(data.lastUnit||1);
-$('practiceChoices').innerHTML=allUnits.map(u=>'<label><input type="checkbox" value="'+u.n+'" '+(selectedPracticeUnits.has(u.n)?'checked':'')+'> '+u.n+' · '+esc(u.title)+'</label>').join('');
-$('blockSelect').innerHTML=practiceBlocks.map((b,i)=>'<option value="'+i+'">'+b.exercises+' · '+esc(b.title)+' · юниты '+b.ranges+'</option>').join('');
-$('practiceChoices').onchange=e=>{
-  const n=Number(e.target.value);
-  if(e.target.checked)selectedPracticeUnits.add(n);else selectedPracticeUnits.delete(n);
-  buildPractice();
-};
-$('practiceScope').onchange=buildPractice;
-$('practiceUnit').onchange=buildPractice;
-$('blockSelect').onchange=buildPractice;
-$('practiceBlocks').onclick=()=>{practiceMode='blocks';buildPractice()};
-$('practiceUnits').onclick=()=>{practiceMode='units';buildPractice()};
-$('newPracticeSet').addEventListener('click',buildPractice);
 $('reviewWords').onclick = () => {goto('vocab');$('review').open=true};
 $('profileName').value = data.userName || 'Сергей';
 $('profileForm').onsubmit = e => {
@@ -153,7 +94,7 @@ window.addEventListener('resize',moveDot);
 new ResizeObserver(moveDot).observe($('navigation'));
 document.fonts.ready.then(moveDot);
 renderAvatars();clock();setInterval(clock,30000);
-lessonTab('theory');buildPractice();goto('home');
+lessonTab('theory');goto('home');
 
 function restoreDraft(n) {
   const values = data.drafts?.[n] || {};
