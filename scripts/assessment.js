@@ -71,7 +71,7 @@ function renderQuestion(q,i,prefix){
   }else if(q.type==='choice'){
     control='<div class="choice-options">'+q.options.map((o,j)=>'<label class="choice-option"><input type="radio" name="'+key+'" value="'+j+'"> <span>'+esc(o)+'</span></label>').join('')+'</div>';
   }else if(q.type==='fix'){
-    prompt=esc(q.incorrect);control=fieldHtml(key,kind);
+    prompt=esc(q.incorrect);control='<p class="note">Можно написать исправленное слово, фразу или предложение целиком.</p>'+fieldHtml(key,kind);
   }else if(q.type==='translate'){
     prompt=esc(q.ru);control=q.alts.length?fieldHtml(key,kind):'<p class="note">Составь перевод из данных слов (можно использовать сокращения): '+q.words.map(esc).join(' / ')+'</p>'+fieldHtml(key,kind);
   }else{
@@ -95,6 +95,19 @@ function sentenceCorrection(expected,given,q){
   if(!keep.size||keep.size===a.length)return targetedCorrection(q);
   return a.map((w,k)=>keep.has(k)?esc(w):'<u>'+esc(w)+'</u>').join(' ');
 }
+function shortCorrection(q,given){
+  const value=normalizeAnswer(given);
+  if(!value||value===normalizeAnswer(q.wrong))return false;
+  const valid=s=>matchesAnswer(s,q.sentence,q.alts);
+  if(valid(q.pre+given+q.post))return true;
+  // Compare only the changed span, restoring shared context before grading.
+  const a=normalizeAnswer(q.target).split(' '), b=normalizeAnswer(q.wrong).split(' ');
+  let l=0,r=0;
+  while(l<a.length&&a[l]===b[l])l++;
+  while(r<Math.min(a.length,b.length)-l&&a[a.length-1-r]===b[b.length-1-r])r++;
+  if(!l&&!r||l+r===a.length)return false;
+  return valid(q.pre+[...a.slice(0,l),given,...a.slice(a.length-r)].join(' ')+q.post);
+}
 function evaluateQuestion(q,i,prefix){
   const key=prefix+i;
   if(q.type==='multi'){
@@ -109,7 +122,7 @@ function evaluateQuestion(q,i,prefix){
     given=radio?q.options[+radio.value]:'';
   }else given=$(key).value.trim();
   if(!given)return {answered:false,ok:false};
-  const ok=q.type==='choice'?given===q.sentence:(matchesAnswer(given,q.sentence,q.alts)||(q.type==='fill'&&matchesAnswer(q.pre+given+q.post,q.sentence,q.alts)));
+  const ok=q.type==='choice'?given===q.sentence:(matchesAnswer(given,q.sentence,q.alts)||(q.type==='fix'&&shortCorrection(q,given))||(q.type==='fill'&&matchesAnswer(q.pre+given+q.post,q.sentence,q.alts)));
   return {answered:true,ok,correction:q.type==='fill'||q.type==='choice'?targetedCorrection(q):sentenceCorrection(q.sentence,given,q)};
 }
 function evaluateSet(session,prefix,summaryId){

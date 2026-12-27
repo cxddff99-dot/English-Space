@@ -97,6 +97,9 @@
   for(let i=0;i<Math.max(...buckets.map(b=>b.length))&&qs.length<max;i++){
    for(const b of buckets)if(b[i]&&qs.length<max)qs.push(b[i])
   }
+  start(key,name,ns,qs)
+ }
+ function start(key,name,ns,qs){
   session={key,name,ns,questions:qs,counted:0,right:0}
   tab('session26')
   $('trainingHead').innerHTML='<div class="pFlex">'+link('‹ К выбору тем','back26')+'<span id="num26"></span></div><div class="progress"><span id="answered26"></span></div><h2>'+esc(name)+'</h2><p class="muted">'+(ns.length<=3?ns.map(title).join(' / '):units(ns.length)+' · '+qs.length+' заданий')+'</p><div id="jumps">'+qs.map((_,i)=>'<button data-jump="'+i+'">'+(i+1)+'</button>').join('')+'</div>'
@@ -123,7 +126,7 @@
   if(q.type==='choice')return q.options[inputs.findIndex(x=>x.checked)]||''
   if(q.type==='multi')return q.segments.map((s,j)=>s+(inputs[j]?.value||'')).join('')
   const v=inputs[0].value.trim()
-  return q.type==='fill'?q.pre+v+q.post:v
+  return v
  }
  $('checkBulkPractice').onclick=()=>{
   if(!session||session.checked)return
@@ -133,10 +136,11 @@
   const {key,name,questions,ns}=session
   const rows=questions.map((q,i)=>{
    const r=evaluateQuestion(q,i,'bq')
-   return {id:q.id,n:q.unit,state:r.ok?1:r.answered?0:-1,answer:r.answered?supplied(q,i):''}
+   return {id:q.id,n:q.unit,...(q.type==='order'?{words:q.words}:{}),state:r.ok?1:r.answered?0:-1,answer:r.answered?supplied(q,i):''}
   })
   evaluateSet(session,'bq','bulkPracticeResult')
-  const pct=Math.floor(100*session.right/rows.length)
+  const raw=100*session.right/rows.length
+  const pct=Math.min(raw<80?79:raw<85?84:raw<100?99:100,Math.round(raw))
   if(key==='review'){
    for(const [n,marks] of Object.entries(session.scores))if(dueReviewUnits().includes(+n)&&marks.filter(Boolean).length/marks.length>=.85)data.unitReviews[n].step++
   }else if(/^(stage|block):/.test(key)){
@@ -173,18 +177,16 @@
   }
   timer=requestAnimationFrame(frame)
  }
- function diff(a,b,tag){
-  const words=s=>s.match(/[\p{L}\p{N}’']+|[^\p{L}\p{N}’']+/gu)||[]
-  const x=words(a),y=words(b)
-  const dp=Array.from({length:x.length+1},()=>new Uint16Array(y.length+1))
-  const eq=(i,j)=>x[i].toLowerCase()===y[j].toLowerCase()
-  for(let i=x.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)dp[i][j]=eq(i,j)?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1])
-  let j=0
-  return x.map((w,i)=>{
-   while(j<y.length&&!eq(i,j)&&dp[i][j+1]>dp[i+1][j])j++
-   if(j<y.length&&eq(i,j)){j++;return esc(w)}
-   return '<'+tag+'>'+esc(w)+'</'+tag+'>'
-  }).join('')
+ function question(r){
+  const q=questionsForUnit(allUnits[r.n-1]).find(x=>x.id===r.id)
+  if(q&&r.words)q.words=r.words
+  return q
+ }
+ function review(q,r,num){
+  const prompt={fix:q.incorrect,translate:q.ru,choice:q.options?.join(' / '),order:r.words?.join(' / ')||'Порядок слов не сохранён',fill:q.pre+'___'+q.post,multi:q.segments?.join('___')}[q.type]
+  const accepted=r.state===0&&q.type==='fix'&&shortCorrection(q,r.answer)
+  const cell=(label,v)=>'<div><small>'+label+'</small>'+v+'</div>'
+  return '<article class="reviewItem"><b><span>№ '+num+'</span>'+esc(exerciseTypes[q.type])+'</b><div class="compare261">'+cell('Задание',esc(prompt))+cell('Твой ответ',r.state===-1?'Пропущено':accepted?'<ins>'+esc(r.answer)+'</ins>':'<del>'+esc(r.answer)+'</del>')+cell('Правильный ответ','<ins>'+esc(q.sentence)+'</ins>')+'</div><small>'+(accepted?'Теперь такой короткий ответ засчитывается. Результат прошлой попытки сохранён. ': '')+esc(q.why)+'</small></article>'
  }
  function report(h,play){
   lastReport=h;tab('report')
@@ -193,15 +195,16 @@
   const repeat=[...new Set(misses.map(r=>r.n))]
   const target=Math.ceil(rows.length*.85)-right
   const test=/^(stage|block|theme):/.test(key)
-  root.innerHTML='<div class="pFlex">'+link('‹ Практика','exit26')+link('История попыток','history26')+'</div><div class="pFlex scoreLine"><h2>'+esc(name)+'</h2><b id="score26"></b></div><p class="muted">'+right+' из '+rows.length+' верно · '+errors(misses.length-skip)+(skip?' · Пропущено '+skip:'')+(test?(target>0?' · До зачёта ещё '+target+' '+plural(target,'верный ответ','верных ответа','верных ответов'):' · Зачёт ✓'):'')+'</p><div class="progress"><span id="scoreBar"></span></div><div class="pFlex heading26"><h3 id="focusTitle"></h3>'+link('','toggle26')+'</div><div id="analysis26"></div><div class="pActions">'+(repeat.length?'<button class="primary" id="fix26">Повторить '+units(repeat.length)+' →</button>':'')+link('Пройти заново','again26')+'</div>'
+  root.innerHTML='<div class="pFlex">'+link('‹ Практика','exit26')+link('История попыток','history26')+'</div><div class="pFlex scoreLine"><h2>'+esc(name)+'</h2><b id="score26"></b></div><p class="muted">'+right+' из '+rows.length+' верно · '+errors(misses.length-skip)+(skip?' · Пропущено '+skip:'')+(test?(target>0?' · До зачёта ещё '+target+' '+plural(target,'верный ответ','верных ответа','верных ответов'):' · Зачёт ✓'):'')+'</p><div class="progress"><span id="scoreBar"></span></div><div class="pFlex heading26"><h3 id="focusTitle"></h3>'+link('','toggle26')+'</div><div id="analysis26"></div><div class="pActions">'+(repeat.length?'<button class="primary" id="fix26">Повторить '+(skip===misses.length?'пропущенные':skip?'ошибки и пропуски':'ошибки')+' →</button>':'')+link('Пройти заново','again26')+'</div>'
   $('exit26').onclick=home;$('history26').onclick=()=>select('log')
-  $('again26').onclick=()=>launch(key,name,ns)
-  if(repeat.length)$('fix26').onclick=()=>launch('fix','Закрепление тем',repeat,rows.map(r=>r.id))
+  const retry=items=>start('retry', 'Работа над ошибками',[...new Set(items.map(r=>r.n))],items.map(question).filter(Boolean))
+  $('again26').onclick=()=>key==='retry'?retry(rows):launch(key,name,ns)
+  if(repeat.length)$('fix26').onclick=()=>retry(misses)
   let showAll=!misses.length
   function build(){
-   $('focusTitle').textContent=showAll?'Все результаты':'Что повторить'
+   $('focusTitle').textContent=showAll?'Все результаты':'Разбор ошибок'
    $('toggle26').textContent=showAll?'К ошибкам':'Все '+units(ns.length)
-   $('toggle26').hidden=!misses.length
+   $('toggle26').hidden=!misses.length||ns.length===1
    const topics=blocks24.map(([label,ids])=>{
     const a=rows.filter(r=>ids.includes(r.n))
     return {label,a,bad:a.filter(r=>r.state!==1)}
@@ -223,8 +226,8 @@
      box.innerHTML='<h4>'+title(n)+'</h4>'+matches.map(r=>{
       const q=pool.find(q=>q.id===r.id)
       if(!q)return '<p>'+esc(r.answer)+'</p>'
-      if(r.state===1)return '<p>✓ '+esc(r.answer)+'</p>'
-      return '<div class="reviewItem">'+(r.state===-1?'Пропущено · '+esc(q.sentence):diff(r.answer,q.sentence,'del')+' &nbsp; → &nbsp; '+diff(q.sentence,r.answer,'ins'))+'<small>'+esc(q.why)+'</small></div>'
+      if(r.state===1)return '<p>№ '+(rows.indexOf(r)+1)+' ✓ '+esc(r.answer)+'</p>'
+      return review(q,r,rows.indexOf(r)+1)
      }).join('')+link('К теории ↗','theory26-'+index)
      box.lastElementChild.onclick=()=>{
       goto('course');openUnit(n);lessonTab('theory');$('unitLesson').scrollTop=0
@@ -239,6 +242,9 @@
     })
     d.ontoggle=()=>{if(d.open&&!box.childElementCount)open(ids[0])}
     d.open=index===0&&!showAll
+    if(ns.length===1){
+     d.className='single261';d.open=true;open(ids[0])
+    }
     area.append(d)
    })
   }

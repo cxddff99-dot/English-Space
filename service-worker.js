@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-space-v19';
+const CACHE_NAME = 'english-space-v20';
 const APP_SHELL = [
   './', './index.html','./scripts/practice.js','./styles/practice.css','./styles/course.css','./styles/phone.css','./scripts/phone.js', './manifest.webmanifest',
   './art/paper.png','./art/study.png','./styles/app-shell.css','./scripts/app-shell.js','./data/practice-blocks.js','./data/route.js','./scripts/route.js','./scripts/studio.js','./styles/main.css', './scripts/app.js', './scripts/assessment.js', './data/lessons/units.js',
