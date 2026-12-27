@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="English Space"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-180.png"><title>English Space — личный кабинет английского</title>
 <link rel="stylesheet" href="./styles/main.css">
-<link rel="stylesheet" href="./styles/app-shell.css"></head>
+<link rel="stylesheet" href="./styles/app-shell.css"><link rel="stylesheet" href="./styles/phone.css"><script defer src="./scripts/phone.js"></script></head>
 <body><div class="app">
 <aside class="sidebar"><div class="logo">englishspace<span>.</span></div><nav id="navigation" aria-label="Разделы"><button data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">Главная</span></button><button data-page="course"><span class="nav-icon">▤</span><span class="nav-label">Курс</span></button><button data-page="practice"><span class="nav-icon">✎</span><span class="nav-label">Практика</span></button><button data-page="vocab"><span class="nav-icon">▣</span><span class="nav-label">Словарь</span></button><button data-page="progress"><span class="nav-icon">♙</span><span class="nav-label">Профиль</span></button><span id="navDot" aria-hidden="true"></span></nav><button class="identity" data-goto="progress"><span id="sideAvatar"></span><span id="sideName"></span></button></aside><main>
 <section class="section" id="page-home"><header class="page-head"><h1>Главная</h1><time id="clock"></time></header><h2 id="greeting"></h2>
@@ -29,7 +29,7 @@
 <section class="section" id="page-progress"><h1>Профиль</h1><div class="card"><form id="profileForm"><label for="profileName">Твоё имя</label><div class="row"><input id="profileName" class="field" maxlength="32" required><button class="primary">Сохранить</button></div></form><h3>Аватар</h3><div id="avatars" class="pills"></div><button id="theme" class="secondary">Сменить тему</button></div>
 <div class="stats"><div class="stat"><strong id="pUnits">0</strong><span class="muted">юнитов</span></div><div class="stat"><strong id="pWords">0</strong><span class="muted">слов</span></div><div class="stat"><strong id="pAnswers">0</strong><span class="muted">ответов</span></div><div class="stat"><strong id="pAccuracy">—</strong><span class="muted">точность</span></div></div>
 <div id="levels" hidden></div><div class="card"><h2>Резервная копия</h2><p class="note">Данные хранятся локально в браузере на этом устройстве. Экспортируй резервную копию перед переносом или очисткой данных браузера.</p><div class="row wrap"><button class="primary" id="export">Экспортировать данные</button><button class="secondary" id="import">Импортировать</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="note" style="margin-top:12px">Для переноса на другое устройство: экспортируй файл здесь, открой приложение там и импортируй его.</p></div>
-</section><footer>English Space · Личное учебное пространство · Версия 2.4 · учебный маршрут</footer>
+</section><footer>English Space · Личное учебное пространство · Версия 2.4.1 · учебный маршрут</footer>
 </main></div>
 
 <script src="./data/lessons/units.js" defer></script>

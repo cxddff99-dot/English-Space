@@ -1,4 +1,4 @@
-# English Space — версия 2.4
+# English Space — версия 2.4.1
 
 Личное приложение для изучения английского. Структура курса сверена с Raymond Murphy, Essential Grammar in Use, Fourth Edition (2015). Теория, примеры и упражнения сформулированы для English Space.
 

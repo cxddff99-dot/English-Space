@@ -1,0 +1,92 @@
+#navigation svg.phone-symbol{display:none}
+.phone{--edge:clamp(12px,4vw,20px);--bottom:max(10px,env(safe-area-inset-bottom));scroll-padding-block:16px calc(88px + var(--bottom))}
+.phone .app{display:block}
+.phone main{padding:calc(16px + env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) calc(98px + var(--bottom)) max(var(--edge),env(safe-area-inset-left));overflow-wrap:anywhere}
+.phone .sidebar{display:contents}
+.phone :is(.logo,#sideName,.nav-icon,.nav-label){display:none}
+.phone .identity{display:none}
+.phone .app:has(#page-home.active) .identity{display:grid;place-items:center;position:absolute;top:calc(12px + env(safe-area-inset-top));right:max(var(--edge),env(safe-area-inset-right));padding:0;width:44px;height:44px;border:0;z-index:2}
+.phone #sideAvatar{background:white}
+.phone #navigation{position:fixed;inset:auto 0 var(--bottom);margin:auto;width:min(92%,450px);height:62px;padding:4px 8px;grid-template-columns:repeat(5,1fr);gap:0;z-index:50;border-radius:40px;background:#fcfdffe8;border:1px solid #cad4e4;box-shadow:0 6px 24px #0b15282b,inset 0 1px 5px #ffffff18;backdrop-filter:blur(19px) saturate(145%);-webkit-backdrop-filter:blur(19px) saturate(145%)}
+.phone .dark #navigation{background:#242d3dda;border-color:#536077}
+.phone #navigation button{display:grid;place-items:center;padding:0;position:relative;height:52px;color:var(--ink);border-radius:40px}
+.phone #navigation button.active{background:radial-gradient(circle at center,rgba(49,101,255,.19) 24px,transparent 25px)}
+.phone #navigation svg.phone-symbol{display:block;width:24px;height:24px}
+.phone #navigation #navDot{top:auto;bottom:6px;right:auto;left:8px;width:calc((100% - 16px)/5);height:6px;background:none;transform:translateX(var(--x,0%))!important}
+.phone #navDot:after{content:'';display:block;margin:auto;width:6px;height:6px;border-radius:50%;background:#4379ff}
+.phone [data-page=course].active~#navDot{--x:100%}
+.phone [data-page=practice].active~#navDot{--x:200%}
+.phone [data-page=vocab].active~#navDot{--x:300%}
+.phone [data-page=progress].active~#navDot{--x:400%}
+.phone .app:has(:is(input:not([type=radio],[type=checkbox]),textarea):focus) #navigation{visibility:hidden}
+.phone .page-head{align-items:flex-start;flex-direction:column;gap:6px;padding:0 50px 12px 0;margin-bottom:14px}
+.phone h1,.phone #greeting{font-size:clamp(23px,6vw,27px);line-height:1.22;margin:0 0 14px}
+.phone .page-head h1{margin:0}
+.phone h2{font-size:20px;line-height:1.26;margin:0}
+.phone .card{padding:14px;margin-bottom:12px}
+.phone .grid{display:block}
+.phone .continue-card{display:grid;gap:12px;justify-content:stretch;justify-items:start}
+.phone .continue-card p{margin:0;font-size:14px}
+.phone #resumeTitle{font-size:clamp(18px,4.9vw,22px);margin:7px 0}
+.phone .week-chart{height:119px;padding:6px 0;gap:5px}
+.phone .day{gap:4px;min-width:0}
+.phone .day i{max-height:72px}
+.phone #homeProgress{margin:6px 0;font-size:34px}
+.phone #page-home .progress{position:relative;margin:10px 46px 8px 0;height:8px;overflow:visible}
+.phone #homeBar{background:#2457ff}
+.phone #page-home .progress:after{content:attr(data-percent);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);font-size:14px}
+.phone #page-home .progress+p{display:none}
+.phone main :is(button,input,textarea,select,summary){max-width:100%;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.phone main :is(input:not([type=radio],[type=checkbox]),select,textarea){font-size:16px;scroll-margin-block:65px}
+.phone main :is(input[type=checkbox],input[type=radio]){min-height:0;flex-shrink:0}
+.phone main select.field{width:100%;white-space:nowrap;text-overflow:ellipsis}
+.phone .barrow,.phone .row,.phone .tools{display:flex;flex-wrap:wrap;gap:8px}
+.phone :is(.barrow,.grid,.row,.tools,.pills,.choice-option,.task,.actions)>*{min-width:0;max-width:100%}
+.phone .tools button{padding:8px;margin:0;text-decoration:none;background:var(--soft);border-radius:10px}
+.phone #page-course>.card,.phone #page-course #unitLesson{padding:0}
+.phone #unitTitle{font-size:23px;margin-bottom:12px}
+.phone .route-block summary{align-items:center;padding:9px;border-radius:10px;gap:6px;flex-wrap:wrap}
+.phone .route-block summary b{flex:1 1 140px}
+.phone .route-block{padding:9px 0}
+.phone .route-test{margin-top:0}
+.phone .route-unit{gap:6px;font-size:15px;line-height:1.45}
+.phone .unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phone .lesson{padding:10px 0}
+.phone .assessment-question{padding:12px;margin:12px 0}
+.phone .choice-option{min-height:44px;display:flex;align-items:center}
+.phone #skills{display:grid;grid-template-columns:1fr 1fr}
+.phone #skills button:first-child{grid-column:1/-1}
+.phone #skills button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.phone #studio .story{padding:12px;font-size:18px;line-height:1.6}
+.phone #studio .actions>*{flex:1 1 155px;justify-content:center;text-align:center}
+.phone #studio textarea{font-size:16px;min-height:160px}
+.phone .practice-choices{grid-template-columns:minmax(0,1fr)}
+.phone #wordForm,.phone #profileForm .row,.phone #page-progress .row.wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.phone #avatars{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
+.phone .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phone .stat{padding:12px}
+.phone .flash{padding:15px;min-height:185px;background:var(--soft);color:var(--ink);border-color:var(--line)}
+.phone .flash .word{font-size:32px}
+.phone .flash .hint{color:var(--muted)}
+.phone .dark .field{background:var(--paper)}
+.phone .task{flex-wrap:wrap}
+.phone .task>span{flex-basis:135px!important}
+.phone .grid .barrow{gap:3px}
+.phone .week-chart small{white-space:nowrap}
+.phone .section.active{animation:none}
+.phone #page-home .progress:after{white-space:nowrap;width:40px;text-align:right}
+.phone .courseHead>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.phone #switcher{white-space:normal;height:auto;line-height:1.35}
+.phone .route-block summary{width:100%}
+.phone main button{font-size:15px}
+.phone .route-block summary span{font-size:13px}
+.phone .page-head h1{margin-bottom:0}
+.phone .dark .stat:first-child{background:var(--green2);color:var(--ink)}
+.phone .dark .stat:first-child .muted{color:var(--ink)}
+.phone #page-home .action-row{margin-top:22px}
+.phone #navigation button svg{pointer-events:none}
+.phone #navigation #navDot{bottom:9px}
+.phone #navigation svg.phone-symbol{margin-bottom:4px}
+.phone #switcher{font-size:16px}
+.phone .courseHead>div{justify-content:space-between}
+.phone #courseProgress{margin-left:auto}

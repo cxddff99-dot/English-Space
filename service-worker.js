@@ -1,6 +1,6 @@
-const CACHE_NAME = 'english-space-v15';
+const CACHE_NAME = 'english-space-v16';
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest',
+  './', './index.html','./styles/phone.css','./scripts/phone.js', './manifest.webmanifest',
   './art/paper.png','./art/study.png','./styles/app-shell.css','./scripts/app-shell.js','./data/practice-blocks.js','./data/route.js','./scripts/route.js','./scripts/studio.js','./styles/main.css', './scripts/app.js', './scripts/assessment.js', './data/lessons/units.js',
   './avatars/cat-01.png', './avatars/cat-02.png', './avatars/cat-03.png', './avatars/cat-04.png', './avatars/cat-05.png', './avatars/cat-06.png',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
@@ -25,6 +25,6 @@ self.addEventListener('fetch', event => {
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       }
       return response;
-    }).catch(() => event.request.mode === 'navigate' ? caches.match('./index.html') : Response.error());
+    }).catch(() => event.request.mode === 'navigate' ? caches.match('./index.html','./styles/phone.css','./scripts/phone.js') : Response.error());
   }));
 });
