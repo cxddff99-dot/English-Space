@@ -1,10 +1,9 @@
-// Авторские материалы English Space; темы и порядок сверены по Fourth Edition (2015).
 const courseUnits = [
   {
     "n": 1,
     "title": "am/is/are",
     "topic": "Глагол to be",
-    "rule": "В настоящем времени be связывает человека или предмет с описанием, местом, возрастом или профессией. I → am; he/she/it и один предмет → is; you/we/they и несколько предметов → are. Для отрицания добавляем not; сокращаем I am → I'm, she is → she's, they are → they're, is not → isn't, are not → aren't. С that's, there's, here's употребляется is. Вопросы изучаются в Unit 2.",
+    "rule": "В настоящем времени be связывает человека или предмет с описанием, местом, возрастом или профессией. I → am; he/she/it и один предмет → is; you/we/they и несколько предметов → are. Для отрицания добавляем not; сокращаем I am → I'm, she is → she's, they are → they're, is not → isn't, are not → aren't. В выражениях that’s my bag и here’s your key знак ’s заменяет is. Вопросы изучаются в Unit 2.",
     "items": [
       {
         "pre": "I ",
@@ -243,9 +242,25 @@ const courseUnits = [
       [
         "Граница урока",
         "В этом юните тренируем утверждения, отрицания и краткие формы be. Порядок слов в вопросе, вопросительные слова и короткие ответы будут отдельно в Unit 2. Артикли изучаются подробно в Unit 65."
+      ],
+      [
+        "Где в русском нет глагола",
+        "В «Я дома» и «Я устал» одна и та же скрытая связка. В английском она обязательна. Сначала замени имя или группу местоимением, затем выбери форму be. My brother соответствует he, а my brother and I — we."
+      ],
+      [
+        "Состояние и действие",
+        "В I am hungry слово hungry описывает состояние. В I eat глагол eat уже выражает действие, поэтому добавлять am перед ним нельзя. С профессией в единственном числе обычно нужен a или an."
       ]
     ],
     "examples": [
+      [
+        "I am an architect.",
+        "Я архитектор."
+      ],
+      [
+        "My parents are at work.",
+        "Мои родители на работе."
+      ],
       [
         "I am a photographer.",
         "Я фотограф."
@@ -513,9 +528,25 @@ const courseUnits = [
       [
         "Сокращения вопросительных слов",
         "What's = what is; who's = who is; where's = where is; how's = how is. Вопросительное слово не меняет согласование: Where are your shoes?"
+      ],
+      [
+        "Как построить вопрос из ответа",
+        "Найди am, is или are и перенеси перед всей группой, которая называет человека или предмет. Вопросительное слово, если оно есть, поставь ещё раньше. Остальные слова оставь на месте."
+      ],
+      [
+        "Как ответить за себя",
+        "На вопрос с you отвечай от своего лица с I или we. В коротком утвердительном ответе произнеси форму полностью — Yes, I am. В отрицательном можно сократить — No, I’m not."
       ]
     ],
     "examples": [
+      [
+        "Is your new office here?",
+        "Твой новый офис здесь?"
+      ],
+      [
+        "Where is your new office?",
+        "Где твой новый офис?"
+      ],
       [
         "Are you at home?",
         "Ты дома?"
@@ -623,6 +654,50 @@ const courseUnits = [
         "note": "",
         "why": "В run короткая ударная гласная перед n; n удваивается: running."
       }
+    ],
+    "details": [
+      [
+        "Что происходит в этот период",
+        "Представь процесс изнутри. Он может идти прямо сейчас или занимать несколько недель. Временную работу над проектом тоже можно описать этой формой, даже во время перерыва."
+      ],
+      [
+        "Как собрать форму",
+        "Кто + am/is/are + глагол с -ing. Для отрицания поставь not после связки. Убери немое e в make → making, удвой последнюю согласную в run → running, замени ie на y в lie → lying. В play буква y сохраняется."
+      ]
+    ],
+    "examples": [
+      [
+        "I’m drawing a plan.",
+        "Я сейчас черчу план."
+      ],
+      [
+        "We aren’t working this week.",
+        "На этой неделе мы не работаем."
+      ],
+      [
+        "Mia is painting now.",
+        "Мия сейчас рисует."
+      ],
+      [
+        "We are waiting for the lift.",
+        "Мы ждём лифт."
+      ],
+      [
+        "The baby is sleeping now.",
+        ""
+      ],
+      [
+        "I am not working today.",
+        ""
+      ],
+      [
+        "He is writing an email.",
+        ""
+      ],
+      [
+        "The dog is running in the garden.",
+        ""
+      ]
     ]
   },
   {
@@ -685,6 +760,67 @@ const courseUnits = [
         "note": "",
         "why": "It требует is, а вопрос начинается с Is it."
       }
+    ],
+    "details": [
+      [
+        "Как спросить о процессе",
+        "Сначала составь утверждение и вынеси только am, is или are вперёд. Окончание -ing у смыслового глагола остаётся. Если спрашиваешь о самом действии, используй What и doing."
+      ],
+      [
+        "Короткий ответ",
+        "Повтори форму be, согласовав её уже с ответом. На Are you waiting? можно ответить Yes, I am. Когда who само обозначает действующее лицо, отдельное местоимение не нужно — Who is waiting?"
+      ]
+    ],
+    "examples": [
+      [
+        "Are the children sleeping?",
+        "Дети спят?"
+      ],
+      [
+        "Why is Ben laughing?",
+        "Почему Бен смеётся?"
+      ],
+      [
+        "Are you listening?",
+        "Ты слушаешь?"
+      ],
+      [
+        "What is Leo doing now?",
+        "Что сейчас делает Лео?"
+      ],
+      [
+        "Is she cooking?",
+        ""
+      ],
+      [
+        "Why are they laughing?",
+        ""
+      ],
+      [
+        "Are you waiting? — Yes, I am.",
+        ""
+      ],
+      [
+        "Is it raining?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Is she cooking?",
+        "She — единственное число, поэтому Is she cooking?"
+      ],
+      [
+        "",
+        "Why are they laughing?",
+        "В вопросе с why сначала идут are и подлежащее they."
+      ],
+      [
+        "",
+        "Are you waiting? — Yes, I am.",
+        "Краткий ответ на Are you ...? с I: Yes, I am."
+      ]
     ]
   },
   {
@@ -747,6 +883,50 @@ const courseUnits = [
         "note": "",
         "why": "Have с Jack (= he) имеет особую форму has."
       }
+    ],
+    "details": [
+      [
+        "Как найти нужное окончание",
+        "Определи, кто выполняет действие. Одно имя, профессия или предмет обычно заменяются на he, she или it. Два имени с and дают they. С I и you окончание не добавляется, даже когда речь об одном человеке."
+      ],
+      [
+        "Как писать форму для he, she, it",
+        "Обычно добавь -s. После -s, -sh, -ch, -x часто нужно -es — watches, fixes. Согласная перед y даёт studies, гласная оставляет plays. Отдельно запомни has, does, goes. Частота действия не влияет на окончание."
+      ]
+    ],
+    "examples": [
+      [
+        "My sister designs houses.",
+        "Моя сестра проектирует дома."
+      ],
+      [
+        "My sisters design houses.",
+        "Мои сёстры проектируют дома."
+      ],
+      [
+        "Anna works near the station.",
+        "Анна работает рядом со станцией."
+      ],
+      [
+        "We visit our friends on Fridays.",
+        "Мы навещаем друзей по пятницам."
+      ],
+      [
+        "He goes to the gym.",
+        ""
+      ],
+      [
+        "My sister studies French.",
+        ""
+      ],
+      [
+        "The shop opens at nine.",
+        ""
+      ],
+      [
+        "Jack has a bicycle.",
+        ""
+      ]
     ]
   },
   {
@@ -809,6 +989,50 @@ const courseUnits = [
         "note": "",
         "why": "С We в отрицании Present Simple нужен вспомогательный do: don't need."
       }
+    ],
+    "details": [
+      [
+        "Куда переносится окончание",
+        "Для отрицания действия выбери do not или does not. В does уже выражено третье лицо единственного числа. Поэтому исходное likes превращается в doesn’t like, а has — в doesn’t have."
+      ],
+      [
+        "Когда do не нужен",
+        "Различай действие и описание. В She doesn’t work здесь отрицается work. В She isn’t busy отрицается состояние, поэтому not присоединяется к is. Одного отрицания достаточно."
+      ]
+    ],
+    "examples": [
+      [
+        "He doesn’t drive.",
+        "Он не водит машину."
+      ],
+      [
+        "They don’t drive at night.",
+        "Они не ездят ночью."
+      ],
+      [
+        "I don't eat meat.",
+        "Я не ем мясо."
+      ],
+      [
+        "She doesn't drive to work.",
+        "Она не ездит на работу на машине."
+      ],
+      [
+        "It doesn't snow here often.",
+        ""
+      ],
+      [
+        "They don't know the answer.",
+        ""
+      ],
+      [
+        "My dad doesn't watch TV.",
+        ""
+      ],
+      [
+        "We don't need a taxi.",
+        ""
+      ]
     ]
   },
   {
@@ -871,6 +1095,50 @@ const courseUnits = [
         "note": "",
         "why": "В коротком ответе на Does it ...? повторяем does."
       }
+    ],
+    "details": [
+      [
+        "Вопрос о привычке",
+        "Поставь Do или Does перед тем, кто выполняет действие. Дальше идёт начальная форма без to. В Does Anna work? имя Anna определяет выбор does, а work остаётся без окончания."
+      ],
+      [
+        "Что именно нужно узнать",
+        "Для места добавь Where, для времени — When, для частоты — How often. На общий вопрос достаточно Yes, she does. На Where нужна информация о месте. В What do you do? первое do помогает задать вопрос, второе означает занятие."
+      ]
+    ],
+    "examples": [
+      [
+        "Does Ben work here?",
+        "Бен здесь работает?"
+      ],
+      [
+        "Where does Ben work?",
+        "Где работает Бен?"
+      ],
+      [
+        "Do you work nearby?",
+        "Ты работаешь рядом?"
+      ],
+      [
+        "Where does Ben live?",
+        "Где живёт Бен?"
+      ],
+      [
+        "Does she like tea?",
+        ""
+      ],
+      [
+        "Do your friends speak English?",
+        ""
+      ],
+      [
+        "How often do you walk to work?",
+        ""
+      ],
+      [
+        "Does it work? — Yes, it does.",
+        ""
+      ]
     ]
   },
   {
@@ -933,6 +1201,67 @@ const courseUnits = [
         "note": "",
         "why": "Listen! указывает на звучащую сейчас музыку, поэтому is playing."
       }
+    ],
+    "details": [
+      [
+        "Как выбрать точку зрения",
+        "Если описываешь обычный распорядок, бери Present Simple. Если показываешь действие в развитии или временное исключение, бери Present Continuous. Сравни обычный маршрут и то, как человек добирается именно сегодня."
+      ],
+      [
+        "Почему now не решает всё",
+        "Know, understand, want и need обычно обозначают состояние. Даже со словом now естественно I understand now. У некоторых глаголов выбор зависит от смысла — I think значит «я считаю», I’m thinking about — «я обдумываю»."
+      ]
+    ],
+    "examples": [
+      [
+        "I walk to work.",
+        "Я хожу на работу пешком."
+      ],
+      [
+        "I’m taking the bus today.",
+        "Сегодня я еду на автобусе."
+      ],
+      [
+        "He usually walks to work.",
+        "Обычно он ходит на работу пешком."
+      ],
+      [
+        "Look! It is snowing outside.",
+        "Смотри, на улице идёт снег."
+      ],
+      [
+        "I know his name.",
+        ""
+      ],
+      [
+        "She is staying with us this week.",
+        ""
+      ],
+      [
+        "We often eat at home.",
+        ""
+      ],
+      [
+        "Listen! Someone is playing the piano.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "I know his name.",
+        "Know обозначает состояние знания, обычно используется в Present Simple."
+      ],
+      [
+        "",
+        "She is staying with us this week.",
+        "This week описывает временное пребывание; форма is staying."
+      ],
+      [
+        "",
+        "We often eat at home.",
+        "Often описывает обычное действие; с we употребляется eat."
+      ]
     ]
   },
   {
@@ -995,6 +1324,50 @@ const courseUnits = [
         "note": "",
         "why": "She требует has got."
       }
+    ],
+    "details": [
+      [
+        "Два способа сказать «у меня есть»",
+        "В настоящем времени владение, родственные связи и особенности внешности можно выразить через have или have got. С he, she, it выбирай has. Сокращение she’s got раскрывается как she has got."
+      ],
+      [
+        "Выбери одну схему целиком",
+        "С got переставляй have или has перед подлежащим и добавляй not к ним же. Без got обычно нужны do или does и форма have. На Has she got…? отвечай Yes, she has, на Does she have…? — Yes, she does."
+      ]
+    ],
+    "examples": [
+      [
+        "Have you got a key?",
+        "У тебя есть ключ?"
+      ],
+      [
+        "I don’t have a key.",
+        "У меня нет ключа."
+      ],
+      [
+        "I have got a new desk.",
+        "У меня новый стол."
+      ],
+      [
+        "Has she got a passport?",
+        "У неё есть паспорт?"
+      ],
+      [
+        "He has two sisters.",
+        ""
+      ],
+      [
+        "We haven't got a car.",
+        ""
+      ],
+      [
+        "Do they have a garden?",
+        ""
+      ],
+      [
+        "She has got a camera.",
+        ""
+      ]
     ]
   },
   {
@@ -1057,6 +1430,50 @@ const courseUnits = [
         "note": "",
         "why": "Nina — один человек; в вопросе Where was Nina ...?"
       }
+    ],
+    "details": [
+      [
+        "Как перенести описание в прошлое",
+        "Замени am и is на was, are на were. Для I тоже нужно was. С you всегда употребляется were, даже при обращении к одному человеку. Это подходит для места, возраста, погоды и состояния."
+      ],
+      [
+        "Вопрос и отрицание",
+        "Перенеси was или were перед подлежащим для вопроса. В отрицании добавь not — wasn’t, weren’t. Если хочешь сказать «был дома», одного was достаточно. Для «пошёл домой» нужен отдельный глагол движения."
+      ]
+    ],
+    "examples": [
+      [
+        "I was at home yesterday.",
+        "Вчера я был дома."
+      ],
+      [
+        "Were you at work?",
+        "Ты был на работе?"
+      ],
+      [
+        "I was at the museum yesterday.",
+        "Вчера я был в музее."
+      ],
+      [
+        "The streets were empty last night.",
+        "Прошлой ночью улицы были пустыми."
+      ],
+      [
+        "Were you busy?",
+        ""
+      ],
+      [
+        "It wasn't cold.",
+        ""
+      ],
+      [
+        "My keys were on the desk.",
+        ""
+      ],
+      [
+        "Where was Nina yesterday?",
+        ""
+      ]
     ]
   },
   {
@@ -1119,6 +1536,50 @@ const courseUnits = [
         "note": "",
         "why": "See имеет неправильную вторую форму saw."
       }
+    ],
+    "details": [
+      [
+        "Законченное событие",
+        "Выбери Past Simple, если рассказываешь, что произошло в завершённый период. В цепочке событий каждый глагол в прошедшем времени продвигает рассказ дальше. У обычных глаголов одна форма для всех лиц."
+      ],
+      [
+        "Как получить вторую форму",
+        "К правильному глаголу добавь -ed, после e только -d. Сравни study → studied и play → played. В stop → stopped конечная согласная удваивается. Неправильные формы bought, went и saw запоминай в коротких фразах."
+      ]
+    ],
+    "examples": [
+      [
+        "She opened the window.",
+        "Она открыла окно."
+      ],
+      [
+        "We went outside.",
+        "Мы вышли на улицу."
+      ],
+      [
+        "We visited the gallery last Saturday.",
+        "Мы посетили галерею в прошлую субботу."
+      ],
+      [
+        "Tom bought a jacket yesterday.",
+        "Том вчера купил куртку."
+      ],
+      [
+        "She studied last night.",
+        ""
+      ],
+      [
+        "I went home early.",
+        ""
+      ],
+      [
+        "They stopped at the cafe.",
+        ""
+      ],
+      [
+        "He saw a fox.",
+        ""
+      ]
     ]
   },
   {
@@ -1181,6 +1642,50 @@ const courseUnits = [
         "note": "",
         "why": "После did употребляется начальная arrive."
       }
+    ],
+    "details": [
+      [
+        "Где выражено прошлое",
+        "В вопросе Did + кто + начальная форма. В отрицании кто + didn’t + начальная форма. Прошлое уже обозначено словом did, поэтому bought возвращается к buy, а went — к go."
+      ],
+      [
+        "Как уточнить детали",
+        "Поставь Where, When или Why перед did. В кратком ответе оставь did или didn’t. С was и were схема другая — Was he there? Если спрашиваешь, кто сам совершил действие, скажи Who came?"
+      ]
+    ],
+    "examples": [
+      [
+        "Did you see the film?",
+        "Ты посмотрел фильм?"
+      ],
+      [
+        "I didn’t see the end.",
+        "Я не видел конец."
+      ],
+      [
+        "I didn't see your message.",
+        "Я не видел твоё сообщение."
+      ],
+      [
+        "Did you find your bag?",
+        "Ты нашёл сумку?"
+      ],
+      [
+        "She didn't buy tickets.",
+        ""
+      ],
+      [
+        "When did he leave?",
+        ""
+      ],
+      [
+        "We didn't go out yesterday.",
+        ""
+      ],
+      [
+        "Did they arrive on time?",
+        ""
+      ]
     ]
   },
   {
@@ -1243,6 +1748,50 @@ const courseUnits = [
         "note": "",
         "why": "В вопросе What was he doing? was стоит перед he."
       }
+    ],
+    "details": [
+      [
+        "Момент внутри действия",
+        "Мысленно останови прошлое на определённом кадре. Что человек делал в этот момент? Скажи, кто был занят, добавь was или were и форму с -ing. Из этой формы неизвестно, закончил ли он дело."
+      ],
+      [
+        "Как менять фразу",
+        "С I, he, she, it ставь was, с we, you, they — were. Для отрицания добавь not после первого глагола, для вопроса вынеси его вперёд. Время можно уточнить выражением at eight yesterday."
+      ]
+    ],
+    "examples": [
+      [
+        "At eight I was cooking.",
+        "В восемь я готовил."
+      ],
+      [
+        "What were you doing then?",
+        "Что ты тогда делал?"
+      ],
+      [
+        "I was drawing at six yesterday.",
+        "Вчера в шесть я рисовал."
+      ],
+      [
+        "They were eating at noon.",
+        "В полдень они ели."
+      ],
+      [
+        "She wasn't sleeping at ten.",
+        ""
+      ],
+      [
+        "Were you studying at eight?",
+        ""
+      ],
+      [
+        "The children were playing in the yard.",
+        ""
+      ],
+      [
+        "What was he doing at midnight?",
+        ""
+      ]
     ]
   },
   {
@@ -1305,6 +1854,50 @@ const courseUnits = [
         "note": "",
         "why": "Падение чашки — завершённое действие: dropped."
       }
+    ],
+    "details": [
+      [
+        "Фон и событие",
+        "Для действия, которое уже шло, используй was/were + -ing. Новое событие, произошедшее на этом фоне, передай Past Simple. Начинать предложение можно с любой части. Порядок частей не меняет того, что происходило раньше."
+      ],
+      [
+        "Два процесса или цепочка",
+        "Два одновременных процесса можно описать с while и двумя длительными формами. Для последовательных завершённых событий обычно нужны две простые формы. When само по себе не определяет время."
+      ]
+    ],
+    "examples": [
+      [
+        "I was reading when Tom called.",
+        "Я читал, когда Том позвонил."
+      ],
+      [
+        "I put the book down and answered.",
+        "Я отложил книгу и ответил."
+      ],
+      [
+        "I was walking home when I saw Max.",
+        "Я шёл домой, когда увидел Макса."
+      ],
+      [
+        "While I was cooking, the phone rang.",
+        "Пока я готовил, зазвонил телефон."
+      ],
+      [
+        "She was reading when the lights went out.",
+        ""
+      ],
+      [
+        "He was running when he fell.",
+        ""
+      ],
+      [
+        "While we were driving, it started to snow.",
+        ""
+      ],
+      [
+        "I dropped my cup while I was washing it.",
+        ""
+      ]
     ]
   },
   {
@@ -1367,6 +1960,50 @@ const courseUnits = [
         "note": "",
         "why": "После have нужна третья форма left, не leave."
       }
+    ],
+    "details": [
+      [
+        "Как прошлое связано с настоящим",
+        "Опиши, что к настоящему моменту изменилось. Потеря ключа важна сейчас, потому что дверь не открыть. Выбери have или has и третью форму глагола. У правильных глаголов она совпадает с формой на -ed."
+      ],
+      [
+        "Какая часть меняется",
+        "Меняется только have или has. Для вопроса поставь её перед подлежащим, для отрицания добавь not. Сравни lose → lost → lost и break → broke → broken. В She’s broken a cup сокращено has."
+      ]
+    ],
+    "examples": [
+      [
+        "I’ve lost my key.",
+        "Я потерял ключ и сейчас не могу его найти."
+      ],
+      [
+        "Has the train arrived?",
+        "Поезд уже прибыл?"
+      ],
+      [
+        "I have lost my ticket.",
+        "Я потерял билет (его сейчас нет)."
+      ],
+      [
+        "She has broken her glasses.",
+        "Она сломала очки."
+      ],
+      [
+        "The train has arrived.",
+        ""
+      ],
+      [
+        "We have finished the report.",
+        ""
+      ],
+      [
+        "He has forgotten his password.",
+        ""
+      ],
+      [
+        "They have left.",
+        ""
+      ]
     ]
   },
   {
@@ -1429,6 +2066,67 @@ const courseUnits = [
         "note": "",
         "why": "Yet употребляется в конце отрицания со значением «ещё не»."
       }
+    ],
+    "details": [
+      [
+        "Три оттенка результата",
+        "Just означает «только что», already — «уже», часто раньше ожиданий. Обычно ставь их между have/has и третьей формой. Yet показывает, что результата ждут, и обычно стоит в конце."
+      ],
+      [
+        "Как меняется перевод yet",
+        "В Have you finished yet? спрашиваем «уже?», а в I haven’t finished yet сообщаем «ещё не». Вопрос с already может выражать удивление, что работа закончена так быстро."
+      ]
+    ],
+    "examples": [
+      [
+        "She has just left.",
+        "Она только что ушла."
+      ],
+      [
+        "She hasn’t called yet.",
+        "Она ещё не позвонила."
+      ],
+      [
+        "I have just sent the file.",
+        "Я только что отправил файл."
+      ],
+      [
+        "She hasn't paid yet.",
+        "Она ещё не заплатила."
+      ],
+      [
+        "He has just arrived.",
+        ""
+      ],
+      [
+        "Have you packed yet?",
+        ""
+      ],
+      [
+        "We have already booked a room.",
+        ""
+      ],
+      [
+        "They haven't finished yet.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "He has just arrived.",
+        "Just стоит между has и третьей формой arrived."
+      ],
+      [
+        "",
+        "Have you packed yet?",
+        "Yet в конце вопроса спрашивает, произошло ли действие к этому моменту."
+      ],
+      [
+        "",
+        "We have already booked a room.",
+        "Have already + V3; book — booked."
+      ]
     ]
   },
   {
@@ -1491,6 +2189,67 @@ const courseUnits = [
         "note": "",
         "why": "В вопросе об опыте Have you ever + V3 met; did требует базовую meet."
       }
+    ],
+    "details": [
+      [
+        "Опыт до сегодняшнего дня",
+        "Спроси Have you ever + третья форма, когда точная дата не важна. В ответе never само даёт отрицание, поэтому have остаётся утвердительным. Если дальше уточняешь год или дату, переходи к Past Simple."
+      ],
+      [
+        "Been или gone",
+        "Has been to обычно означает, что человек посетил место и вернулся. Has gone to сообщает, что он ушёл или уехал туда и пока отсутствует. Для вопроса о жизненном опыте выбирай been."
+      ]
+    ],
+    "examples": [
+      [
+        "Have you ever been to Rome?",
+        "Ты когда-нибудь бывал в Риме?"
+      ],
+      [
+        "Anna has gone to Rome.",
+        "Анна уехала в Рим."
+      ],
+      [
+        "Have you ever tried kayaking?",
+        "Ты когда-нибудь пробовал каякинг?"
+      ],
+      [
+        "I've never flown in a helicopter.",
+        "Я никогда не летал на вертолёте."
+      ],
+      [
+        "Has she ever been to Canada?",
+        ""
+      ],
+      [
+        "We have never seen snow here.",
+        ""
+      ],
+      [
+        "He has been to Rome twice.",
+        ""
+      ],
+      [
+        "Have you ever met a famous writer?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Has she ever been to Canada?",
+        "После has нужна третья форма been, не was."
+      ],
+      [
+        "",
+        "We have never seen snow here.",
+        "Never между have и V3; see → seen."
+      ],
+      [
+        "",
+        "He has been to Rome twice.",
+        "Been to означает опыт посещения; went — V2, после has нужен V3."
+      ]
     ]
   },
   {
@@ -1553,6 +2312,67 @@ const courseUnits = [
         "note": "",
         "why": "О продолжительности нынешних отношений спрашиваем have they been."
       }
+    ],
+    "details": [
+      [
+        "С какого момента и до каких пор",
+        "Русское «я знаю её пять лет» описывает состояние, которое началось раньше и сохраняется. По-английски используй have known. Вопрос о длительности начинается с How long have или How long has."
+      ],
+      [
+        "Состояние и занятие",
+        "Для know, be и have в значении владения используй простую форму Perfect. Для длительного занятия можно встретить have been working. Не путай How long have you lived here? с вопросом о завершившемся периоде How long did you live there?"
+      ]
+    ],
+    "examples": [
+      [
+        "How long have you known Max?",
+        "Как давно ты знаешь Макса?"
+      ],
+      [
+        "I’ve known him since school.",
+        "Я знаю его со школы."
+      ],
+      [
+        "How long have you known Mia?",
+        "Как давно ты знаешь Мию?"
+      ],
+      [
+        "I have lived here for six years.",
+        "Я живу здесь шесть лет."
+      ],
+      [
+        "How long has he been a teacher?",
+        ""
+      ],
+      [
+        "We have had this car since May.",
+        ""
+      ],
+      [
+        "She has known him for ten years.",
+        ""
+      ],
+      [
+        "How long have they been together?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "How long has he been a teacher?",
+        "Для профессии, сохраняющейся до сих пор, How long has he been ...?"
+      ],
+      [
+        "",
+        "We have had this car since May.",
+        "We требует have; V3 от have — had."
+      ],
+      [
+        "",
+        "She has known him for ten years.",
+        "For ten years связывает начало знакомства с настоящим: has known."
+      ]
     ]
   },
   {
@@ -1615,6 +2435,67 @@ const courseUnits = [
         "note": "",
         "why": "Monday — начальная точка периода, поэтому since."
       }
+    ],
+    "details": [
+      [
+        "Интервал или точка отсчёта",
+        "For отвечает на «как долго?» и сочетается с отрезком времени. Since указывает начало периода — дату, день или событие. После since может стоять целая часть предложения, например since we met."
+      ],
+      [
+        "Как выразить «назад»",
+        "Поставь ago после отрезка времени. Это указывает на завершённый момент в прошлом, поэтому обычно нужен Past Simple. For подходит и для законченного периода — We stayed for a week."
+      ]
+    ],
+    "examples": [
+      [
+        "I moved here two years ago.",
+        "Я переехал сюда два года назад."
+      ],
+      [
+        "I’ve lived here for two years.",
+        "Я живу здесь два года."
+      ],
+      [
+        "I've been here for two hours.",
+        "Я здесь два часа."
+      ],
+      [
+        "He moved here three months ago.",
+        "Он переехал сюда три месяца назад."
+      ],
+      [
+        "We've lived here since 2020.",
+        ""
+      ],
+      [
+        "She has worked here for five years.",
+        ""
+      ],
+      [
+        "I called him an hour ago.",
+        ""
+      ],
+      [
+        "It has rained since Monday.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "We've lived here since 2020.",
+        "2020 — начальная точка, поэтому since."
+      ],
+      [
+        "",
+        "She has worked here for five years.",
+        "Five years — длительность, поэтому for."
+      ],
+      [
+        "",
+        "I called him an hour ago.",
+        "An hour ago — час назад, завершённое событие."
+      ]
     ]
   },
   {
@@ -1677,6 +2558,67 @@ const courseUnits = [
         "note": "",
         "why": "После did нужна базовая call, не called."
       }
+    ],
+    "details": [
+      [
+        "Как выбрать между двумя временами",
+        "Если назван завершённый период — yesterday, last May, in 2020 — выбирай Past Simple. Если важен нынешний результат или опыт до сих пор, подойдёт Present Perfect. Отсутствие даты само по себе не требует Perfect."
+      ],
+      [
+        "Как вести разговор",
+        "Можно начать с вопроса об опыте, а после положительного ответа уточнить, когда это произошло. С today возможны обе формы в зависимости от того, рассматриваешь ли ты период до настоящего момента или отдельный завершённый эпизод."
+      ]
+    ],
+    "examples": [
+      [
+        "Have you seen this film?",
+        "Ты видел этот фильм?"
+      ],
+      [
+        "When did you see it?",
+        "Когда ты его посмотрел?"
+      ],
+      [
+        "I saw her yesterday.",
+        "Я видел её вчера."
+      ],
+      [
+        "I have lost my keys.",
+        "Я потерял ключи и не могу открыть дверь."
+      ],
+      [
+        "He went to Paris last year.",
+        ""
+      ],
+      [
+        "We visited them on Sunday last week.",
+        ""
+      ],
+      [
+        "She has just finished her work.",
+        ""
+      ],
+      [
+        "Did you call him last night?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "He went to Paris last year.",
+        "Last year — законченный год, поэтому went."
+      ],
+      [
+        "",
+        "We visited them on Sunday last week.",
+        "Last week указывает на законченный период: visited."
+      ],
+      [
+        "",
+        "She has just finished her work.",
+        "Present Perfect требует третью форму finished, не finish."
+      ]
     ]
   },
   {
@@ -1739,6 +2681,50 @@ const courseUnits = [
         "note": "",
         "why": "Were требует V3 sent в Passive, не send."
       }
+    ],
+    "details": [
+      [
+        "Кто в центре внимания",
+        "Если главное — что сделали с предметом, начни с этого предмета. Затем поставь be в нужном времени и третью форму действия. Если исполнитель важен, добавь by и назови его. Неизвестного исполнителя можно опустить."
+      ],
+      [
+        "Как согласовать форму",
+        "Время и число выражает be — is made, are made, was made, were made. Форма made не меняется. Для вопроса перенеси be вперёд. Для отрицания добавь not сразу после be."
+      ]
+    ],
+    "examples": [
+      [
+        "They built the bridge in 1990.",
+        "Они построили мост в 1990 году."
+      ],
+      [
+        "The bridge was built in 1990.",
+        "Мост построили в 1990 году."
+      ],
+      [
+        "The library is closed on Mondays.",
+        "Библиотека закрыта по понедельникам."
+      ],
+      [
+        "These houses were built in 2005.",
+        "Эти дома построили в 2005 году."
+      ],
+      [
+        "The windows are cleaned each week.",
+        ""
+      ],
+      [
+        "The bridge was repaired last year.",
+        ""
+      ],
+      [
+        "English is spoken here.",
+        ""
+      ],
+      [
+        "The letters were sent yesterday.",
+        ""
+      ]
     ]
   },
   {
@@ -1801,6 +2787,50 @@ const courseUnits = [
         "note": "",
         "why": "После has been нужна V3 finished, а не finish."
       }
+    ],
+    "details": [
+      [
+        "Процесс или готовый результат",
+        "Если над предметом сейчас работают, используй am/is/are being + третья форма. Если к настоящему моменту действие уже выполнено, используй have/has been + третья форма. В обеих схемах предмет получает действие."
+      ],
+      [
+        "Как разобрать длинную форму",
+        "В are being painted первое слово согласуется с предметами, being указывает на процесс, painted называет действие. В have been painted результат уже достигнут. В вопросе переставляй только самое первое слово."
+      ]
+    ],
+    "examples": [
+      [
+        "The walls are being painted.",
+        "Стены сейчас красят."
+      ],
+      [
+        "The walls have been painted.",
+        "Стены уже покрасили."
+      ],
+      [
+        "The roof is being repaired now.",
+        "Крышу сейчас ремонтируют."
+      ],
+      [
+        "The documents have been signed.",
+        "Документы подписаны."
+      ],
+      [
+        "The road is being widened today.",
+        ""
+      ],
+      [
+        "The package has been delivered.",
+        ""
+      ],
+      [
+        "The rooms are being painted.",
+        ""
+      ],
+      [
+        "The work has been finished.",
+        ""
+      ]
     ]
   },
   {
@@ -1863,13 +2893,74 @@ const courseUnits = [
         "note": "",
         "why": "В отрицании обычного глагола like требуется doesn't + like."
       }
+    ],
+    "details": [
+      [
+        "Как узнать конструкцию",
+        "Посмотри, что идёт за первым глаголом. Be с формой на -ing показывает процесс, be с третьей формой часто обозначает пассив. Have с третьей формой образует Perfect. После do, does и did нужен глагол без окончаний."
+      ],
+      [
+        "Как задать вопрос",
+        "Если вспомогательный глагол уже есть, перемести его перед подлежащим. Если перед тобой обычное утверждение в Present или Past Simple, добавь do, does или did. Основной глагол после них возвращается к начальной форме."
+      ]
+    ],
+    "examples": [
+      [
+        "Is she working?",
+        "Она сейчас работает?"
+      ],
+      [
+        "Has she finished?",
+        "Она закончила?"
+      ],
+      [
+        "She is working now.",
+        "Она сейчас работает."
+      ],
+      [
+        "I have finished my lunch.",
+        "Я закончил обед."
+      ],
+      [
+        "Did you call yesterday?",
+        ""
+      ],
+      [
+        "He has lost his bag.",
+        ""
+      ],
+      [
+        "They were sitting outside.",
+        ""
+      ],
+      [
+        "She doesn't like coffee.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Did you call yesterday?",
+        "Вопрос о прошлом действии call строим с Did."
+      ],
+      [
+        "",
+        "He has lost his bag.",
+        "Has + lost образует Perfect; is lost означает «потерян»."
+      ],
+      [
+        "",
+        "They were sitting outside.",
+        "Be в прошлом + sitting: were sitting."
+      ]
     ]
   },
   {
     "n": 24,
     "title": "Regular and irregular verbs",
     "topic": "Формы глаголов",
-    "rule": "У правильных глаголов V2 и V3 совпадают (worked). У неправильных формы запоминаются: go/went/gone, see/saw/seen, write/wrote/written. После have выбирай V3; в утвердительном Past Simple V2.",
+    "rule": "У правильных глаголов вторая и третья формы совпадают. У неправильных глаголов их нужно запомнить отдельно. Для простого прошедшего в утверждении выбирай вторую форму, в Present Perfect после have или has — третью.",
     "items": [
       {
         "pre": "I ",
@@ -1925,6 +3016,50 @@ const courseUnits = [
         "note": "",
         "why": "После have нужна V3 seen, не saw."
       }
+    ],
+    "details": [
+      [
+        "Три формы одного глагола",
+        "Первая форма — словарная, например write. Вторая нужна для утверждения в Past Simple — wrote. Третья используется после вспомогательного have в Perfect и после be в пассиве — written. Это разные роли одного слова."
+      ],
+      [
+        "Как учить группами",
+        "У cut все три формы одинаковые. У buy — bought — bought совпадают две последние. У take — took — taken все разные. Для правильных глаголов выучи написание -ed один раз. После did всегда возвращайся к первой форме."
+      ]
+    ],
+    "examples": [
+      [
+        "I wrote two emails yesterday.",
+        "Вчера я написал два электронных письма."
+      ],
+      [
+        "I’ve written three letters today.",
+        "Сегодня я написал уже три письма."
+      ],
+      [
+        "I wrote a letter yesterday.",
+        "Вчера я написал письмо."
+      ],
+      [
+        "She has taken my pen.",
+        "Она взяла мою ручку."
+      ],
+      [
+        "We played tennis last week.",
+        ""
+      ],
+      [
+        "He has eaten lunch.",
+        ""
+      ],
+      [
+        "They went to Spain last year.",
+        ""
+      ],
+      [
+        "I've seen this film.",
+        ""
+      ]
     ]
   },
   {
@@ -1987,6 +3122,67 @@ const courseUnits = [
         "note": "",
         "why": "В отрицании запланированного действия нужна am not + working."
       }
+    ],
+    "details": [
+      [
+        "Как сообщить о договорённости",
+        "Если встреча назначена, билет куплен или время согласовано, можно использовать am/is/are + глагол с -ing. Уточнение tomorrow, tonight или on Friday показывает, что речь идёт о будущем."
+      ],
+      [
+        "План человека и расписание",
+        "Для личной договорённости естественно I’m leaving at six. Для официального расписания часто берут Present Simple — The train leaves at six. В вопросе о планах вынеси be перед человеком."
+      ]
+    ],
+    "examples": [
+      [
+        "I’m meeting Eve tonight.",
+        "Сегодня вечером я встречаюсь с Евой."
+      ],
+      [
+        "What are you doing on Sunday?",
+        "Какие у тебя планы на воскресенье?"
+      ],
+      [
+        "I am meeting my dentist tomorrow.",
+        "Завтра я встречаюсь с дантистом."
+      ],
+      [
+        "We are flying to Berlin on Friday.",
+        "В пятницу мы летим в Берлин."
+      ],
+      [
+        "What are you doing this evening?",
+        ""
+      ],
+      [
+        "She is having dinner with us at seven.",
+        ""
+      ],
+      [
+        "They are leaving tomorrow morning.",
+        ""
+      ],
+      [
+        "I am not working next Monday.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "What are you doing this evening?",
+        "В вопросе о планах are перед you: What are you doing?"
+      ],
+      [
+        "",
+        "She is having dinner with us at seven.",
+        "Для договорённости нужна форма is having, не is have."
+      ],
+      [
+        "",
+        "They are leaving tomorrow morning.",
+        "They требует are + leaving."
+      ]
     ]
   },
   {
@@ -2049,6 +3245,67 @@ const courseUnits = [
         "note": "",
         "why": "После going to — базовая visit без -s."
       }
+    ],
+    "details": [
+      [
+        "Намерение или видимый признак",
+        "Be going to подходит для заранее принятого решения, даже если подробности ещё не согласованы. Этой же формой предсказывают событие по тому, что видно сейчас, например по тёмным тучам."
+      ],
+      [
+        "Где поставить глагол",
+        "Кто + am/is/are + going to + начальная форма. Для отрицания поставь not после be. Отличай I’m going to school, где school — место, от I’m going to study, где study — планируемое действие."
+      ]
+    ],
+    "examples": [
+      [
+        "We’re going to move.",
+        "Мы собираемся переехать."
+      ],
+      [
+        "Look out! It’s going to fall.",
+        "Осторожно! Сейчас это упадёт."
+      ],
+      [
+        "I'm going to buy a desk.",
+        "Я собираюсь купить стол."
+      ],
+      [
+        "Look at the clouds! It is going to rain.",
+        "Посмотри на облака! Похоже, будет дождь."
+      ],
+      [
+        "We are going to cook dinner.",
+        ""
+      ],
+      [
+        "She isn't going to drive tonight.",
+        ""
+      ],
+      [
+        "Are you going to study this weekend?",
+        ""
+      ],
+      [
+        "He is going to visit his aunt.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "We are going to cook dinner.",
+        "We требует are going to."
+      ],
+      [
+        "",
+        "She isn't going to drive tonight.",
+        "После going нужен to drive."
+      ],
+      [
+        "",
+        "Are you going to study this weekend?",
+        "В вопросе Are ставится перед you, затем going to."
+      ]
     ]
   },
   {
@@ -2111,6 +3368,67 @@ const courseUnits = [
         "note": "",
         "why": "Will требует базовую get, не getting."
       }
+    ],
+    "details": [
+      [
+        "Как выразить прогноз",
+        "Для предположения о будущем поставь will между подлежащим и глаголом. После will нет to и окончания -s, даже если подлежащее he или she. Для состояния оставь be — will be ready."
+      ],
+      [
+        "Отрицание и вопрос",
+        "Will not сокращается до won’t, а will после местоимения до ’ll. В вопросе Will идёт перед подлежащим. В ответе Yes, I will сокращение ’ll в самом конце не используют."
+      ]
+    ],
+    "examples": [
+      [
+        "I think it will be cold.",
+        "Думаю, будет холодно."
+      ],
+      [
+        "Will the shop be open?",
+        "Магазин будет открыт?"
+      ],
+      [
+        "I think it will be sunny tomorrow.",
+        "Думаю, завтра будет солнечно."
+      ],
+      [
+        "They won't arrive before nine.",
+        "Они не приедут до девяти."
+      ],
+      [
+        "She will wait for us.",
+        ""
+      ],
+      [
+        "Will you be there tomorrow?",
+        ""
+      ],
+      [
+        "I don't think he will come.",
+        ""
+      ],
+      [
+        "The weather will get colder.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "She will wait for us.",
+        "Will не меняется с she; не добавляем -s."
+      ],
+      [
+        "",
+        "Will you be there tomorrow?",
+        "Вопрос строится Will + you + be?"
+      ],
+      [
+        "",
+        "I don't think he will come.",
+        "После will употребляется come без -s."
+      ]
     ]
   },
   {
@@ -2173,6 +3491,67 @@ const courseUnits = [
         "note": "",
         "why": "Won't требует базовую forget, не прошедшую forgot."
       }
+    ],
+    "details": [
+      [
+        "Решение в момент речи",
+        "Если прямо сейчас решил помочь, пообещал что-то или отреагировал на новую информацию, естественно сказать I’ll + глагол. Для уже намеченного намерения часто подходит I’m going to."
+      ],
+      [
+        "Предложение помощи и совместный план",
+        "Shall I…? означает «мне сделать?», а Shall we…? — «давай сделаем?». В просьбе к собеседнику употребляют Will you…? Выбирай местоимение по тому, кто будет выполнять действие."
+      ]
+    ],
+    "examples": [
+      [
+        "I’ll carry your bag.",
+        "Я понесу твою сумку."
+      ],
+      [
+        "Shall we take a taxi?",
+        "Может, возьмём такси?"
+      ],
+      [
+        "The phone is ringing. I will answer it.",
+        "Звонит телефон. Я отвечу."
+      ],
+      [
+        "Shall I open the window?",
+        "Открыть окно?"
+      ],
+      [
+        "Don't worry. I'll help you.",
+        ""
+      ],
+      [
+        "Shall we have lunch now?",
+        ""
+      ],
+      [
+        "I'll carry your bag.",
+        ""
+      ],
+      [
+        "I promise I won't forget.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Don't worry. I'll help you.",
+        "После I'll (= I will) нужен help без to."
+      ],
+      [
+        "",
+        "Shall we have lunch now?",
+        "Совместное предложение — Shall we ...? с инверсией."
+      ],
+      [
+        "",
+        "I'll carry your bag.",
+        "После I'll употребляется carry, не carrying."
+      ]
     ]
   },
   {
@@ -2235,6 +3614,50 @@ const courseUnits = [
         "note": "",
         "why": "После might не ставим to: might call."
       }
+    ],
+    "details": [
+      [
+        "Как передать неуверенность",
+        "Поставь might перед начальной формой, когда событие возможно, но ты не берёшься его предсказывать уверенно. Состояние тоже требует глагола — might be busy. Для всех лиц форма одна."
+      ],
+      [
+        "Что именно отрицается",
+        "Might not come значит «возможно, не придёт». Отрицание относится к действию. Сравни с won’t come, где говорящий увереннее сообщает, что человек не придёт. После might не нужны do и to."
+      ]
+    ],
+    "examples": [
+      [
+        "We might stay at home.",
+        "Возможно, мы останемся дома."
+      ],
+      [
+        "It might not rain.",
+        "Возможно, дождя не будет."
+      ],
+      [
+        "It might rain later.",
+        "Позже, возможно, пойдёт дождь."
+      ],
+      [
+        "She might not come tonight.",
+        "Возможно, она не придёт сегодня вечером."
+      ],
+      [
+        "He might be busy.",
+        ""
+      ],
+      [
+        "We might take a taxi.",
+        ""
+      ],
+      [
+        "They might stay at home.",
+        ""
+      ],
+      [
+        "I might call you tomorrow.",
+        ""
+      ]
     ]
   },
   {
@@ -2297,6 +3720,50 @@ const courseUnits = [
         "note": "",
         "why": "После couldn't — базовая find, не found."
       }
+    ],
+    "details": [
+      [
+        "Умение и возможность",
+        "Can и could ставятся перед глаголом без to. Can обозначает умение или возможность сейчас. Could часто передаёт общее умение в прошлом. Отрицательные формы — cannot, can’t и couldn’t."
+      ],
+      [
+        "Когда could относится к настоящему",
+        "В просьбе Could you…? слово could делает обращение мягче. Прошлого времени здесь нет. Чтобы попросить разрешения для себя, используй Can I…? Порядок в вопросе — сначала can или could, затем действующее лицо."
+      ]
+    ],
+    "examples": [
+      [
+        "I could swim when I was six.",
+        "В шесть лет я уже умел плавать."
+      ],
+      [
+        "Could you open the door?",
+        "Не могли бы вы открыть дверь?"
+      ],
+      [
+        "I can swim well.",
+        "Я хорошо плаваю."
+      ],
+      [
+        "At five, she could read already.",
+        "В пять лет она уже умела читать."
+      ],
+      [
+        "He can't drive.",
+        ""
+      ],
+      [
+        "Can you hear me?",
+        ""
+      ],
+      [
+        "They could play chess as children.",
+        ""
+      ],
+      [
+        "We couldn't find the address.",
+        ""
+      ]
     ]
   },
   {
@@ -2359,6 +3826,67 @@ const courseUnits = [
         "note": "",
         "why": "После mustn't нужна базовая park, не parking."
       }
+    ],
+    "details": [
+      [
+        "Запрет и отсутствие необходимости",
+        "Must выражает обязательность. Mustn’t означает, что действие запрещено. Don’t need to означает, что можно обойтись без действия, но при желании его можно выполнить. Русское «не надо» бывает двусмысленным."
+      ],
+      [
+        "Как выбрать форму",
+        "После must и mustn’t сразу ставь действие. В don’t need to сохрани to. Для одного человека в третьем лице получится she doesn’t need to. Спроси себя, разрешено ли действие, прежде чем выбрать отрицание."
+      ]
+    ],
+    "examples": [
+      [
+        "You mustn’t enter.",
+        "Входить запрещено."
+      ],
+      [
+        "You don’t need to enter.",
+        "Заходить необязательно."
+      ],
+      [
+        "You must wear a helmet.",
+        "Ты должен надеть шлем."
+      ],
+      [
+        "You mustn't touch this wire.",
+        "Нельзя трогать этот провод."
+      ],
+      [
+        "You don't need to bring food.",
+        ""
+      ],
+      [
+        "He must leave now.",
+        ""
+      ],
+      [
+        "We don't need to wait.",
+        ""
+      ],
+      [
+        "You mustn't park here.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "You don't need to bring food.",
+        "You требует don't need to, не doesn't."
+      ],
+      [
+        "",
+        "He must leave now.",
+        "После must оставляем leave без -s."
+      ],
+      [
+        "",
+        "We don't need to wait.",
+        "В конструкции need to необходим to перед wait."
+      ]
     ]
   },
   {
@@ -2421,6 +3949,50 @@ const courseUnits = [
         "note": "",
         "why": "После shouldn't — leave без to."
       }
+    ],
+    "details": [
+      [
+        "Как дать совет",
+        "Should + начальная форма выражает рекомендацию. В отличие от строгого требования с must, совет обычно оставляет выбор. Если советуешь быть осторожнее, не пропускай be перед прилагательным."
+      ],
+      [
+        "Мнение и вопрос",
+        "Для отрицательного совета используй shouldn’t. В сочетании с I think часто говорят I don’t think you should… — «думаю, тебе не стоит…». Чтобы попросить совета, начни с Should I…? или What should I…?"
+      ]
+    ],
+    "examples": [
+      [
+        "You should rest.",
+        "Тебе стоит отдохнуть."
+      ],
+      [
+        "Should I call the hotel?",
+        "Мне стоит позвонить в отель?"
+      ],
+      [
+        "You should rest today.",
+        "Тебе стоит сегодня отдохнуть."
+      ],
+      [
+        "He shouldn't eat so fast.",
+        "Ему не стоит так быстро есть."
+      ],
+      [
+        "Should I call her?",
+        ""
+      ],
+      [
+        "They should check the price.",
+        ""
+      ],
+      [
+        "She should take a coat.",
+        ""
+      ],
+      [
+        "We shouldn't leave yet.",
+        ""
+      ]
     ]
   },
   {
@@ -2483,6 +4055,50 @@ const courseUnits = [
         "note": "",
         "why": "После Did используется have to, не had to."
       }
+    ],
+    "details": [
+      [
+        "Как выразить необходимость",
+        "Have to часто показывает, что действие требуется по обстоятельствам, расписанию или правилам. С he, she, it используй has to. В прошедшем времени для всех лиц будет had to."
+      ],
+      [
+        "Что происходит после does и did",
+        "Вопрос и отрицание строятся как у обычного глагола. После does и did ставь have to. В didn’t have to речь об отсутствии необходимости в прошлом. Это не сообщает, выполнил ли человек действие."
+      ]
+    ],
+    "examples": [
+      [
+        "She has to work today.",
+        "Сегодня ей приходится работать."
+      ],
+      [
+        "Did she have to work yesterday?",
+        "Ей пришлось работать вчера?"
+      ],
+      [
+        "I have to work late.",
+        "Мне приходится работать допоздна."
+      ],
+      [
+        "She has to take the bus.",
+        "Ей приходится ехать на автобусе."
+      ],
+      [
+        "Does he have to pay?",
+        ""
+      ],
+      [
+        "We had to wait yesterday.",
+        ""
+      ],
+      [
+        "They don't have to come.",
+        ""
+      ],
+      [
+        "Did you have to leave early?",
+        ""
+      ]
     ]
   },
   {
@@ -2545,6 +4161,67 @@ const courseUnits = [
         "note": "",
         "why": "Перед существительным a glass после I'd like нет to."
       }
+    ],
+    "details": [
+      [
+        "Предмет или действие",
+        "Чтобы предложить вещь, поставь её сразу после Would you like. Чтобы пригласить человека что-то сделать, добавь to и глагол. В ответе I’d like сокращение ’d означает would."
+      ],
+      [
+        "Общее предпочтение или желание сейчас",
+        "Do you like tea? спрашивает о привычном вкусе. Would you like some tea? предлагает чай сейчас. На предложение удобно ответить Yes, please или No, thank you. На приглашение — I’d love to."
+      ]
+    ],
+    "examples": [
+      [
+        "I like coffee.",
+        "Я люблю кофе."
+      ],
+      [
+        "I’d like a coffee, please.",
+        "Мне кофе, пожалуйста."
+      ],
+      [
+        "Would you like some tea?",
+        "Хотите чаю?"
+      ],
+      [
+        "I'd like to sit by the window.",
+        "Я хотел бы сесть у окна."
+      ],
+      [
+        "Would you like a coffee?",
+        ""
+      ],
+      [
+        "She'd like to visit the museum.",
+        ""
+      ],
+      [
+        "Would you like to join us?",
+        ""
+      ],
+      [
+        "I'd like a glass of water.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Would you like a coffee?",
+        "Would you like a coffee? — вежливое предложение напитка."
+      ],
+      [
+        "",
+        "She'd like to visit the museum.",
+        "После would like перед глаголом нужен to visit."
+      ],
+      [
+        "",
+        "Would you like to join us?",
+        "Когда предлагаем действие join, перед ним необходимо to."
+      ]
     ]
   },
   {
@@ -2607,6 +4284,50 @@ const courseUnits = [
         "note": "",
         "why": "Отрицательное предложение совместного действия: Let's not wait."
       }
+    ],
+    "details": [
+      [
+        "Обращение к другому человеку",
+        "Для инструкции начни с глагола без to. Подлежащее you обычно подразумевается. Для отрицания поставь Don’t перед действием, в том числе перед be. Please смягчает просьбу в начале или конце фразы."
+      ],
+      [
+        "Когда говорящий участвует",
+        "Let’s означает предложение сделать что-то вместе. Для отрицания используй Let’s not + глагол. Сравни Don’t wait — «не жди» и Let’s not wait — «давай не будем ждать»."
+      ]
+    ],
+    "examples": [
+      [
+        "Please be careful.",
+        "Пожалуйста, будь осторожнее."
+      ],
+      [
+        "Let’s take a break.",
+        "Давай сделаем перерыв."
+      ],
+      [
+        "Close the door, please.",
+        "Закрой дверь, пожалуйста."
+      ],
+      [
+        "Don't touch the paint.",
+        "Не трогай краску."
+      ],
+      [
+        "Let's go for a walk.",
+        ""
+      ],
+      [
+        "Be careful.",
+        ""
+      ],
+      [
+        "Don't forget your bag.",
+        ""
+      ],
+      [
+        "Let's not wait here.",
+        ""
+      ]
     ]
   },
   {
@@ -2669,6 +4390,67 @@ const courseUnits = [
         "note": "",
         "why": "После use to — базовая travel."
       }
+    ],
+    "details": [
+      [
+        "Что раньше было иначе",
+        "Used to + начальная форма передаёт старую привычку или состояние, которое изменилось. Подходят и повторявшиеся прогулки, и прежнее место жительства. Для одного конкретного события используй Past Simple."
+      ],
+      [
+        "Как написать вопрос и отрицание",
+        "После did и didn’t пиши use to без конечного d. Отдельно запомни be used to — «быть привыкшим». В I’m used to getting up early после to стоит форма на -ing, потому что это другая конструкция."
+      ]
+    ],
+    "examples": [
+      [
+        "I used to live here.",
+        "Раньше я жил здесь."
+      ],
+      [
+        "Did you use to walk to school?",
+        "Ты раньше ходил в школу пешком?"
+      ],
+      [
+        "I used to live in a village.",
+        "Раньше я жил в деревне."
+      ],
+      [
+        "She didn't use to like tea.",
+        "Раньше она не любила чай."
+      ],
+      [
+        "Did you use to ride a bike?",
+        ""
+      ],
+      [
+        "We used to play here.",
+        ""
+      ],
+      [
+        "He used to be shy.",
+        ""
+      ],
+      [
+        "They didn't use to travel much.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Did you use to ride a bike?",
+        "После Did — use to, не used to."
+      ],
+      [
+        "",
+        "We used to play here.",
+        "После used to нужна базовая play, не played."
+      ],
+      [
+        "",
+        "He used to be shy.",
+        "После used to нужна начальная be, не was."
+      ]
     ]
   },
   {
@@ -2731,6 +4513,67 @@ const courseUnits = [
         "note": "",
         "why": "Two cats — множественное число, поэтому are."
       }
+    ],
+    "details": [
+      [
+        "Как представить новый предмет",
+        "Русская фраза часто начинается с места — «В комнате стол». В английской сначала сообщи о наличии предмета — there is или there are, затем назови его и укажи место. Число выбирай по предмету."
+      ],
+      [
+        "Когда предмет уже знаком",
+        "Для одного предмета или неисчисляемого вещества бери is, для нескольких — are. В вопросе поменяй слова местами — Is there…? Если стол уже известен и нужно сказать, где он, начни с The table или It."
+      ]
+    ],
+    "examples": [
+      [
+        "There is a lamp on the desk.",
+        "На столе стоит лампа."
+      ],
+      [
+        "The lamp is near the window.",
+        "Лампа у окна."
+      ],
+      [
+        "There is a chair by the door.",
+        "У двери есть стул."
+      ],
+      [
+        "There are three lamps in the room.",
+        "В комнате три лампы."
+      ],
+      [
+        "Is there a bank nearby?",
+        ""
+      ],
+      [
+        "There isn't any juice.",
+        ""
+      ],
+      [
+        "Are there any seats left?",
+        ""
+      ],
+      [
+        "There are two cats outside.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Is there a bank nearby?",
+        "Вопрос Is there a bank? содержит a перед согласным звуком b; дополнительное are не нужно."
+      ],
+      [
+        "",
+        "There isn't any juice.",
+        "Juice — неисчисляемое, поэтому There isn't."
+      ],
+      [
+        "",
+        "Are there any seats left?",
+        "Вопрос с seats требует Are there, не There are."
+      ]
     ]
   },
   {
@@ -2793,6 +4636,50 @@ const courseUnits = [
         "note": "",
         "why": "A cafe — единственное число, поэтому Was there ...?"
       }
+    ],
+    "details": [
+      [
+        "Как менять время конструкции",
+        "Сохрани there в начале и измени глагольную часть. В прошлом было что-то одно — there was, несколько — there were. Для будущего числа не различаются — there will be."
+      ],
+      [
+        "Когда важен период до настоящего",
+        "Для событий за период до сих пор выбери there has been с единственным числом или there have been с множественным. В вопрос выноси первый глагол — Have there been…? Слово there остаётся."
+      ]
+    ],
+    "examples": [
+      [
+        "There were two cafés here.",
+        "Здесь было два кафе."
+      ],
+      [
+        "There will be a park here.",
+        "Здесь будет парк."
+      ],
+      [
+        "There was a storm last night.",
+        "Прошлой ночью была буря."
+      ],
+      [
+        "There will be a meeting tomorrow.",
+        "Завтра будет собрание."
+      ],
+      [
+        "There were many visitors last week.",
+        ""
+      ],
+      [
+        "There has been an accident.",
+        ""
+      ],
+      [
+        "There have been two delays.",
+        ""
+      ],
+      [
+        "Was there a cafe here?",
+        ""
+      ]
     ]
   },
   {
@@ -2855,6 +4742,67 @@ const courseUnits = [
         "note": "",
         "why": "Время на дорогу: It takes + период."
       }
+    ],
+    "details": [
+      [
+        "Почему появляется it",
+        "В английском описании погоды, времени и расстояния нужно формальное подлежащее. Ставь it, даже если на русский оно отдельно не переводится. Для признака нужен be, а для процесса подходит, например, It’s raining."
+      ],
+      [
+        "Как отличить от there",
+        "It’s cold описывает условия. There is snow сообщает, что есть снег. Для оценки действия начни с It is + прилагательное и добавь to с глаголом. Для длительности используй It takes + время."
+      ]
+    ],
+    "examples": [
+      [
+        "It’s ten kilometres to the airport.",
+        "До аэропорта десять километров."
+      ],
+      [
+        "It’s easy to get there.",
+        "Туда легко добраться."
+      ],
+      [
+        "It's cold outside.",
+        "На улице холодно."
+      ],
+      [
+        "It's half past six.",
+        "Половина седьмого."
+      ],
+      [
+        "It is Monday today.",
+        ""
+      ],
+      [
+        "It is ten kilometres to the town.",
+        ""
+      ],
+      [
+        "It was windy yesterday.",
+        ""
+      ],
+      [
+        "It takes an hour to get there.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "It is Monday today.",
+        "День недели выражается It is Monday."
+      ],
+      [
+        "",
+        "It is ten kilometres to the town.",
+        "Для расстояния нужно формальное подлежащее it."
+      ],
+      [
+        "",
+        "It was windy yesterday.",
+        "О погоде в прошлом говорим It was windy."
+      ]
     ]
   },
   {
@@ -2917,6 +4865,50 @@ const courseUnits = [
         "note": "",
         "why": "Will в кратком отрицании заменяем won't."
       }
+    ],
+    "details": [
+      [
+        "Как избежать повтора",
+        "Если действие уже названо, во второй части оставь только вспомогательный или модальный глагол. Фраза I can swim, but Jo can’t понятна без повторения swim. Согласуй оставшийся глагол с новым подлежащим."
+      ],
+      [
+        "Если помощника не видно",
+        "В обычном Present Simple используй do или does, в Past Simple — did. С be повторяй нужную форму be. В утвердительном ответе на конце говори I am или I have полностью, без сокращения."
+      ]
+    ],
+    "examples": [
+      [
+        "I like jazz, but Dan doesn’t.",
+        "Я люблю джаз, а Дэн нет."
+      ],
+      [
+        "She was tired, but I wasn’t.",
+        "Она устала, а я нет."
+      ],
+      [
+        "I like tea, but Sam doesn't.",
+        "Я люблю чай, а Сэм нет."
+      ],
+      [
+        "She's tired, but I am not.",
+        "Она устала, а я нет."
+      ],
+      [
+        "He can swim, but I can't.",
+        ""
+      ],
+      [
+        "I haven't eaten, but they have.",
+        ""
+      ],
+      [
+        "We went out, but Nina didn't.",
+        ""
+      ],
+      [
+        "I'll come, but he won't.",
+        ""
+      ]
     ]
   },
   {
@@ -2979,6 +4971,67 @@ const courseUnits = [
         "note": "",
         "why": "You've met содержит have; разделительный вопрос — haven't you?"
       }
+    ],
+    "details": [
+      [
+        "Как показать интерес",
+        "На услышанное можно отреагировать коротким вопросом. Повтори вспомогательный глагол с соответствующим местоимением. На I’m tired ответь Are you? На She didn’t come — Didn’t she? Такая реплика передаёт интерес или удивление."
+      ],
+      [
+        "Как попросить подтверждения",
+        "У короткого вопроса в конце собственной фразы обычно противоположный знак. После утверждения поставь отрицательный хвостик, после отрицания — утвердительный. Если явного помощника нет, выбери do, does или did."
+      ]
+    ],
+    "examples": [
+      [
+        "You live here, don’t you?",
+        "Ты ведь здесь живёшь?"
+      ],
+      [
+        "He isn’t busy, is he?",
+        "Он ведь не занят?"
+      ],
+      [
+        "I'm moving to Leeds. — Are you?",
+        "Я переезжаю в Лидс. — Правда?"
+      ],
+      [
+        "I didn't see it. — Didn't you?",
+        "Я этого не видел. — Правда?"
+      ],
+      [
+        "She's got a new job. — Has she?",
+        ""
+      ],
+      [
+        "You like it, don't you?",
+        ""
+      ],
+      [
+        "He isn't here, is he?",
+        ""
+      ],
+      [
+        "You've met her, haven't you?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "She's got a new job. — Has she?",
+        "She's got = she has got, поэтому Has she?"
+      ],
+      [
+        "",
+        "You like it, don't you?",
+        "После утвердительного Present Simple с you разделительный вопрос — don't you?"
+      ],
+      [
+        "",
+        "He isn't here, is he?",
+        "После отрицательного isn't требуется утвердительное is he?"
+      ]
     ]
   },
   {
@@ -3041,6 +5094,50 @@ const courseUnits = [
         "note": "",
         "why": "Haven't eaten — Perfect, поэтому Neither have I."
       }
+    ],
+    "details": [
+      [
+        "Как согласиться с собеседником",
+        "К утвердительной реплике добавь свой ответ с too в конце. После отрицания используй either в конце отрицательной фразы. По-русски обе конструкции могут переводиться словом «тоже»."
+      ],
+      [
+        "Ответ с обратным порядком",
+        "Схема So + помощник + кто нужна после утверждения. После отрицания выбери Neither + помощник + кто, без второго отрицания. Для be повтори be, для can — can, а в Past Simple без be выбери did."
+      ]
+    ],
+    "examples": [
+      [
+        "I’m hungry. — So am I.",
+        "Я голоден. — Я тоже."
+      ],
+      [
+        "I don’t drive. — Neither do I.",
+        "Я не вожу машину. — Я тоже."
+      ],
+      [
+        "I'm cold. — So am I.",
+        "Мне холодно. — Мне тоже."
+      ],
+      [
+        "I don't like fish. — Neither do I.",
+        "Я не люблю рыбу. — Я тоже."
+      ],
+      [
+        "She can swim. I can too.",
+        ""
+      ],
+      [
+        "He isn't ready. I'm not ready either.",
+        ""
+      ],
+      [
+        "I went home early. — So did I.",
+        ""
+      ],
+      [
+        "I haven't eaten. — Neither have I.",
+        ""
+      ]
     ]
   },
   {
@@ -3103,6 +5200,50 @@ const courseUnits = [
         "note": "",
         "why": "После doesn't смысловой глагол smoke без -s."
       }
+    ],
+    "details": [
+      [
+        "К чему присоединяется not",
+        "Найди первый вспомогательный или модальный глагол. Сразу после него ставится not. Остальная часть остаётся на месте — is not working, has not finished, will not come. С can полная форма пишется слитно — cannot."
+      ],
+      [
+        "Если в утверждении только действие",
+        "Добавь don’t, doesn’t или didn’t, а смысловой глагол верни к начальной форме. Для be отдельный do не требуется. Запомни особую краткую форму will not — won’t."
+      ]
+    ],
+    "examples": [
+      [
+        "He isn’t sleeping.",
+        "Он сейчас не спит."
+      ],
+      [
+        "He doesn’t sleep here.",
+        "Он здесь не спит."
+      ],
+      [
+        "She isn't working today.",
+        "Она сегодня не работает."
+      ],
+      [
+        "We haven't finished yet.",
+        "Мы ещё не закончили."
+      ],
+      [
+        "He can't come.",
+        ""
+      ],
+      [
+        "I didn't buy it.",
+        ""
+      ],
+      [
+        "They aren't ready.",
+        ""
+      ],
+      [
+        "My brother doesn't smoke.",
+        ""
+      ]
     ]
   },
   {
@@ -3165,6 +5306,50 @@ const courseUnits = [
         "note": "",
         "why": "Вопросительный порядок What + are + they + doing."
       }
+    ],
+    "details": [
+      [
+        "Как выбрать первое слово",
+        "В утверждении найди be, вспомогательный have или модальный глагол. Для общего вопроса перенеси его перед подлежащим. Если сказуемое состоит из нескольких слов, передвинь только первое — Has she arrived?"
+      ],
+      [
+        "Вопрос к обычному действию",
+        "Если помощника нет, выбери do, does или did. После подлежащего используй начальную форму. Для специального вопроса добавь в начало слово о нужной информации — where, when, why или how."
+      ]
+    ],
+    "examples": [
+      [
+        "Do they work here?",
+        "Они здесь работают?"
+      ],
+      [
+        "Where did they work?",
+        "Где они работали?"
+      ],
+      [
+        "Has Mia arrived?",
+        "Мия приехала?"
+      ],
+      [
+        "Do you like coffee?",
+        "Ты любишь кофе?"
+      ],
+      [
+        "Is he sleeping?",
+        ""
+      ],
+      [
+        "Where did you go?",
+        ""
+      ],
+      [
+        "Can she swim?",
+        ""
+      ],
+      [
+        "What are they doing?",
+        ""
+      ]
     ]
   },
   {
@@ -3227,6 +5412,50 @@ const courseUnits = [
         "note": "",
         "why": "Who — подлежащее действия помогать; Past Simple helped."
       }
+    ],
+    "details": [
+      [
+        "Кто совершил действие",
+        "Восстанови ответ, например Tom called Anna. Если неизвестен Tom, замени его на Who и сохрани глагол в прежнем времени. В утвердительном вопросе к подлежащему дополнительное did не требуется."
+      ],
+      [
+        "На кого направлено действие",
+        "Если неизвестна Anna, действующее лицо Tom остаётся. Вынеси Who в начало и построй обычный вопрос с did. Ориентируйся на роль слова в ответе, поскольку английское who может переводиться и «кто», и «кого»."
+      ]
+    ],
+    "examples": [
+      [
+        "Who called Anna?",
+        "Кто позвонил Анне?"
+      ],
+      [
+        "Who did Anna call?",
+        "Кому позвонила Анна?"
+      ],
+      [
+        "Who called you?",
+        "Кто тебе позвонил?"
+      ],
+      [
+        "Who did you call?",
+        "Кому ты позвонил?"
+      ],
+      [
+        "What happened yesterday?",
+        ""
+      ],
+      [
+        "Who lives upstairs?",
+        ""
+      ],
+      [
+        "What did she buy?",
+        ""
+      ],
+      [
+        "Who helped Tom?",
+        ""
+      ]
     ]
   },
   {
@@ -3289,6 +5518,67 @@ const courseUnits = [
         "note": "",
         "why": "Для описания отеля в прошлом используется What was ... like?"
       }
+    ],
+    "details": [
+      [
+        "Куда уходит предлог",
+        "Начни с возможного ответа — I’m waiting for Ben. Замени Ben на Who и перестрой фразу в вопрос. Предлог for останется в конце. Так же устроены вопросы с talk to, live with и think about."
+      ],
+      [
+        "Что значит What … like",
+        "В What is he like? слово like помогает попросить описание характера или особенностей. What does he like? спрашивает о предпочтениях, а What does he look like? — о внешности."
+      ]
+    ],
+    "examples": [
+      [
+        "Who are you talking to?",
+        "С кем ты разговариваешь?"
+      ],
+      [
+        "What is your town like?",
+        "Какой у тебя город?"
+      ],
+      [
+        "Who are you waiting for?",
+        "Кого ты ждёшь?"
+      ],
+      [
+        "What is your flat like?",
+        "Какая у тебя квартира?"
+      ],
+      [
+        "What are they talking about?",
+        ""
+      ],
+      [
+        "Who did you go with yesterday?",
+        ""
+      ],
+      [
+        "Who is Mia speaking to?",
+        ""
+      ],
+      [
+        "What was the hotel like?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "What are they talking about?",
+        "Talk about означает обсуждать что-либо."
+      ],
+      [
+        "",
+        "Who did you go with yesterday?",
+        "Go with somebody означает идти с кем-то; предлог with остаётся в конце вопроса."
+      ],
+      [
+        "",
+        "Who is Mia speaking to?",
+        "Speak to somebody означает разговаривать с кем-либо."
+      ]
     ]
   },
   {
@@ -3351,6 +5641,50 @@ const courseUnits = [
         "note": "",
         "why": "How often спрашивает частоту действия."
       }
+    ],
+    "details": [
+      [
+        "Свободный или ограниченный выбор",
+        "What оставляет ответ открытым. Which предлагает выбор из понятного набора. Оба слова могут стоять перед существительным. Для вопроса о разновидности используй What kind of + название предмета."
+      ],
+      [
+        "Уточнения с how",
+        "How old спрашивает возраст, how often — частоту, how far — расстояние. Для цены или количества вещества подойдёт how much, для количества отдельных предметов — how many и существительное во множественном числе."
+      ]
+    ],
+    "examples": [
+      [
+        "What music do you like?",
+        "Какую музыку ты любишь?"
+      ],
+      [
+        "Which of these songs do you prefer?",
+        "Какая из этих песен тебе больше нравится?"
+      ],
+      [
+        "What colour is your coat?",
+        "Какого цвета твоё пальто?"
+      ],
+      [
+        "Which of these two books do you want?",
+        "Какую из этих двух книг ты хочешь?"
+      ],
+      [
+        "How old is your son?",
+        ""
+      ],
+      [
+        "How much is this ticket?",
+        ""
+      ],
+      [
+        "What kind of music do you listen to?",
+        ""
+      ],
+      [
+        "How often do you go swimming?",
+        ""
+      ]
     ]
   },
   {
@@ -3413,6 +5747,50 @@ const courseUnits = [
         "note": "",
         "why": "Прошедшая форма take — took."
       }
+    ],
+    "details": [
+      [
+        "Длительность действия",
+        "Чтобы сказать, сколько времени занимает дело, используй It takes + время + to + действие. Если уточняешь, кому нужно это время, поставь me, you, him или другое дополнение сразу после takes."
+      ],
+      [
+        "Как спросить о времени",
+        "Начни с How long. В настоящем получится does it take, в прошлом did it take, в будущем will it take. В ответе прошедшего времени восстанови took. После to используй глагол без окончания."
+      ]
+    ],
+    "examples": [
+      [
+        "How long does it take to get there?",
+        "Сколько времени занимает дорога туда?"
+      ],
+      [
+        "It took me an hour to get there.",
+        "Я добрался туда за час."
+      ],
+      [
+        "How long does it take to walk there?",
+        "Сколько времени идти туда?"
+      ],
+      [
+        "It takes me twenty minutes to get ready.",
+        "Мне требуется двадцать минут, чтобы собраться."
+      ],
+      [
+        "How long did it take yesterday?",
+        ""
+      ],
+      [
+        "It took her an hour to finish the task.",
+        ""
+      ],
+      [
+        "How long will it take to drive there?",
+        ""
+      ],
+      [
+        "It took two days to repair the roof.",
+        ""
+      ]
     ]
   },
   {
@@ -3475,6 +5853,50 @@ const courseUnits = [
         "note": "",
         "why": "После I wonder why сохраняется they left без did."
       }
+    ],
+    "details": [
+      [
+        "Вопрос внутри другой фразы",
+        "После Do you know или I don’t know ставь вопросительное слово, затем подлежащее и глагол как в утверждении. Внутренние do, does или did убираются, а время возвращается к глаголу — where she lives, when he left."
+      ],
+      [
+        "Когда вопросительного слова нет",
+        "Если исходный вопрос допускает ответ «да» или «нет», вставь if или whether в значении «ли». Знак в конце зависит от внешней фразы. Do you know…? — вопрос, I don’t know… — сообщение."
+      ]
+    ],
+    "examples": [
+      [
+        "Where is the station?",
+        "Где вокзал?"
+      ],
+      [
+        "Do you know where the nearest station is?",
+        "Вы знаете, где ближайшая станция?"
+      ],
+      [
+        "Do you know where the station is?",
+        "Ты знаешь, где вокзал?"
+      ],
+      [
+        "I don't know when she arrives.",
+        "Я не знаю, когда она приезжает."
+      ],
+      [
+        "Can you tell me what this means?",
+        ""
+      ],
+      [
+        "I don't know if he's at home.",
+        ""
+      ],
+      [
+        "Do you know how much it costs?",
+        ""
+      ],
+      [
+        "I wonder why they left.",
+        ""
+      ]
     ]
   },
   {
@@ -3537,6 +5959,50 @@ const courseUnits = [
         "note": "",
         "why": "Без дополнения о получателе используем said that, а не told that."
       }
+    ],
+    "details": [
+      [
+        "Как пересказать чужие слова",
+        "После said или told можно добавить that. Посмотри, кто теперь говорит и о ком, затем измени местоимения. При пересказе в прошлом am и is часто становятся was, are — were, can — could, will — would."
+      ],
+      [
+        "Кому это сказали",
+        "После told обычно сразу назови адресата — told me. С said адресат необязателен, а если он нужен, используй said to me. Если сообщение по-прежнему верно, в некоторых контекстах настоящее время можно сохранить."
+      ]
+    ],
+    "examples": [
+      [
+        "Anna said she was tired.",
+        "Анна сказала, что устала."
+      ],
+      [
+        "Anna told me she could help.",
+        "Анна сказала мне, что может помочь."
+      ],
+      [
+        "He said that he was tired.",
+        "Он сказал, что устал."
+      ],
+      [
+        "She told me that she was busy.",
+        "Она сказала мне, что занята."
+      ],
+      [
+        "They said they were late.",
+        ""
+      ],
+      [
+        "He told us that he lived nearby.",
+        ""
+      ],
+      [
+        "She said she could help.",
+        ""
+      ],
+      [
+        "He said that he didn't know.",
+        ""
+      ]
     ]
   },
   {
@@ -3599,6 +6065,50 @@ const courseUnits = [
         "note": "",
         "why": "He's + going обозначает действие сейчас."
       }
+    ],
+    "details": [
+      [
+        "Что определяет форму второго глагола",
+        "Посмотри на слово перед действием. После can, must, will и вспомогательного do нужна начальная форма без to. После want и decide обычно идёт to с начальной формой. После enjoy нужна форма на -ing."
+      ],
+      [
+        "Одинаковое окончание с разными ролями",
+        "В I am drawing сочетание be и drawing показывает процесс. В I enjoy drawing слово drawing называет любимое занятие. Не добавляй am во второй фразе, поскольку enjoy уже выполняет роль сказуемого."
+      ]
+    ],
+    "examples": [
+      [
+        "I can draw.",
+        "Я умею рисовать."
+      ],
+      [
+        "I’m drawing a tree.",
+        "Я рисую дерево."
+      ],
+      [
+        "He can draw well.",
+        "Он умеет хорошо рисовать."
+      ],
+      [
+        "She is working now.",
+        "Она сейчас работает."
+      ],
+      [
+        "I want to leave early.",
+        ""
+      ],
+      [
+        "Did you go there?",
+        ""
+      ],
+      [
+        "We must be careful.",
+        ""
+      ],
+      [
+        "He's going home.",
+        ""
+      ]
     ]
   },
   {
@@ -3661,6 +6171,50 @@ const courseUnits = [
         "note": "",
         "why": "Plan сочетается с to-infinitive: to move."
       }
+    ],
+    "details": [
+      [
+        "Какие сочетания учить вместе",
+        "После want, hope, decide, plan и would like обычно нужен инфинитив с to. После enjoy, finish, mind и keep выбирай -ing. Запоминай связку с примером, поскольку русский перевод двух глаголов часто выглядит одинаково."
+      ],
+      [
+        "Когда возможны обе формы",
+        "С like и love часто допустимы обе конструкции, особенно для привычных занятий. Со stop значение меняется — stop working означает прекратить работу, stop to rest означает остановиться ради отдыха."
+      ]
+    ],
+    "examples": [
+      [
+        "I enjoy reading.",
+        "Мне нравится читать."
+      ],
+      [
+        "I want to read this book.",
+        "Я хочу прочитать эту книгу."
+      ],
+      [
+        "I decided to stay at home.",
+        "Я решил остаться дома."
+      ],
+      [
+        "She enjoys drawing.",
+        "Она любит рисовать."
+      ],
+      [
+        "He finished reading the book.",
+        ""
+      ],
+      [
+        "We hope to see you soon.",
+        ""
+      ],
+      [
+        "Do you mind waiting?",
+        ""
+      ],
+      [
+        "They plan to move next year.",
+        ""
+      ]
     ]
   },
   {
@@ -3723,6 +6277,50 @@ const courseUnits = [
         "note": "",
         "why": "После make + him употребляется apologise без to."
       }
+    ],
+    "details": [
+      [
+        "Кто выполнит второе действие",
+        "В I want to leave уйти хочу я. Если уйти должен кто-то другой, поставь его между want и to. Для местоимения выбери объектную форму — me, him, her, us или them. Так же строятся просьбы с ask и указания с tell."
+      ],
+      [
+        "Отрицание и особые глаголы",
+        "В told me not to wait слово not относится к ожиданию. Сравни с didn’t tell me to wait — указания не было. После let и make в активной конструкции используй глагол без to."
+      ]
+    ],
+    "examples": [
+      [
+        "I asked him to wait.",
+        "Я попросил его подождать."
+      ],
+      [
+        "She let me leave.",
+        "Она разрешила мне уйти."
+      ],
+      [
+        "I want you to stay here.",
+        "Я хочу, чтобы ты остался здесь."
+      ],
+      [
+        "She told me to wait.",
+        "Она сказала мне подождать."
+      ],
+      [
+        "He asked us to help.",
+        ""
+      ],
+      [
+        "My boss wants me to call him.",
+        ""
+      ],
+      [
+        "Let me explain.",
+        ""
+      ],
+      [
+        "They made him apologise.",
+        ""
+      ]
     ]
   },
   {
@@ -3785,6 +6383,67 @@ const courseUnits = [
         "note": "",
         "why": "For + a walk — существительное со своим артиклем."
       }
+    ],
+    "details": [
+      [
+        "Как объяснить цель",
+        "Если второе действие отвечает на вопрос «зачем?», поставь перед ним to. Действующее лицо обычно общее для обеих частей. В I went out to buy bread один и тот же человек вышел и хотел купить хлеб."
+      ],
+      [
+        "Если цель названа предметом",
+        "Перед существительным можно использовать for — for milk, for a walk. Для назначения инструмента встречается for + -ing, например a knife for cutting bread. Когда говоришь о своей цели, выбирай to + действие."
+      ]
+    ],
+    "examples": [
+      [
+        "I went to the shop for milk.",
+        "Я пошёл в магазин за молоком."
+      ],
+      [
+        "I went to the shop to buy milk.",
+        "Я пошёл в магазин купить молока."
+      ],
+      [
+        "I went to the market to buy fruit.",
+        "Я пошёл на рынок купить фрукты."
+      ],
+      [
+        "She called me to ask a question.",
+        "Она позвонила мне, чтобы задать вопрос."
+      ],
+      [
+        "He stopped to rest.",
+        ""
+      ],
+      [
+        "We use this knife to cut bread.",
+        ""
+      ],
+      [
+        "I came here to see you.",
+        ""
+      ],
+      [
+        "They went out for a walk.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "He stopped to rest.",
+        "To rest обозначает цель остановки."
+      ],
+      [
+        "",
+        "We use this knife to cut bread.",
+        "После to в инфинитиве цели нужна начальная cut."
+      ],
+      [
+        "",
+        "I came here to see you.",
+        "To see означает «чтобы увидеть»; for see не употребляется."
+      ]
     ]
   },
   {
@@ -3847,6 +6506,50 @@ const courseUnits = [
         "note": "",
         "why": "Go shopping — go + -ing, без to."
       }
+    ],
+    "details": [
+      [
+        "Как назвать место и занятие",
+        "Для направления обычно используй go to + место, например go to the station. С home, here и there предлог to не нужен. Если речь о занятии, запомни устойчивые сочетания go swimming, go shopping и go skiing."
+      ],
+      [
+        "Короткий выход или поездка",
+        "Для прогулки и пробежки обычны go for a walk и go for a run. С путешествием или отпуском — go on a trip и go on holiday. Выбор зависит от всего выражения, поэтому учи его целиком."
+      ]
+    ],
+    "examples": [
+      [
+        "We went for a walk.",
+        "Мы пошли прогуляться."
+      ],
+      [
+        "We went home at six.",
+        "В шесть мы пошли домой."
+      ],
+      [
+        "We went to the museum.",
+        "Мы пошли в музей."
+      ],
+      [
+        "She goes swimming on Sundays.",
+        "Она ходит плавать по воскресеньям."
+      ],
+      [
+        "They went on holiday.",
+        ""
+      ],
+      [
+        "I'm going for a walk after lunch.",
+        ""
+      ],
+      [
+        "He went home.",
+        ""
+      ],
+      [
+        "Let's go shopping.",
+        ""
+      ]
     ]
   },
   {
@@ -3909,6 +6612,50 @@ const courseUnits = [
         "note": "",
         "why": "Get + comparative better означает улучшаться."
       }
+    ],
+    "details": [
+      [
+        "Что означает get",
+        "Посмотри на следующее слово. С предметом get может означать «получать» или «доставать». С прилагательным речь часто о перемене состояния — get cold, get better. С названием места get to значит «добираться»."
+      ],
+      [
+        "Транспорт и дом",
+        "Говори get home без to. Для автобуса и поезда обычно используют get on и get off, для машины — get in и get out of. В прошедшем времени во всех этих сочетаниях get меняется на got."
+      ]
+    ],
+    "examples": [
+      [
+        "I got a message.",
+        "Я получил сообщение."
+      ],
+      [
+        "It’s getting dark.",
+        "Темнеет."
+      ],
+      [
+        "It's getting dark.",
+        "Темнеет."
+      ],
+      [
+        "What time did you get home?",
+        "Когда ты добрался домой?"
+      ],
+      [
+        "I got a letter yesterday.",
+        ""
+      ],
+      [
+        "She got to the station at seven.",
+        ""
+      ],
+      [
+        "We got off the train.",
+        ""
+      ],
+      [
+        "He is getting better now.",
+        ""
+      ]
     ]
   },
   {
@@ -3971,6 +6718,67 @@ const courseUnits = [
         "note": "",
         "why": "Do somebody a favour — оказать услугу."
       }
+    ],
+    "details": [
+      [
+        "Как различать do и make",
+        "Do часто обозначает выполнение дела, занятия или обязанности. Make часто связано с созданием результата. Это ориентир, у устойчивых сочетаний есть свои правила. Запомни do homework, do the washing-up, make dinner, make a mistake."
+      ],
+      [
+        "Как менять время",
+        "Формы do — did — done и make — made — made. В вопросе What did you do? первое did обозначает прошлое, второе do называет действие. После did нельзя повторять прошедшую форму."
+      ]
+    ],
+    "examples": [
+      [
+        "I did the shopping.",
+        "Я сходил за покупками."
+      ],
+      [
+        "I made a shopping list.",
+        "Я составил список покупок."
+      ],
+      [
+        "I need to do my homework.",
+        "Мне нужно сделать домашнее задание."
+      ],
+      [
+        "She made a cake yesterday.",
+        "Вчера она испекла торт."
+      ],
+      [
+        "Don't make a noise.",
+        ""
+      ],
+      [
+        "He does the washing-up every evening.",
+        ""
+      ],
+      [
+        "We made a mistake.",
+        ""
+      ],
+      [
+        "Can you do me a favour?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Don't make a noise.",
+        "Make a noise — устойчивое сочетание."
+      ],
+      [
+        "",
+        "He does the washing-up every evening.",
+        "Do the washing-up — выполнять домашнюю работу; he does."
+      ],
+      [
+        "",
+        "We made a mistake.",
+        "Make a mistake — совершить ошибку."
+      ]
     ]
   },
   {
@@ -4033,6 +6841,67 @@ const courseUnits = [
         "note": "",
         "why": "Continuous требует having, а не has после is."
       }
+    ],
+    "details": [
+      [
+        "Владение или событие",
+        "Have может обозначать связь с предметом или целое действие. Have a car — иметь машину, have a shower — принять душ, have lunch — пообедать. На русский такие сочетания часто переводятся одним глаголом."
+      ],
+      [
+        "Можно ли сказать having",
+        "Для текущего действия можно сказать I’m having lunch. Для владения выбирай I have a car или I’ve got a car. В вопросе о привычке используй do — What time do you have breakfast?"
+      ]
+    ],
+    "examples": [
+      [
+        "We have a big kitchen.",
+        "У нас большая кухня."
+      ],
+      [
+        "We’re having dinner.",
+        "Мы сейчас ужинаем."
+      ],
+      [
+        "We have lunch at noon every day.",
+        "Мы обедаем каждый день в полдень."
+      ],
+      [
+        "She's having a shower now.",
+        "Она сейчас принимает душ."
+      ],
+      [
+        "Did you have a good time?",
+        ""
+      ],
+      [
+        "I had breakfast at seven.",
+        ""
+      ],
+      [
+        "Let's have a break.",
+        ""
+      ],
+      [
+        "He is having a party tonight.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Did you have a good time?",
+        "В вопросе после Did нужна базовая have; have got описывает обладание."
+      ],
+      [
+        "",
+        "I had breakfast at seven.",
+        "Had breakfast — прошедшая форма действия; had got не нужно."
+      ],
+      [
+        "",
+        "Let's have a break.",
+        "Have a break означает отдохнуть; have got — обладание."
+      ]
     ]
   },
   {
@@ -4095,6 +6964,50 @@ const courseUnits = [
         "note": "",
         "why": "После call ставится объект her."
       }
+    ],
+    "details": [
+      [
+        "Кто действует и к кому обращаются",
+        "Перед глаголом в роли подлежащего выбирай I, you, he, she, it, we, they. В роли дополнения нужны me, you, him, her, it, us, them. У you и it обе формы совпадают."
+      ],
+      [
+        "После предлогов",
+        "После for, with, to и других предлогов выбирай объектную форму. Проверяй составную группу, временно убрав имя друга — with me, значит with Ben and me. В начале фразы подойдёт Ben and I."
+      ]
+    ],
+    "examples": [
+      [
+        "She knows me.",
+        "Она знает меня."
+      ],
+      [
+        "I know her.",
+        "Я знаю её."
+      ],
+      [
+        "She knows my brother.",
+        "Она знает моего брата."
+      ],
+      [
+        "Please wait for me.",
+        "Пожалуйста, подожди меня."
+      ],
+      [
+        "I saw him yesterday.",
+        ""
+      ],
+      [
+        "Can you help us?",
+        ""
+      ],
+      [
+        "They live nearby.",
+        ""
+      ],
+      [
+        "I'll call her later.",
+        ""
+      ]
     ]
   },
   {
@@ -4157,6 +7070,67 @@ const courseUnits = [
         "note": "",
         "why": "Перед car нужна притяжательная форма their."
       }
+    ],
+    "details": [
+      [
+        "Кому принадлежит вещь",
+        "Перед названием вещи поставь my, your, his, her, its, our или their. Выбор зависит от владельца. Мужчине принадлежит книга — his book, женщине — her book. Число и род самой вещи форму не меняют."
+      ],
+      [
+        "Как избежать лишних слов",
+        "Перед my или our артикль не ставится. Русское «свой» переводи по владельцу — I take my bag, she takes her bag. Отличай its со значением принадлежности от it’s, которое раскрывается как it is или it has."
+      ]
+    ],
+    "examples": [
+      [
+        "Anna and her brother are here.",
+        "Анна и её брат здесь."
+      ],
+      [
+        "The dog is in its bed.",
+        "Собака на своей лежанке."
+      ],
+      [
+        "This is my notebook.",
+        "Это моя тетрадь."
+      ],
+      [
+        "Leo lost his phone.",
+        "Лео потерял свой телефон."
+      ],
+      [
+        "Anna is with her sister.",
+        ""
+      ],
+      [
+        "We like our new flat.",
+        ""
+      ],
+      [
+        "The cat is eating its food.",
+        ""
+      ],
+      [
+        "They sold their car.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Anna is with her sister.",
+        "Anna — владелица, поэтому her sister."
+      ],
+      [
+        "",
+        "We like our new flat.",
+        "Перед flat нужна притяжательная форма our."
+      ],
+      [
+        "",
+        "The cat is eating its food.",
+        "Its означает «его/её» у животного; it's сокращает it is/has."
+      ]
     ]
   },
   {
@@ -4219,6 +7193,50 @@ const courseUnits = [
         "note": "",
         "why": "His употребляется самостоятельно, him — объектное местоимение."
       }
+    ],
+    "details": [
+      [
+        "Когда название предмета уже понятно",
+        "Если существительное не повторяется, вместо my book скажи mine. Другие пары — your и yours, her и hers, our и ours, their и theirs. Форма his одинакова в обоих случаях. Апостроф в yours и hers не нужен."
+      ],
+      [
+        "Как спросить о владельце",
+        "Whose можно поставить перед предметом или использовать отдельно. Выбирай is или are по числу предметов. Отличай whose — «чей» от who’s — сокращения who is или who has."
+      ]
+    ],
+    "examples": [
+      [
+        "Whose keys are these?",
+        "Чьи это ключи?"
+      ],
+      [
+        "They’re ours.",
+        "Они наши."
+      ],
+      [
+        "This pen is mine.",
+        "Эта ручка моя."
+      ],
+      [
+        "Whose bag is this? — It's hers.",
+        "Чья это сумка? — Её."
+      ],
+      [
+        "Our room is bigger than theirs.",
+        ""
+      ],
+      [
+        "Is this jacket yours?",
+        ""
+      ],
+      [
+        "The blue car is ours.",
+        ""
+      ],
+      [
+        "That isn't my phone. It's his.",
+        ""
+      ]
     ]
   },
   {
@@ -4281,6 +7299,50 @@ const courseUnits = [
         "note": "",
         "why": "Ours самостоятельно заменяет our keys."
       }
+    ],
+    "details": [
+      [
+        "Четыре роли одного человека",
+        "В I called Tom слово I выполняет действие. В Tom called me слово me обозначает того, кому позвонили. В my phone за притяжательной формой есть предмет, а mine заменяет сочетание целиком."
+      ],
+      [
+        "Как выбрать без перевода",
+        "Сначала определи роль, затем нужный ряд. Для he последовательность he, him, his, his. Для she — she, her, her, hers. Форма her в I see her и her coat совпадает, но во втором случае она относится к coat."
+      ]
+    ],
+    "examples": [
+      [
+        "He gave me his number.",
+        "Он дал мне свой номер."
+      ],
+      [
+        "I gave him mine.",
+        "Я дал ему свой."
+      ],
+      [
+        "I know that woman.",
+        "Я знаю ту женщину."
+      ],
+      [
+        "That's my coat.",
+        "Это моё пальто."
+      ],
+      [
+        "Can you see me?",
+        ""
+      ],
+      [
+        "This seat is mine.",
+        ""
+      ],
+      [
+        "She gave him a book.",
+        ""
+      ],
+      [
+        "Their keys are here, but ours are missing.",
+        ""
+      ]
     ]
   },
   {
@@ -4343,6 +7405,67 @@ const courseUnits = [
         "note": "",
         "why": "The children = they, поэтому themselves."
       }
+    ],
+    "details": [
+      [
+        "Когда действие возвращается к человеку",
+        "Если действующее лицо и объект совпадают, выбирай возвратное местоимение. Для единственного числа — myself, yourself, himself, herself, itself. Для множественного — ourselves, yourselves, themselves. Сравни «она увидела её» и «она увидела себя»."
+      ],
+      [
+        "Сам или самостоятельно",
+        "I made it myself подчёркивает, кто это сделал. By myself может означать «один» или «без помощи». Для взаимного действия нескольких людей чаще нужно each other — друг друга. Русское окончание -ся не всегда требует возвратного слова."
+      ]
+    ],
+    "examples": [
+      [
+        "She saw herself in the mirror.",
+        "Она увидела себя в зеркале."
+      ],
+      [
+        "We helped each other.",
+        "Мы помогли друг другу."
+      ],
+      [
+        "I cut myself while cooking.",
+        "Я порезался, когда готовил."
+      ],
+      [
+        "They enjoyed themselves at the party.",
+        "Они хорошо провели время на вечеринке."
+      ],
+      [
+        "She taught herself Spanish.",
+        ""
+      ],
+      [
+        "He repaired it himself.",
+        ""
+      ],
+      [
+        "We made this ourselves.",
+        ""
+      ],
+      [
+        "The children dressed themselves.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "She taught herself Spanish.",
+        "She учила саму себя: herself."
+      ],
+      [
+        "",
+        "He repaired it himself.",
+        "Возвратная форма he — himself, не hisself."
+      ],
+      [
+        "",
+        "We made this ourselves.",
+        "Для we возвратное местоимение ourselves."
+      ]
     ]
   },
   {
@@ -4405,6 +7528,50 @@ const courseUnits = [
         "note": "",
         "why": "Men — неправильное множественное; men's."
       }
+    ],
+    "details": [
+      [
+        "Где поставить апостроф",
+        "Сначала назови владельца, затем вещь. После имени или слова в единственном числе добавь ’s. После обычного множественного числа на -s добавь только апостроф. Неправильное множественное без -s снова требует ’s — children’s books."
+      ],
+      [
+        "Один владелец или несколько",
+        "В my sister’s room владелица одна. В my sisters’ room комната принадлежит нескольким сёстрам. Если два человека владеют одним предметом вместе, обычно ставь ’s у второго имени — Tom and Mia’s flat."
+      ]
+    ],
+    "examples": [
+      [
+        "This is my friend’s car.",
+        "Это машина моего друга."
+      ],
+      [
+        "This is my friends’ car.",
+        "Это машина моих друзей."
+      ],
+      [
+        "This is Lena's bicycle.",
+        "Это велосипед Лены."
+      ],
+      [
+        "My parents' house is small.",
+        "Дом моих родителей маленький."
+      ],
+      [
+        "The children's room is upstairs.",
+        ""
+      ],
+      [
+        "Where is Ben's phone?",
+        ""
+      ],
+      [
+        "My sister's bag is blue.",
+        ""
+      ],
+      [
+        "The men's shoes are over there.",
+        ""
+      ]
     ]
   },
   {
@@ -4467,6 +7634,50 @@ const courseUnits = [
         "note": "",
         "why": "В hour h не произносится; начальный гласный звук требует an."
       }
+    ],
+    "details": [
+      [
+        "Когда нужен артикль",
+        "Если называешь один предмет из многих и слушатель ещё не знает какой, поставь a или an. При описании профессии тоже называешь одного представителя группы. Перед множественным числом и неисчисляемым веществом такой артикль не ставят."
+      ],
+      [
+        "Слушай первый звук",
+        "Смотри на ближайшее произносимое слово. В an old house гласный начинает old, хотя house начинается с согласного. У hour буква h не звучит, а university начинается со звука, похожего на русский «й»."
+      ]
+    ],
+    "examples": [
+      [
+        "It’s a university.",
+        "Это университет."
+      ],
+      [
+        "It’s an unusual building.",
+        "Это необычное здание."
+      ],
+      [
+        "She's an engineer.",
+        "Она инженер."
+      ],
+      [
+        "He bought a lamp.",
+        "Он купил лампу."
+      ],
+      [
+        "It's an unusual idea.",
+        ""
+      ],
+      [
+        "I need a uniform.",
+        ""
+      ],
+      [
+        "Sam is a teacher.",
+        ""
+      ],
+      [
+        "We waited for an hour.",
+        ""
+      ]
     ]
   },
   {
@@ -4529,6 +7740,50 @@ const courseUnits = [
         "note": "",
         "why": "После -x добавляется -es: boxes."
       }
+    ],
+    "details": [
+      [
+        "Как образовать множественное число",
+        "Обычно достаточно -s. После звуков, как в bus, box, dish, watch, добавляется -es. Если перед y согласная, замени y на ies — city → cities. После гласной просто добавь s — boy → boys."
+      ],
+      [
+        "Какие формы запомнить",
+        "Man → men, woman → women, child → children, foot → feet, tooth → teeth, person → people. Вместе с числом меняй соседние слова — this child is превращается в these children are. Для пары ножниц используй a pair of scissors."
+      ]
+    ],
+    "examples": [
+      [
+        "There is one box.",
+        "Здесь одна коробка."
+      ],
+      [
+        "There are three boxes.",
+        "Здесь три коробки."
+      ],
+      [
+        "There are three chairs here.",
+        "Здесь три стула."
+      ],
+      [
+        "They have two children.",
+        "У них двое детей."
+      ],
+      [
+        "She washed the dishes.",
+        ""
+      ],
+      [
+        "I visited several cities.",
+        ""
+      ],
+      [
+        "His feet are cold.",
+        ""
+      ],
+      [
+        "We bought two boxes.",
+        ""
+      ]
     ]
   },
   {
@@ -4628,6 +7883,62 @@ const courseUnits = [
         "alts": [],
         "note": ""
       }
+    ],
+    "details": [
+      [
+        "Как определить, можно ли считать",
+        "Проверь, можно ли в этом значении поставить перед словом число без единицы измерения. Bottle можно посчитать, water измеряют бутылками или литрами. В a bottle of water артикль относится к бутылке. В two bottles of water меняется только bottles."
+      ],
+      [
+        "Почему русский перевод может мешать",
+        "Advice, information, furniture, luggage и news в обычных значениях неисчисляемы. С ними ставь глагол в единственном числе. Для одной единицы скажи a piece of advice или an item of furniture. Для неопределённого количества подойдёт some."
+      ]
+    ],
+    "examples": [
+      [
+        "The information is useful.",
+        "Информация полезна."
+      ],
+      [
+        "I need two pieces of advice.",
+        "Мне нужны два совета."
+      ],
+      [
+        "I need some advice.",
+        "Мне нужен совет."
+      ],
+      [
+        "We bought a bottle of water.",
+        "Мы купили бутылку воды."
+      ],
+      [
+        "The furniture is expensive.",
+        ""
+      ],
+      [
+        "I'd like some rice.",
+        ""
+      ],
+      [
+        "She gave me a piece of information.",
+        ""
+      ],
+      [
+        "There is some milk in the fridge.",
+        ""
+      ],
+      [
+        "There isn’t any milk.",
+        ""
+      ],
+      [
+        "I have a few ideas.",
+        "У меня есть несколько идей."
+      ],
+      [
+        "How much furniture have you got?",
+        ""
+      ]
     ]
   },
   {
@@ -4690,6 +8001,67 @@ const courseUnits = [
         "note": "",
         "why": "Coffee как напиток в неопределённом количестве — some coffee."
       }
+    ],
+    "details": [
+      [
+        "Смотри на значение в ситуации",
+        "Одно слово может называть целый предмет и вещество. A cake — целый торт, some cake — некоторое количество торта, some cakes — несколько целых изделий. Выбор зависит от того, что именно покупают или едят."
+      ],
+      [
+        "Как заказывать в кафе",
+        "Coffee как напиток не требует подсчёта. В заказе a coffee часто означает одну чашку, two coffees — две порции. Сравни также a chicken — птица и chicken — мясо. Перевод на русский не всегда показывает разницу."
+      ]
+    ],
+    "examples": [
+      [
+        "We bought a cake.",
+        "Мы купили целый торт."
+      ],
+      [
+        "Would you like some cake?",
+        "Хочешь немного торта?"
+      ],
+      [
+        "I'd like some bread.",
+        "Я хотел бы немного хлеба."
+      ],
+      [
+        "We need a new chair for this desk.",
+        "Нам нужен один новый стул для этого стола."
+      ],
+      [
+        "She bought some apples.",
+        ""
+      ],
+      [
+        "I ate some chicken for lunch.",
+        ""
+      ],
+      [
+        "There are some cakes in the box.",
+        ""
+      ],
+      [
+        "He drank some coffee.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "She bought some apples.",
+        "Apples — множественное число; some, не an."
+      ],
+      [
+        "",
+        "I ate some chicken for lunch.",
+        "Здесь имеется в виду порция мяса. С a chicken речь шла бы о целой курице."
+      ],
+      [
+        "",
+        "There are some cakes in the box.",
+        "Cakes — множественное число, поэтому some."
+      ]
     ]
   },
   {
@@ -4752,6 +8124,67 @@ const courseUnits = [
         "note": "",
         "why": "Hotel уже упомянут, поэтому the hotel."
       }
+    ],
+    "details": [
+      [
+        "Может ли слушатель узнать предмет",
+        "Когда сообщаешь об одном новом предмете, часто подходит a или an. Если собеседнику понятно, какой предмет имеется в виду, выбери the. Подсказкой может быть прошлая фраза, указание места или обстановка."
+      ],
+      [
+        "Почему первое упоминание не всегда с a",
+        "В комнате с одной дверью можно сразу попросить Close the door. Обоим ясно, какая дверь. Если подходит любой объект, скажи I need a pen. С конкретным множественным числом и веществом the тоже возможен."
+      ]
+    ],
+    "examples": [
+      [
+        "I saw a dog.",
+        "Я увидел собаку."
+      ],
+      [
+        "The dog was wet.",
+        "Эта собака была мокрой."
+      ],
+      [
+        "I saw a dog. The dog was black.",
+        "Я увидел собаку. Собака была чёрной."
+      ],
+      [
+        "She needs a pen — any pen will do.",
+        "Ей нужна любая ручка."
+      ],
+      [
+        "I bought an umbrella yesterday.",
+        ""
+      ],
+      [
+        "There is a shop nearby. The shop closes at nine.",
+        ""
+      ],
+      [
+        "I found a coin. The coin was old.",
+        ""
+      ],
+      [
+        "We stayed in a hotel. The hotel was quiet.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "I bought an umbrella yesterday.",
+        "Umbrella начинается с гласного звука, поэтому an."
+      ],
+      [
+        "",
+        "There is a shop nearby. The shop closes at nine.",
+        "Shop уже назван в предыдущем предложении, поэтому the."
+      ],
+      [
+        "",
+        "I found a coin. The coin was old.",
+        "Coin уже упомянута, поэтому the coin."
+      ]
     ]
   },
   {
@@ -4814,6 +8247,67 @@ const courseUnits = [
         "note": "",
         "why": "В указанной комнате речь о конкретном свете, поэтому the light."
       }
+    ],
+    "details": [
+      [
+        "Общий контекст",
+        "The помогает указать на единственный подходящий объект. Это может быть the sun для всех или the kitchen в конкретной квартире. Уточнение после существительного помогает, когда оно выделяет нужный объект — the book on my desk."
+      ],
+      [
+        "Устойчивые сочетания",
+        "Запомни in the morning, in the afternoon, in the evening, но at night. Говорят listen to the radio, но watch TV. Если речь идёт о самом телевизоре как о предмете, уместно the TV."
+      ]
+    ],
+    "examples": [
+      [
+        "The sun is out.",
+        "Светит солнце."
+      ],
+      [
+        "Please turn off the TV.",
+        "Пожалуйста, выключи телевизор."
+      ],
+      [
+        "Please close the door.",
+        "Закрой дверь, пожалуйста."
+      ],
+      [
+        "The sun is shining.",
+        "Солнце светит."
+      ],
+      [
+        "Where is the nearest station?",
+        ""
+      ],
+      [
+        "What's the name of this street?",
+        ""
+      ],
+      [
+        "Look at the moon.",
+        ""
+      ],
+      [
+        "Can you turn off the light in this room?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Where is the nearest station?",
+        "Nearest station — единственная ближайшая станция, поэтому the."
+      ],
+      [
+        "",
+        "What's the name of this street?",
+        "У этой улицы имеется конкретное название, поэтому the name."
+      ],
+      [
+        "",
+        "Look at the moon.",
+        "Moon — знакомый единственный спутник Земли в этом контексте, поэтому the."
+      ]
     ]
   },
   {
@@ -4876,6 +8370,67 @@ const courseUnits = [
         "note": "",
         "why": "Go home — без предлога to."
       }
+    ],
+    "details": [
+      [
+        "Назначение места",
+        "В go to school человек идёт учиться, а в go to the school направляется к конкретному зданию. Похожая разница есть между go to bed — лечь спать и sit on the bed — сесть на кровать."
+      ],
+      [
+        "Что запомнить целиком",
+        "В обычном значении говорят go to work, be at work, go home, be at home. Перед home после go нет to. Для досуга запомни go to the cinema и go to the theatre. В британском английском пациент может быть in hospital."
+      ]
+    ],
+    "examples": [
+      [
+        "My son is at school.",
+        "Мой сын на занятиях в школе."
+      ],
+      [
+        "I’m outside the school.",
+        "Я у здания школы."
+      ],
+      [
+        "I go to work by bus.",
+        "Я езжу на работу на автобусе."
+      ],
+      [
+        "She's at home.",
+        "Она дома."
+      ],
+      [
+        "We went to the cinema.",
+        ""
+      ],
+      [
+        "He went to bed early.",
+        ""
+      ],
+      [
+        "The children are at school.",
+        ""
+      ],
+      [
+        "She went home.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "We went to the cinema.",
+        "Go to the cinema — стандартное сочетание с the."
+      ],
+      [
+        "",
+        "He went to bed early.",
+        "Go to bed означает ложиться спать без артикля."
+      ],
+      [
+        "",
+        "The children are at school.",
+        "At school означает быть на занятиях, без the."
+      ]
     ]
   },
   {
@@ -4938,6 +8493,67 @@ const courseUnits = [
         "note": "вообще",
         "why": "Tea как напиток вообще употребляется без the."
       }
+    ],
+    "details": [
+      [
+        "Общее значение",
+        "Когда говоришь о предметах целого класса, используй множественное число без the. Для общих понятий вроде music или history артикль тоже обычно не нужен. Названия языков, видов спорта и учебных предметов часто употребляются так же."
+      ],
+      [
+        "Как сузить значение",
+        "Если говоришь о конкретной музыке, которую слышали вчера, или о конкретных собаках во дворе, появляется the. Не добавляй the только потому, что предмет тебе нравится или хорошо знаком."
+      ]
+    ],
+    "examples": [
+      [
+        "I love music.",
+        "Я люблю музыку."
+      ],
+      [
+        "I love the music in this film.",
+        "Мне нравится музыка в этом фильме."
+      ],
+      [
+        "I love music in general.",
+        "Я вообще люблю музыку."
+      ],
+      [
+        "Dogs are popular pets.",
+        "Собаки — популярные домашние животные."
+      ],
+      [
+        "She speaks Spanish.",
+        ""
+      ],
+      [
+        "We play tennis every week.",
+        ""
+      ],
+      [
+        "He studies history at school.",
+        ""
+      ],
+      [
+        "I like tea.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "She speaks Spanish.",
+        "Названия языков обычно без the."
+      ],
+      [
+        "",
+        "We play tennis every week.",
+        "Вид спорта tennis употребляется без the."
+      ],
+      [
+        "",
+        "He studies history at school.",
+        "Школьный предмет history — без the."
+      ]
     ]
   },
   {
@@ -5000,6 +8616,50 @@ const courseUnits = [
         "note": "",
         "why": "Горная цепь Alps требует the."
       }
+    ],
+    "details": [
+      [
+        "Имена без артикля",
+        "Большинство названий городов, стран и континентов используются без the. Так же обычно ведут себя названия с Mount и Lake перед именем — Mount Fuji, Lake Victoria. Названия улиц вроде Baker Street тоже часто без артикля."
+      ],
+      [
+        "Где обычно появляется the",
+        "Реки, океаны, моря, горные цепи и группы островов часто требуют the. Запомни the Thames, the Atlantic, the Alps. У стран есть исключения — the Netherlands, the United States, the United Kingdom. Учи название сразу с артиклем."
+      ]
+    ],
+    "examples": [
+      [
+        "We went to London.",
+        "Мы поехали в Лондон."
+      ],
+      [
+        "Our hotel is near the Thames.",
+        "Наш отель находится недалеко от Темзы."
+      ],
+      [
+        "We live in Germany.",
+        "Мы живём в Германии."
+      ],
+      [
+        "They sailed across the Atlantic.",
+        "Они пересекли Атлантику."
+      ],
+      [
+        "She visited the Netherlands.",
+        ""
+      ],
+      [
+        "He climbed Mount Fuji.",
+        ""
+      ],
+      [
+        "We walked along the Thames.",
+        ""
+      ],
+      [
+        "They went skiing in the Alps.",
+        ""
+      ]
     ]
   },
   {
@@ -5062,6 +8722,50 @@ const courseUnits = [
         "note": "",
         "why": "That обозначает один удалённый предмет; What's = What is."
       }
+    ],
+    "details": [
+      [
+        "Два решения перед выбором",
+        "Сначала определи число, затем расстояние от говорящего. Один предмет рядом — this, дальше — that. Несколько рядом — these, дальше — those. Прилагательное между указателем и предметом не меняет выбор."
+      ],
+      [
+        "С предметом и без него",
+        "Можно сказать this bag или просто this, когда предмет виден. Вопрос What’s this? относится к одному, What are those? — к нескольким. Второй определитель вроде the после this не ставится."
+      ]
+    ],
+    "examples": [
+      [
+        "This chair is free.",
+        "Этот стул свободен."
+      ],
+      [
+        "Are those chairs free?",
+        "Те стулья свободны?"
+      ],
+      [
+        "This pen in my hand is yours.",
+        "Эта ручка у меня в руке твоя."
+      ],
+      [
+        "Those mountains over there are beautiful.",
+        "Те горы вдалеке прекрасны."
+      ],
+      [
+        "These shoes here are comfortable.",
+        ""
+      ],
+      [
+        "That building over there is old.",
+        ""
+      ],
+      [
+        "Are these your keys?",
+        ""
+      ],
+      [
+        "What's that over there?",
+        ""
+      ]
     ]
   },
   {
@@ -5124,6 +8828,50 @@ const courseUnits = [
         "note": "",
         "why": "One of означает один из нескольких biscuits."
       }
+    ],
+    "details": [
+      [
+        "Как не повторять существительное",
+        "Если уже понятно, о каких предметах идёт речь, одно исчисляемое существительное можно заменить на one, несколько — на ones. Цвет, размер и другие признаки сохраняются. Вместе с ними сохраняй подходящий определитель."
+      ],
+      [
+        "Один из таких или тот же самый",
+        "I need one означает «мне нужен такой предмет», I need it — «мне нужен именно он». Для неопределённого количества вещества обычно ставят some, поскольку one предполагает отдельный предмет."
+      ]
+    ],
+    "examples": [
+      [
+        "I like the green one.",
+        "Мне нравится зелёный вариант."
+      ],
+      [
+        "Which ones are yours?",
+        "Какие из них твои?"
+      ],
+      [
+        "I need a pen. Have you got one?",
+        "Мне нужна ручка. У тебя есть одна?"
+      ],
+      [
+        "Which shoes? The black ones.",
+        "Какие туфли? Чёрные."
+      ],
+      [
+        "I don't like this chair. I want a blue one.",
+        ""
+      ],
+      [
+        "These cups are dirty. Give me clean ones.",
+        ""
+      ],
+      [
+        "Which bag? The small one.",
+        ""
+      ],
+      [
+        "Would you like one of these biscuits?",
+        ""
+      ]
     ]
   },
   {
@@ -5186,6 +8934,67 @@ const courseUnits = [
         "note": "",
         "why": "В просьбе о воде используется some, несмотря на вопросительную форму."
       }
+    ],
+    "details": [
+      [
+        "Как сообщить о количестве",
+        "В утверждении с множественным числом или веществом часто ставь some. В отрицании и нейтральном вопросе обычно подходит any. На русский эти слова могут переводиться как «немного», «какие-нибудь» или вообще опускаться."
+      ],
+      [
+        "Когда вопрос требует some",
+        "Если предлагаешь или просишь что-то конкретное, естественно some — Would you like some tea? В утвердительном предложении any также может означать свободный выбор — any day, любой день."
+      ]
+    ],
+    "examples": [
+      [
+        "Is there any milk?",
+        "Есть молоко?"
+      ],
+      [
+        "Can I have some milk?",
+        "Можно мне немного молока?"
+      ],
+      [
+        "We have some fruit.",
+        "У нас есть немного фруктов."
+      ],
+      [
+        "There isn't any milk.",
+        "Молока нет."
+      ],
+      [
+        "Have you got any change?",
+        ""
+      ],
+      [
+        "Would you like some coffee?",
+        ""
+      ],
+      [
+        "I didn't buy any bread.",
+        ""
+      ],
+      [
+        "Could I have some water, please?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Have you got any change?",
+        "В нейтральном вопросе о наличии денег используется any change."
+      ],
+      [
+        "",
+        "Would you like some coffee?",
+        "При предложении кофе some употребляется даже в вопросе."
+      ],
+      [
+        "",
+        "I didn't buy any bread.",
+        "При нейтральном отрицании количества употребляется any bread."
+      ]
     ]
   },
   {
@@ -5248,6 +9057,67 @@ const courseUnits = [
         "note": "",
         "why": "None — самостоятельный ответ о нулевом количестве молока."
       }
+    ],
+    "details": [
+      [
+        "Два способа сказать «нет»",
+        "У отрицательного глагола используй any перед предметом. У утвердительного по форме глагола поставь no перед предметом. Общее значение будет отрицательным в обоих случаях. В стандартной речи не соединяй два отрицания."
+      ],
+      [
+        "Когда название опускается",
+        "Если предмет уже назван, вместо no + предмет можно использовать none. Для части известной группы скажи none of them. На вопрос How many? подходит None, а на вопрос Who? — Nobody."
+      ]
+    ],
+    "examples": [
+      [
+        "We have no tickets.",
+        "У нас нет билетов."
+      ],
+      [
+        "There aren’t any tickets.",
+        "Билетов нет."
+      ],
+      [
+        "There are no seats left.",
+        "Свободных мест нет."
+      ],
+      [
+        "I don't have any cash.",
+        "У меня нет наличных."
+      ],
+      [
+        "How many tickets are left? — None.",
+        ""
+      ],
+      [
+        "There is no sugar.",
+        ""
+      ],
+      [
+        "She hasn't got any pencils.",
+        ""
+      ],
+      [
+        "How much milk is left? — None.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "How many tickets are left? — None.",
+        "None заменяет всё сочетание no tickets."
+      ],
+      [
+        "",
+        "There is no sugar.",
+        "Перед существительным sugar требуется no, не none."
+      ],
+      [
+        "",
+        "She hasn't got any pencils.",
+        "Haven't уже содержит отрицание, поэтому any pencils."
+      ]
     ]
   },
   {
@@ -5310,6 +9180,67 @@ const courseUnits = [
         "note": "",
         "why": "Nothing выражает отсутствие того, что можно добавить; not nothing меняет смысл."
       }
+    ],
+    "details": [
+      [
+        "Человек или вещь",
+        "Для людей выбирай anyone, anybody, no one или nobody. Для предметов и событий — anything или nothing. После отрицательного глагола подходит вариант с any, после утвердительного по форме можно поставить слово с no."
+      ],
+      [
+        "Если отрицательное слово в начале",
+        "В Nobody knows глагол стоит в единственном числе, а отрицание уже содержится в nobody. Добавлять doesn’t не нужно. Раздельное написание no one отличается от слитных nobody и nothing."
+      ]
+    ],
+    "examples": [
+      [
+        "I didn’t hear anything.",
+        "Я ничего не слышал."
+      ],
+      [
+        "Nobody answered.",
+        "Никто не ответил."
+      ],
+      [
+        "I didn't see anybody.",
+        "Я никого не видел."
+      ],
+      [
+        "Nobody knows the answer.",
+        "Никто не знает ответа."
+      ],
+      [
+        "There is nothing in the box.",
+        ""
+      ],
+      [
+        "She didn't say anything.",
+        ""
+      ],
+      [
+        "No-one called me.",
+        ""
+      ],
+      [
+        "I have nothing to add.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "There is nothing in the box.",
+        "Nothing означает «ничего»; not nothing меняет смысл."
+      ],
+      [
+        "",
+        "She didn't say anything.",
+        "Didn't уже отрицание, поэтому anything."
+      ],
+      [
+        "",
+        "No-one called me.",
+        "No-one означает «никто» и не требует not."
+      ]
     ]
   },
   {
@@ -5372,6 +9303,67 @@ const courseUnits = [
         "note": "",
         "why": "Someone обозначает человека, который может помочь."
       }
+    ],
+    "details": [
+      [
+        "Собери слово из двух частей",
+        "Начало some- часто указывает на неопределённый объект, any- подходит для нейтрального вопроса или отрицания, no- отрицает наличие. Конец -body или -one относится к людям, -thing к вещам, -where к местам."
+      ],
+      [
+        "Куда поставить описание",
+        "С такими словами признак идёт после них — something warm, someone new, somewhere quiet. Когда someone или something выполняет действие, ставь глагол в единственном числе. Перед somewhere после go предлог to не нужен."
+      ]
+    ],
+    "examples": [
+      [
+        "Let’s go somewhere quiet.",
+        "Давай пойдём в тихое место."
+      ],
+      [
+        "Someone is at the door.",
+        "У двери кто-то стоит."
+      ],
+      [
+        "Somebody is at the door.",
+        "Кто-то у двери."
+      ],
+      [
+        "I can't find my wallet anywhere.",
+        "Я нигде не могу найти кошелёк."
+      ],
+      [
+        "Is there anything in the bag?",
+        ""
+      ],
+      [
+        "Let's buy something nice.",
+        ""
+      ],
+      [
+        "She has nowhere to stay.",
+        ""
+      ],
+      [
+        "I need someone to help me.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Is there anything in the bag?",
+        "Anything — неопределённое «что-нибудь» в вопросе."
+      ],
+      [
+        "",
+        "Let's buy something nice.",
+        "Прилагательное после something: something nice, не nicely."
+      ],
+      [
+        "",
+        "She has nowhere to stay.",
+        "Nowhere означает «негде» и уже имеет отрицательный смысл."
+      ]
     ]
   },
   {
@@ -5434,6 +9426,67 @@ const courseUnits = [
         "note": "",
         "why": "Everything согласуется с глаголом в единственном числе: looks."
       }
+    ],
+    "details": [
+      [
+        "Каждый отдельно и все вместе",
+        "После every назови один предмет в единственном числе и согласуй с ним глагол. После all с исчисляемыми предметами обычно идёт множественное число. Everyone и everything требуют глагола в единственном числе."
+      ],
+      [
+        "Как говорить о времени",
+        "Every day значит «каждый день», а all day — «весь день». У every day два слова. Слитное everyday — прилагательное «повседневный», как в everyday life."
+      ]
+    ],
+    "examples": [
+      [
+        "Every bedroom has a balcony.",
+        "В каждой спальне есть балкон."
+      ],
+      [
+        "All the bedrooms have balconies.",
+        "Во всех спальнях есть балконы."
+      ],
+      [
+        "Every room has a window.",
+        "В каждой комнате есть окно."
+      ],
+      [
+        "All the windows are open.",
+        "Все окна открыты."
+      ],
+      [
+        "Everybody is ready.",
+        ""
+      ],
+      [
+        "I worked all day yesterday.",
+        ""
+      ],
+      [
+        "Every child has a book.",
+        ""
+      ],
+      [
+        "Everything looks fine.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Everybody is ready.",
+        "Everybody согласуется с глаголом в единственном числе: is."
+      ],
+      [
+        "",
+        "I worked all day yesterday.",
+        "All day означает «весь день»; every day — «каждый день»."
+      ],
+      [
+        "",
+        "Every child has a book.",
+        "Every child — единственное число, поэтому has."
+      ]
     ]
   },
   {
@@ -5496,6 +9549,50 @@ const courseUnits = [
         "note": "",
         "why": "Перед the book нужна форма most of."
       }
+    ],
+    "details": [
+      [
+        "О людях вообще или о знакомой группе",
+        "Для обобщения ставь most, some или all прямо перед существительным. Перед the, my, these и другими указателями конкретной группы после most и some вставь of. С местоимениями тоже нужно of — most of us."
+      ],
+      [
+        "Особенности all и none",
+        "Можно сказать all the books или all of the books. Перед them сохраняй of — all of them. Для нулевого количества перед предметом ставь no, а при выборе из группы — none of the books."
+      ]
+    ],
+    "examples": [
+      [
+        "Most people like holidays.",
+        "Большинство людей любит отпуск."
+      ],
+      [
+        "Most of my friends work here.",
+        "Большинство моих друзей работает здесь."
+      ],
+      [
+        "Most people need sleep.",
+        "Большинству людей нужен сон."
+      ],
+      [
+        "Some of my friends live abroad.",
+        "Некоторые мои друзья живут за границей."
+      ],
+      [
+        "None of the tickets are left.",
+        ""
+      ],
+      [
+        "Do you know any of these people?",
+        ""
+      ],
+      [
+        "All children need care.",
+        ""
+      ],
+      [
+        "She read most of the book.",
+        ""
+      ]
     ]
   },
   {
@@ -5558,6 +9655,67 @@ const courseUnits = [
         "note": "",
         "why": "Either of the two означает любой из двух маршрутов."
       }
+    ],
+    "details": [
+      [
+        "Выбор из двух",
+        "Both включает оба варианта, either допускает любой из двух, neither исключает оба. После both ставь множественное число. После either или neither непосредственно перед существительным используй единственное число."
+      ],
+      [
+        "Если варианты уже названы",
+        "Перед the two, my или them используй both of, either of, neither of. В нейтральной учебной письменной речи с neither of часто выбирают глагол в единственном числе. Neither уже выражает отрицание."
+      ]
+    ],
+    "examples": [
+      [
+        "Both buses go to town.",
+        "Оба автобуса идут в город."
+      ],
+      [
+        "Neither bus stops here.",
+        "Ни один из двух автобусов здесь не останавливается."
+      ],
+      [
+        "Both sisters are doctors.",
+        "Обе сестры — врачи."
+      ],
+      [
+        "Neither of the two answers is correct.",
+        "Ни один из двух ответов не верен."
+      ],
+      [
+        "You can take either seat.",
+        ""
+      ],
+      [
+        "Both of my parents work.",
+        ""
+      ],
+      [
+        "Neither bus goes there.",
+        ""
+      ],
+      [
+        "Either of the two routes is fine.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "You can take either seat.",
+        "После either нужен один предмет — seat."
+      ],
+      [
+        "",
+        "Both of my parents work.",
+        "Перед my parents допустимо both of."
+      ],
+      [
+        "",
+        "Neither bus goes there.",
+        "После neither существительное bus стоит в единственном числе."
+      ]
     ]
   },
   {
@@ -5620,6 +9778,50 @@ const courseUnits = [
         "note": "",
         "why": "Water обозначает вещество, поэтому a lot of."
       }
+    ],
+    "details": [
+      [
+        "Можно ли пересчитать",
+        "Для отдельных предметов во множественном числе используй many. Для вещества, времени или денег как общего количества — much. Вопросы строятся с how many и how much. Для цены можно просто спросить How much is it?"
+      ],
+      [
+        "Естественное утверждение",
+        "В обычной утвердительной фразе a lot of подходит для обоих типов. В отрицаниях и вопросах привычны much и many. Если существительное опущено, у a lot исчезает of — I travel a lot."
+      ]
+    ],
+    "examples": [
+      [
+        "How many bags do you have?",
+        "Сколько у тебя сумок?"
+      ],
+      [
+        "We don’t have much time.",
+        "У нас мало времени."
+      ],
+      [
+        "How much time do you have?",
+        "Сколько у тебя времени?"
+      ],
+      [
+        "There are a lot of people here.",
+        "Здесь много людей."
+      ],
+      [
+        "How many chairs are there?",
+        ""
+      ],
+      [
+        "We don't have much money.",
+        ""
+      ],
+      [
+        "She has many books.",
+        ""
+      ],
+      [
+        "I drink a lot of water.",
+        ""
+      ]
     ]
   },
   {
@@ -5682,6 +9884,67 @@ const courseUnits = [
         "note": "",
         "why": "Seats можно пересчитать, поэтому a few."
       }
+    ],
+    "details": [
+      [
+        "Что можно сосчитать",
+        "Для нескольких предметов во множественном числе выбирай a few. Для небольшого количества вещества или времени — a little. Сравни a few minutes и a little time. Перевод «немного» подходит в обоих случаях."
+      ],
+      [
+        "Зачем нужен a",
+        "С артиклем говорящий отмечает, что некоторое количество всё-таки есть. Без артикля few и little часто подчёркивают нехватку. Речь может идти об одном и том же количестве с разной оценкой."
+      ]
+    ],
+    "examples": [
+      [
+        "We have a little time.",
+        "У нас есть немного времени."
+      ],
+      [
+        "We have little time.",
+        "Времени у нас мало."
+      ],
+      [
+        "I have a few friends here.",
+        "У меня здесь несколько друзей."
+      ],
+      [
+        "There is a little milk left.",
+        "Осталось немного молока."
+      ],
+      [
+        "We have little time — hurry!",
+        ""
+      ],
+      [
+        "She has few books.",
+        ""
+      ],
+      [
+        "I'd like a little sugar.",
+        ""
+      ],
+      [
+        "Only a few seats are left.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "We have little time — hurry!",
+        "Time неисчисляемое, спешка показывает недостаток времени — little."
+      ],
+      [
+        "",
+        "She has few books.",
+        "Books можно пересчитать, поэтому few."
+      ],
+      [
+        "",
+        "I'd like a little sugar.",
+        "Sugar неисчисляемое, поэтому a little."
+      ]
     ]
   },
   {
@@ -5744,6 +10007,50 @@ const courseUnits = [
         "note": "",
         "why": "После are состояние детей выражает happy."
       }
+    ],
+    "details": [
+      [
+        "Где стоит признак",
+        "Прилагательное идёт перед существительным или после связки be. Оно не получает окончания множественного числа. В сочетании с одним исчисляемым предметом поставь артикль перед всей группой — an old house."
+      ],
+      [
+        "После look, feel и sound",
+        "Если описываешь впечатление или состояние, используй прилагательное — look tired, feel happy, sound good. В He looks tired слово tired описывает человека. Если говоришь о способе выполнения действия, понадобится наречие."
+      ]
+    ],
+    "examples": [
+      [
+        "It’s a quiet street.",
+        "Это тихая улица."
+      ],
+      [
+        "The streets are quiet.",
+        "На улицах тихо."
+      ],
+      [
+        "It's a beautiful garden.",
+        "Это красивый сад."
+      ],
+      [
+        "The soup smells good.",
+        "Суп вкусно пахнет."
+      ],
+      [
+        "These are old houses.",
+        ""
+      ],
+      [
+        "She looks tired.",
+        ""
+      ],
+      [
+        "I bought a blue coat.",
+        ""
+      ],
+      [
+        "The children are happy.",
+        ""
+      ]
     ]
   },
   {
@@ -5806,6 +10113,67 @@ const courseUnits = [
         "note": "",
         "why": "Fast уже является наречием, окончание -ly лишнее."
       }
+    ],
+    "details": [
+      [
+        "Что именно описываешь",
+        "Прилагательное описывает человека или предмет. Наречие показывает, как совершается действие. Для многих наречий добавь -ly — quiet → quietly. После согласной y может перейти в i — happy → happily."
+      ],
+      [
+        "Исключения и порядок",
+        "Good превращается в well, а fast и hard часто сохраняют форму. Hardly означает «едва», поэтому не заменяет hard в work hard. Если есть прямое дополнение, наречие образа действия обычно ставь после него."
+      ]
+    ],
+    "examples": [
+      [
+        "She is a careful driver.",
+        "Она осторожный водитель."
+      ],
+      [
+        "She drives carefully.",
+        "Она водит осторожно."
+      ],
+      [
+        "She speaks quietly.",
+        "Она говорит тихо."
+      ],
+      [
+        "He plays chess well.",
+        "Он хорошо играет в шахматы."
+      ],
+      [
+        "The train moves slowly.",
+        ""
+      ],
+      [
+        "They worked hard all day.",
+        ""
+      ],
+      [
+        "She answered politely.",
+        ""
+      ],
+      [
+        "He runs very fast.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "The train moves slowly.",
+        "В нейтральной письменной речи движение описывает slowly."
+      ],
+      [
+        "",
+        "They worked hard all day.",
+        "Hard означает усердно, hardly — едва."
+      ],
+      [
+        "",
+        "She answered politely.",
+        "Образ действия answered выражает politely."
+      ]
     ]
   },
   {
@@ -5868,6 +10236,50 @@ const courseUnits = [
         "note": "",
         "why": "В easy перед -er пишется i."
       }
+    ],
+    "details": [
+      [
+        "Как построить сравнительную степень",
+        "У короткого прилагательного обычно добавь -er, после e достаточно -r. В big удвой g, в happy замени y на i. У длинных прилагательных чаще ставь more перед словом. Две схемы одновременно не используй."
+      ],
+      [
+        "Особые формы",
+        "Good → better, bad → worse, far → farther или further. У двухсложных слов есть варианты, поэтому запоминай частые сочетания — easier, quieter, more useful. Если второй предмет уже понятен, его можно не называть."
+      ]
+    ],
+    "examples": [
+      [
+        "The new office is bigger.",
+        "Новый офис больше."
+      ],
+      [
+        "These seats are more comfortable.",
+        "Эти сиденья удобнее."
+      ],
+      [
+        "This room is bigger.",
+        "Эта комната больше."
+      ],
+      [
+        "The new chair is more comfortable.",
+        "Новый стул удобнее."
+      ],
+      [
+        "I'm happier today.",
+        ""
+      ],
+      [
+        "The weather is better.",
+        ""
+      ],
+      [
+        "This bag is heavier.",
+        ""
+      ],
+      [
+        "The test was easier.",
+        ""
+      ]
     ]
   },
   {
@@ -5930,6 +10342,50 @@ const courseUnits = [
         "note": "",
         "why": "A bit смягчает сравнительную степень longer."
       }
+    ],
+    "details": [
+      [
+        "Как назвать второй объект",
+        "После сравнительной формы поставь than и предмет сравнения. Если используешь местоимение, в разговоре естественно than me. Полный вариант — than I am. Различай than «чем» и then «затем»."
+      ],
+      [
+        "Насколько велика разница",
+        "Перед сравнением можно поставить much или a lot для большой разницы и a bit или a little для небольшой. Вместо very cheaper говори much cheaper. Эти усилители работают и перед more expensive."
+      ]
+    ],
+    "examples": [
+      [
+        "This bus is a bit faster than ours.",
+        "Этот автобус немного быстрее нашего."
+      ],
+      [
+        "The train is much more expensive.",
+        "Поезд гораздо дороже."
+      ],
+      [
+        "Leo is taller than his brother.",
+        "Лео выше своего брата."
+      ],
+      [
+        "This flat is more expensive than ours.",
+        "Эта квартира дороже нашей."
+      ],
+      [
+        "The train is faster than the bus.",
+        ""
+      ],
+      [
+        "Today is much colder than yesterday.",
+        ""
+      ],
+      [
+        "Your bag is heavier than mine.",
+        ""
+      ],
+      [
+        "This road is a bit longer than that one.",
+        ""
+      ]
     ]
   },
   {
@@ -5992,6 +10448,50 @@ const courseUnits = [
         "note": "",
         "why": "В модели not as … as используется cold."
       }
+    ],
+    "details": [
+      [
+        "Как сказать «такой же»",
+        "Поставь обычную форму признака между двумя as. После второго as назови объект сравнения. Внутри конструкции не нужны -er и more. Для одинакового количества используй as many + предметы или as much + вещество."
+      ],
+      [
+        "Как выразить меньшую степень",
+        "Добавь not перед первым as. A is not as tall as B значит, что A ниже B. При переходе к сравнению с taller поменяй участников местами. Для существительного можно сказать the same size as."
+      ]
+    ],
+    "examples": [
+      [
+        "My room is as big as yours.",
+        "Моя комната такая же большая, как твоя."
+      ],
+      [
+        "My room isn’t as bright as yours.",
+        "Моя комната не такая светлая, как твоя."
+      ],
+      [
+        "My room is not as big as yours.",
+        "Моя комната не такая большая, как твоя."
+      ],
+      [
+        "This coat is as warm as that one.",
+        "Это пальто такое же тёплое, как то."
+      ],
+      [
+        "I'm not as tired as yesterday.",
+        ""
+      ],
+      [
+        "She is as tall as her sister.",
+        ""
+      ],
+      [
+        "The second film isn't as good as the first.",
+        ""
+      ],
+      [
+        "It's not as cold as last week.",
+        ""
+      ]
     ]
   },
   {
@@ -6054,6 +10554,67 @@ const courseUnits = [
         "note": "",
         "why": "Короткое cheap получает -est."
       }
+    ],
+    "details": [
+      [
+        "Один среди всей группы",
+        "Если выбираешь обладателя максимального признака, используй the и форму на -est или the most + прилагательное. Сравни big → biggest, easy → easiest, interesting → most interesting. Good даёт best, bad — worst."
+      ],
+      [
+        "Как обозначить группу",
+        "Перед местом обычно употребляют in — in the city, перед перечисленной группой возможен of — of the three. В one of the best cafés существительное стоит во множественном числе. В my best friend вместо the уже есть my."
+      ]
+    ],
+    "examples": [
+      [
+        "This is the oldest house in town.",
+        "Это самый старый дом в городе."
+      ],
+      [
+        "It’s the best of the three.",
+        "Это лучший из трёх вариантов."
+      ],
+      [
+        "This is the tallest building in town.",
+        "Это самое высокое здание в городе."
+      ],
+      [
+        "She chose the most interesting book.",
+        "Она выбрала самую интересную книгу."
+      ],
+      [
+        "It's the best cafe here.",
+        ""
+      ],
+      [
+        "He is the youngest of the three.",
+        ""
+      ],
+      [
+        "That was the worst day.",
+        ""
+      ],
+      [
+        "This is the cheapest option.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "It's the best cafe here.",
+        "Превосходная форма good — best."
+      ],
+      [
+        "",
+        "He is the youngest of the three.",
+        "Из трёх выбирается самый младший — youngest."
+      ],
+      [
+        "",
+        "That was the worst day.",
+        "Превосходная форма bad — worst."
+      ]
     ]
   },
   {
@@ -6116,6 +10677,67 @@ const courseUnits = [
         "note": "",
         "why": "Enough следует за прилагательным big."
       }
+    ],
+    "details": [
+      [
+        "Перед словом или после него",
+        "Когда речь о количестве предметов или вещества, enough ставится перед существительным — enough money. Когда оцениваешь степень признака или способ действия, enough идёт после прилагательного или наречия — warm enough, quickly enough."
+      ],
+      [
+        "Достаточно для чего",
+        "Добавь to + действие, чтобы назвать цель. Если важно, для кого этого достаточно, вставь for + человека перед to. В отрицании not enough показывает, что необходимого уровня не достигли."
+      ]
+    ],
+    "examples": [
+      [
+        "There are enough chairs for everyone.",
+        "Стульев хватит на всех."
+      ],
+      [
+        "The room is big enough for us to work in.",
+        "Комната достаточно большая, чтобы мы могли в ней работать."
+      ],
+      [
+        "The room is warm enough.",
+        "В комнате достаточно тепло."
+      ],
+      [
+        "We have enough chairs.",
+        "У нас достаточно стульев."
+      ],
+      [
+        "He's old enough to drive.",
+        ""
+      ],
+      [
+        "I don't have enough time.",
+        ""
+      ],
+      [
+        "She didn't run fast enough.",
+        ""
+      ],
+      [
+        "The bag is big enough for my laptop.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "He's old enough to drive.",
+        "После old enough действие вводит инфинитив to drive."
+      ],
+      [
+        "",
+        "I don't have enough time.",
+        "Перед существительным time ставим enough."
+      ],
+      [
+        "",
+        "She didn't run fast enough.",
+        "После наречия fast ставим enough."
+      ]
     ]
   },
   {
@@ -6178,6 +10800,50 @@ const courseUnits = [
         "note": "",
         "why": "Перед прилагательным heavy достаточно too."
       }
+    ],
+    "details": [
+      [
+        "Где проходит предел",
+        "Very просто усиливает признак. Too показывает, что превышена подходящая мера и это мешает. Поставь too перед прилагательным или наречием. Затем можно добавить to + глагол, чтобы показать, какое действие стало невозможным."
+      ],
+      [
+        "Избыток предметов или вещества",
+        "Перед множественным числом ставь too many, перед неисчисляемым названием — too much. Сравни too many cars и too much traffic. В конце утвердительной реплики too может иметь другое значение — «тоже»."
+      ]
+    ],
+    "examples": [
+      [
+        "The coffee is very hot.",
+        "Кофе очень горячий."
+      ],
+      [
+        "The coffee is too hot to drink.",
+        "Кофе слишком горячий, чтобы его пить."
+      ],
+      [
+        "The coffee is too hot.",
+        "Кофе слишком горячий."
+      ],
+      [
+        "There are too many people here.",
+        "Здесь слишком много людей."
+      ],
+      [
+        "You added too much salt.",
+        ""
+      ],
+      [
+        "It's too late to call her.",
+        ""
+      ],
+      [
+        "She drives too fast.",
+        ""
+      ],
+      [
+        "The box is too heavy to lift.",
+        ""
+      ]
     ]
   },
   {
@@ -6240,6 +10906,50 @@ const courseUnits = [
         "note": "",
         "why": "В нейтральном порядке место home предшествует времени at six."
       }
+    ],
+    "details": [
+      [
+        "Сохраняй глагол рядом с объектом",
+        "Начни с того, кто выполняет действие, добавь глагол, затем прямое дополнение. Слова well, very much и другие пояснения обычно идут после дополнения. Поэтому естественный порядок — speak English well."
+      ],
+      [
+        "Где и когда",
+        "В нейтральном предложении после действия и объекта часто называют место, затем время. Время можно вынести в начало, если оно задаёт фон. Подлежащее при этом по-прежнему стоит перед глаголом."
+      ]
+    ],
+    "examples": [
+      [
+        "I met Ben at the station yesterday.",
+        "Вчера я встретил Бена на вокзале."
+      ],
+      [
+        "Every evening I read a book at home.",
+        "Каждый вечер я читаю дома книгу."
+      ],
+      [
+        "She plays the piano well.",
+        "Она хорошо играет на пианино."
+      ],
+      [
+        "I met Sam at the cafe.",
+        "Я встретил Сэма в кафе."
+      ],
+      [
+        "He reads books every night.",
+        ""
+      ],
+      [
+        "We like this city very much.",
+        ""
+      ],
+      [
+        "She speaks French fluently.",
+        ""
+      ],
+      [
+        "They arrived home at six.",
+        ""
+      ]
     ]
   },
   {
@@ -6302,6 +11012,67 @@ const courseUnits = [
         "note": "",
         "why": "Also следует за can перед help."
       }
+    ],
+    "details": [
+      [
+        "Найди первый глагол",
+        "Перед обычным смысловым глаголом поставь usually, often, always или never. Если единственный глагол — форма be, наречие обычно идёт после неё. Never уже содержит отрицание, поэтому don’t не нужен."
+      ],
+      [
+        "Если глаголов несколько",
+        "С can, will и вспомогательными глаголами наречие часто ставится сразу после первого — can usually come, has already left. В вопросе оно обычно следует за подлежащим — Do you often cook? Sometimes также можно поставить в начало."
+      ]
+    ],
+    "examples": [
+      [
+        "I usually work at home.",
+        "Обычно я работаю дома."
+      ],
+      [
+        "I am usually at home.",
+        "Обычно я дома."
+      ],
+      [
+        "I usually walk to work.",
+        "Обычно я хожу на работу пешком."
+      ],
+      [
+        "She is always friendly.",
+        "Она всегда дружелюбна."
+      ],
+      [
+        "He never eats meat.",
+        ""
+      ],
+      [
+        "We often go swimming.",
+        ""
+      ],
+      [
+        "They have already left.",
+        ""
+      ],
+      [
+        "I can also help.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "He never eats meat.",
+        "Never уже содержит отрицание, поэтому doesn't лишнее."
+      ],
+      [
+        "",
+        "We often go swimming.",
+        "С we глагол go употребляется без -es."
+      ],
+      [
+        "",
+        "They have already left.",
+        "Already ставится между have и left."
+      ]
     ]
   },
   {
@@ -6364,6 +11135,67 @@ const courseUnits = [
         "note": "",
         "why": "Still перед отрицанием означает, что ситуация не изменилась."
       }
+    ],
+    "details": [
+      [
+        "Что продолжается и чего ждут",
+        "Still означает, что ситуация сохраняется. Ставь его перед обычным глаголом или после be. Yet обычно находится в конце вопроса или отрицания и относится к ожидаемому результату."
+      ],
+      [
+        "Как передать оттенок ожидания",
+        "Already сообщает, что результат достигнут, иногда раньше срока. В Perfect оно обычно следует после have или has. Сравни I haven’t finished yet — нейтральное «ещё не закончил» и I still haven’t finished — «до сих пор не закончил»."
+      ]
+    ],
+    "examples": [
+      [
+        "She is still working.",
+        "Она всё ещё работает."
+      ],
+      [
+        "She has already sent the file.",
+        "Она уже отправила файл."
+      ],
+      [
+        "She's still waiting for us.",
+        "Она всё ещё ждёт нас."
+      ],
+      [
+        "I haven't finished yet.",
+        "Я ещё не закончил."
+      ],
+      [
+        "Has he arrived yet?",
+        ""
+      ],
+      [
+        "We have already booked a table.",
+        ""
+      ],
+      [
+        "He is still asleep.",
+        ""
+      ],
+      [
+        "I still don't know the answer.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Has he arrived yet?",
+        "В конце вопроса yet означает «уже»."
+      ],
+      [
+        "",
+        "We have already booked a table.",
+        "Already ставится между have и booked."
+      ],
+      [
+        "",
+        "He is still asleep.",
+        "После is требуется только still, повторять is не нужно."
+      ]
     ]
   },
   {
@@ -6426,6 +11258,67 @@ const courseUnits = [
         "note": "",
         "why": "После предмета the keys получатель вводится через to."
       }
+    ],
+    "details": [
+      [
+        "Вещь и получатель",
+        "С give, send, show и lend возможны два порядка. Сначала человек, потом вещь без предлога — give Anna the key. Или сначала вещь, потом to и человек — give the key to Anna. В обоих случаях получатель тот же."
+      ],
+      [
+        "Если вещь названа местоимением",
+        "С it или them удобнее поставить вещь первой и добавить to — send it to me. Для действий в чью-то пользу с buy и make часто нужен for. У explain стандартная схема explain something to someone."
+      ]
+    ],
+    "examples": [
+      [
+        "I sent Ben the photos.",
+        "Я отправил Бену фотографии."
+      ],
+      [
+        "I sent them to Ben.",
+        "Я отправил их Бену."
+      ],
+      [
+        "Please give me the book.",
+        "Дай мне книгу, пожалуйста."
+      ],
+      [
+        "Send it to me.",
+        "Отправь это мне."
+      ],
+      [
+        "She showed us the picture.",
+        ""
+      ],
+      [
+        "Can you lend me a pen?",
+        ""
+      ],
+      [
+        "Please pass them to him.",
+        ""
+      ],
+      [
+        "He gave the keys to Anna.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "She showed us the picture.",
+        "Перед us в позиции первого дополнения предлог не нужен."
+      ],
+      [
+        "",
+        "Can you lend me a pen?",
+        "В порядке получатель плюс предмет говорим lend me a pen."
+      ],
+      [
+        "",
+        "Please pass them to him.",
+        "Местоимение them ставится перед to him."
+      ]
     ]
   },
   {
@@ -6488,6 +11381,67 @@ const courseUnits = [
         "note": "",
         "why": "Голод объясняет, почему он поел. Следствие вводит so."
       }
+    ],
+    "details": [
+      [
+        "Как связаны две мысли",
+        "And добавляет информацию, but вводит контраст, or предлагает альтернативу. Если действующее лицо одно и то же, во второй части его часто можно опустить — I sat down and opened my book."
+      ],
+      [
+        "Причина и следствие",
+        "После because назови причину, после so — результат. Чтобы поменять союз без изменения смысла, поменяй части местами. В обычной английской фразе не соединяй одну и ту же пару частей сразу через because и so."
+      ]
+    ],
+    "examples": [
+      [
+        "We stayed home because it rained.",
+        "Мы остались дома, потому что шёл дождь."
+      ],
+      [
+        "It rained, so we stayed home.",
+        "Шёл дождь, поэтому мы остались дома."
+      ],
+      [
+        "I was tired, so I went to bed.",
+        "Я устал, поэтому лёг спать."
+      ],
+      [
+        "We stayed home because it was raining.",
+        "Мы остались дома, потому что шёл дождь."
+      ],
+      [
+        "I like tea, but I don't like coffee.",
+        ""
+      ],
+      [
+        "Would you like tea or coffee?",
+        ""
+      ],
+      [
+        "She bought bread and cheese.",
+        ""
+      ],
+      [
+        "He was hungry, so he ate lunch.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "I like tea, but I don't like coffee.",
+        "Два предпочтения противопоставлены союзом but."
+      ],
+      [
+        "",
+        "Would you like tea or coffee?",
+        "Выбор между напитками выражает or."
+      ],
+      [
+        "",
+        "She bought bread and cheese.",
+        "Два товара перечисляются через and."
+      ]
     ]
   },
   {
@@ -6550,6 +11504,50 @@ const courseUnits = [
         "note": "",
         "why": "После you're требуется прилагательное ready."
       }
+    ],
+    "details": [
+      [
+        "Когда одно событие задаёт время другого",
+        "В рассказе о прошлом подбери время по ситуации — When I arrived, he was cooking. Для будущего в части со значением «когда это случится» обычно ставь Present Simple, а в главной части можно использовать will или просьбу."
+      ],
+      [
+        "Когда will всё-таки нужен",
+        "Различай придаточное времени и вопрос о неизвестном времени. В I don’t know when he will arrive речь о том, во сколько он приедет. Если временная часть стоит в начале, после неё обычно ставь запятую."
+      ]
+    ],
+    "examples": [
+      [
+        "When he arrives, I’ll call you.",
+        "Когда он приедет, я тебе позвоню."
+      ],
+      [
+        "When will he arrive?",
+        "Когда он приедет?"
+      ],
+      [
+        "I'll call you when I arrive.",
+        "Я позвоню, когда приеду."
+      ],
+      [
+        "When I was a child, I lived here.",
+        "Когда я был ребёнком, я жил здесь."
+      ],
+      [
+        "We'll leave when it stops raining.",
+        ""
+      ],
+      [
+        "When she gets home, she'll cook.",
+        ""
+      ],
+      [
+        "I was asleep when the phone rang.",
+        ""
+      ],
+      [
+        "Tell me when you're ready.",
+        ""
+      ]
     ]
   },
   {
@@ -6612,6 +11610,50 @@ const courseUnits = [
         "note": "",
         "why": "В условной части после if отрицание образуется через isn't."
       }
+    ],
+    "details": [
+      [
+        "Реальное условие",
+        "Если событие возможно, после if поставь Present Simple, а в результате — will + начальная форма. В части результата также возможны can или инструкция. В начале фразы после всей части с if обычно ставят запятую."
+      ],
+      [
+        "Если или когда",
+        "If оставляет событие под вопросом. When показывает, что говорящий рассчитывает на событие. Для повторяющейся закономерности обе части могут быть в Present Simple. В условии для обычного прогноза will после if не требуется."
+      ]
+    ],
+    "examples": [
+      [
+        "If you see Mia, tell her.",
+        "Если увидишь Мию, скажи ей."
+      ],
+      [
+        "I’ll wait if you need more time.",
+        "Я подожду, если тебе нужно больше времени."
+      ],
+      [
+        "If it rains, we will stay home.",
+        "Если пойдёт дождь, мы останемся дома."
+      ],
+      [
+        "If you see Ben, tell him to call.",
+        "Если увидишь Бена, скажи ему позвонить."
+      ],
+      [
+        "We'll go out if the weather is nice.",
+        ""
+      ],
+      [
+        "If she has time, she can help.",
+        ""
+      ],
+      [
+        "If you need help, ask me.",
+        ""
+      ],
+      [
+        "I'll buy it if it isn't too expensive.",
+        ""
+      ]
     ]
   },
   {
@@ -6677,6 +11719,67 @@ const courseUnits = [
         "note": "",
         "why": "После if нужна прошедшая форма lost."
       }
+    ],
+    "details": [
+      [
+        "Воображаемая ситуация",
+        "Чтобы представить иной вариант настоящего или маловероятное будущее, поставь после if прошедшую форму, а в результате would + начальную. Прошедшая форма здесь выражает дистанцию от реальности. Переводи с частицей «бы»."
+      ],
+      [
+        "Как давать совет",
+        "В выражении If I were you обычно используется were. В разговорной речи с I, he или she можно встретить was в других гипотетических условиях. В обычной схеме would ставь в результате, а не в условии."
+      ]
+    ],
+    "examples": [
+      [
+        "If I had time, I would travel.",
+        "Если бы у меня было время, я бы путешествовал."
+      ],
+      [
+        "If I were you, I’d wait.",
+        "На твоём месте я бы подождал."
+      ],
+      [
+        "If I had more time, I would travel.",
+        "Если бы у меня было больше времени, я бы путешествовал."
+      ],
+      [
+        "If she knew the answer, she'd tell us.",
+        "Если бы она знала ответ, она бы нам сказала."
+      ],
+      [
+        "If I were you, I'd wait.",
+        ""
+      ],
+      [
+        "He would buy it if it was cheaper.",
+        ""
+      ],
+      [
+        "If we lived near the sea, we would swim every day.",
+        ""
+      ],
+      [
+        "What would you do if you lost your phone?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "If I were you, I'd wait.",
+        "В совете If I were you используется условная форма were."
+      ],
+      [
+        "",
+        "He would buy it if it was cheaper.",
+        "В условной части нужна прошедшая форма was или were."
+      ],
+      [
+        "",
+        "If we lived near the sea, we would swim every day.",
+        "Гипотетическое следствие выражается через would swim."
+      ]
     ]
   },
   {
@@ -6739,6 +11842,67 @@ const courseUnits = [
         "note": "",
         "why": "После books связь с придаточным выражает that."
       }
+    ],
+    "details": [
+      [
+        "Описание сразу после предмета",
+        "Поставь уточняющую часть сразу после названия человека или вещи. Для людей подойдёт who, для вещей — which. В уточнении, необходимом для определения предмета, часто можно использовать that с обоими типами."
+      ],
+      [
+        "Кто выполняет второе действие",
+        "В a woman who works here слово who само выступает подлежащим. Не добавляй she и не пропускай who. Согласуй действие с тем, кого описываешь — a person who works, people who work."
+      ]
+    ],
+    "examples": [
+      [
+        "I know a man who builds boats.",
+        "Я знаю человека, который строит лодки."
+      ],
+      [
+        "This is the bus that goes to the airport.",
+        "Это автобус, который едет в аэропорт."
+      ],
+      [
+        "The woman who lives next door is kind.",
+        "Женщина, которая живёт рядом, добрая."
+      ],
+      [
+        "This is a machine that makes coffee.",
+        "Это машина, которая готовит кофе."
+      ],
+      [
+        "I know a man who speaks four languages.",
+        ""
+      ],
+      [
+        "The dog that lives here is friendly.",
+        ""
+      ],
+      [
+        "A doctor is someone who helps sick people.",
+        ""
+      ],
+      [
+        "I like books that make me think.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "I know a man who speaks four languages.",
+        "Who уже подлежащее, повторять he не нужно."
+      ],
+      [
+        "",
+        "The dog that lives here is friendly.",
+        "После dog связь с придаточным выражает that."
+      ],
+      [
+        "",
+        "A doctor is someone who helps sick people.",
+        "Someone обозначает человека, поэтому who."
+      ]
     ]
   },
   {
@@ -6801,6 +11965,50 @@ const courseUnits = [
         "note": "",
         "why": "Film уже обозначает объект watched."
       }
+    ],
+    "details": [
+      [
+        "Когда можно убрать who или that",
+        "Проверь, есть ли внутри уточнения собственное подлежащее. В the book that I bought действие выполняю я, поэтому that можно убрать. В the book that fell подлежащим служит that, и убрать его нельзя. Это правило относится к необходимому уточнению."
+      ],
+      [
+        "Где остаётся предлог",
+        "Восстанови отдельную фразу — we stayed at the hotel. Когда the hotel переносится вперёд, at остаётся в конце уточнения. Не повторяй предмет через it после bought или через them после met."
+      ]
+    ],
+    "examples": [
+      [
+        "The film we watched won a prize.",
+        "Фильм, который мы посмотрели, получил приз."
+      ],
+      [
+        "This is the hotel we stayed at.",
+        "Это отель, в котором мы жили."
+      ],
+      [
+        "The book I bought yesterday is great.",
+        "Книга, которую я купил вчера, отличная."
+      ],
+      [
+        "The hotel we stayed at was cheap.",
+        "Отель, в котором мы жили, был недорогой."
+      ],
+      [
+        "The song she likes is on the radio.",
+        ""
+      ],
+      [
+        "The people we met were friendly.",
+        ""
+      ],
+      [
+        "This is the chair I sat on.",
+        ""
+      ],
+      [
+        "The film we watched was funny.",
+        ""
+      ]
     ]
   },
   {
@@ -6863,6 +12071,50 @@ const courseUnits = [
         "note": "",
         "why": "Перед last week предлог не нужен."
       }
+    ],
+    "details": [
+      [
+        "От точки до большого периода",
+        "At подходит для точного времени и некоторых устойчивых моментов — at six, at noon, at night. On ставят перед днями и датами. In используют для месяцев, лет, сезонов и частей дня — in April, in the morning."
+      ],
+      [
+        "Если время уточняется",
+        "Когда у части дня появляется конкретный день, используй on Monday morning. Перед last, next, this и every обычно не добавляй предлог — last week, next Friday. Для выходных встречаются британское at the weekend и американское on the weekend."
+      ]
+    ],
+    "examples": [
+      [
+        "The class starts at nine on Monday.",
+        "Занятие начинается в понедельник в девять."
+      ],
+      [
+        "We start next Monday.",
+        "Мы начинаем в следующий понедельник."
+      ],
+      [
+        "The lesson starts at nine.",
+        "Урок начинается в девять."
+      ],
+      [
+        "Her birthday is in November.",
+        "Её день рождения в ноябре."
+      ],
+      [
+        "We meet on Friday.",
+        ""
+      ],
+      [
+        "He works at night.",
+        ""
+      ],
+      [
+        "I go running in the morning.",
+        ""
+      ],
+      [
+        "We arrived last week.",
+        ""
+      ]
     ]
   },
   {
@@ -6925,6 +12177,67 @@ const courseUnits = [
         "note": "",
         "why": "Tuesday — начальная точка, поэтому since."
       }
+    ],
+    "details": [
+      [
+        "Начало, конец и длительность",
+        "From … to … задаёт обе границы периода. Until указывает момент, до которого продолжается действие. Если нужно назвать крайний срок завершения, обычно используют by — finish by six. Сравни с work until six."
+      ],
+      [
+        "Когда период продолжается сейчас",
+        "С since назови точку отсчёта, а с for — продолжительность. Если начали в прошлом и продолжают сейчас, обычно нужен Present Perfect. В законченном периоде с for возможен Past Simple."
+      ]
+    ],
+    "examples": [
+      [
+        "I worked from nine to five.",
+        "Я работал с девяти до пяти."
+      ],
+      [
+        "I’ve worked here since May.",
+        "Я работаю здесь с мая."
+      ],
+      [
+        "I work from nine to five.",
+        "Я работаю с девяти до пяти."
+      ],
+      [
+        "We've lived here since 2018.",
+        "Мы живём здесь с 2018 года."
+      ],
+      [
+        "Wait until six o'clock.",
+        ""
+      ],
+      [
+        "We stayed there for a week.",
+        ""
+      ],
+      [
+        "The shop is open from Monday to Friday.",
+        ""
+      ],
+      [
+        "I haven't seen him since Tuesday.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Wait until six o'clock.",
+        "Until указывает, до какого момента ждать."
+      ],
+      [
+        "",
+        "We stayed there for a week.",
+        "A week — продолжительность, поэтому for."
+      ],
+      [
+        "",
+        "The shop is open from Monday to Friday.",
+        "Начало диапазона Monday to Friday вводит from."
+      ]
     ]
   },
   {
@@ -6987,6 +12300,50 @@ const courseUnits = [
         "note": "",
         "why": "После after возможно предложение I finish work."
       }
+    ],
+    "details": [
+      [
+        "Что идёт после «во время»",
+        "После during назови событие существительным — during the lesson. После while обычно идёт часть со своим подлежащим и глаголом — while we were studying. Для ответа на «как долго?» используй for + длительность."
+      ],
+      [
+        "До и после",
+        "Before и after могут стоять перед существительным, перед полной частью предложения или перед формой на -ing. В After eating, I left подразумевается, что ел и ушёл один человек. Для разных людей назови каждого."
+      ]
+    ],
+    "examples": [
+      [
+        "I took notes during the talk.",
+        "Я делал заметки во время выступления."
+      ],
+      [
+        "I took notes while she was speaking.",
+        "Я делал заметки, пока она говорила."
+      ],
+      [
+        "I fell asleep during the film.",
+        "Я уснул во время фильма."
+      ],
+      [
+        "She called while I was cooking.",
+        "Она позвонила, пока я готовил."
+      ],
+      [
+        "Wash your hands before dinner.",
+        ""
+      ],
+      [
+        "We talked after the meeting ended.",
+        ""
+      ],
+      [
+        "He was ill during his holiday.",
+        ""
+      ],
+      [
+        "I'll call after I finish work.",
+        ""
+      ]
     ]
   },
   {
@@ -7049,6 +12406,67 @@ const courseUnits = [
         "note": "",
         "why": "Внутри машины — in the car."
       }
+    ],
+    "details": [
+      [
+        "Три способа увидеть место",
+        "In показывает нахождение в пределах пространства — in a room, in a city. On показывает контакт с поверхностью — on the wall. At представляет место как точку встречи или ориентир — at the door, at the bus stop."
+      ],
+      [
+        "Как меняется смысл у одного места",
+        "У одного здания возможны разные предлоги. At the station сообщает, где встретиться, а in the station подчёркивает, что человек внутри. Для рисунка на странице говорят on the page, для того, что изображено на картине, — in the picture."
+      ]
+    ],
+    "examples": [
+      [
+        "The keys are in the bag.",
+        "Ключи в сумке."
+      ],
+      [
+        "The bag is on the chair.",
+        "Сумка на стуле."
+      ],
+      [
+        "The keys are on the table.",
+        "Ключи лежат на столе."
+      ],
+      [
+        "She's in the kitchen.",
+        "Она на кухне."
+      ],
+      [
+        "There is a picture on the wall.",
+        ""
+      ],
+      [
+        "Meet me at the entrance.",
+        ""
+      ],
+      [
+        "The shop is on the second floor.",
+        ""
+      ],
+      [
+        "He is sitting in the car.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "There is a picture on the wall.",
+        "Картина на поверхности стены — on the wall."
+      ],
+      [
+        "",
+        "Meet me at the entrance.",
+        "Вход как точка встречи требует at."
+      ],
+      [
+        "",
+        "The shop is on the second floor.",
+        "Для этажа употребляется on."
+      ]
     ]
   },
   {
@@ -7111,6 +12529,67 @@ const courseUnits = [
         "note": "",
         "why": "На занятиях в школе — at school."
       }
+    ],
+    "details": [
+      [
+        "Место как занятие",
+        "Для типичных мест деятельности учи готовые выражения — at work, at school, at home, at a concert. С in часто важно физическое пространство — in the office, in a room. В британском английском in hospital обычно относится к пациенту."
+      ],
+      [
+        "Как назвать транспорт",
+        "В машине или такси обычно говорят in a car, in a taxi. В автобусе, поезде, самолёте — on a bus, on a train, on a plane. Для способа поездки без указания конкретного транспорта подходит by train."
+      ]
+    ],
+    "examples": [
+      [
+        "She’s at work.",
+        "Она на работе."
+      ],
+      [
+        "I’m on the train.",
+        "Я в поезде."
+      ],
+      [
+        "She's in bed.",
+        "Она в кровати."
+      ],
+      [
+        "We're on the train.",
+        "Мы в поезде."
+      ],
+      [
+        "He is at work.",
+        ""
+      ],
+      [
+        "They are in a taxi.",
+        ""
+      ],
+      [
+        "I met her at a party.",
+        ""
+      ],
+      [
+        "The kids are at school.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "He is at work.",
+        "На работе — at work."
+      ],
+      [
+        "",
+        "They are in a taxi.",
+        "Для поездки в такси употребляется in a taxi."
+      ],
+      [
+        "",
+        "I met her at a party.",
+        "Мероприятие как место встречи — at a party."
+      ]
     ]
   },
   {
@@ -7173,6 +12652,50 @@ const courseUnits = [
         "note": "",
         "why": "Проживание в городе выражается через in."
       }
+    ],
+    "details": [
+      [
+        "Куда или где",
+        "Для направления к цели после go, come и travel обычно нужен to. Если человек уже на месте, выбери in или at по характеру места. На вопрос Where are you going? ответь To the station, а на Where are you? — At the station."
+      ],
+      [
+        "Особые глаголы и наречия",
+        "После arrive ставь in с городом или страной и at с конкретным пунктом. После get с обычным местом нужно to. Перед home, here и there после движения to не ставится. Для нахождения дома можно сказать at home."
+      ]
+    ],
+    "examples": [
+      [
+        "We went to Rome.",
+        "Мы поехали в Рим."
+      ],
+      [
+        "We arrived in Rome at night.",
+        "Мы приехали в Рим ночью."
+      ],
+      [
+        "I'm going to the library.",
+        "Я иду в библиотеку."
+      ],
+      [
+        "She's at the airport now.",
+        "Она сейчас в аэропорту."
+      ],
+      [
+        "We arrived in London.",
+        ""
+      ],
+      [
+        "They arrived at the station.",
+        ""
+      ],
+      [
+        "He went home.",
+        ""
+      ],
+      [
+        "I live in Paris.",
+        ""
+      ]
     ]
   },
   {
@@ -7235,6 +12758,67 @@ const courseUnits = [
         "note": "перед",
         "why": "In front of означает перед зданием."
       }
+    ],
+    "details": [
+      [
+        "Как описать расположение",
+        "Назови предмет, добавь be и укажи ориентир. Under значит «под», above — «выше», behind — «позади», in front of — «перед». Next to означает, что предметы находятся непосредственно рядом, near допускает расстояние."
+      ],
+      [
+        "Напротив или между",
+        "Opposite удобно для объектов по разные стороны дороги. Between связывает два ориентира через and. В in front of не теряй of, а в next to — to. После предлога для человека используй объектную форму, например behind me."
+      ]
+    ],
+    "examples": [
+      [
+        "The bank is opposite the café.",
+        "Банк напротив кафе."
+      ],
+      [
+        "The shop is between the bank and the park.",
+        "Магазин между банком и парком."
+      ],
+      [
+        "The cat is under the table.",
+        "Кошка под столом."
+      ],
+      [
+        "The bank is opposite the station.",
+        "Банк напротив вокзала."
+      ],
+      [
+        "The garden is behind the house.",
+        ""
+      ],
+      [
+        "The shop is between the cafe and the bank.",
+        ""
+      ],
+      [
+        "Sit next to me.",
+        ""
+      ],
+      [
+        "The bus is in front of the museum.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "The garden is behind the house.",
+        "Behind обозначает положение позади дома."
+      ],
+      [
+        "",
+        "The shop is between the cafe and the bank.",
+        "Between связывает два ориентира через and."
+      ],
+      [
+        "",
+        "Sit next to me.",
+        "Next to означает рядом с человеком."
+      ]
     ]
   },
   {
@@ -7297,6 +12881,67 @@ const courseUnits = [
         "note": "из",
         "why": "Out of показывает движение из помещения наружу."
       }
+    ],
+    "details": [
+      [
+        "Представь путь",
+        "Across ведёт с одной стороны на другую по пространству, through — через внутреннюю часть, along — вдоль линии, over — над препятствием или через него. Выбор зависит от траектории. Для подъёма используй up, для спуска down."
+      ],
+      [
+        "Граница пространства",
+        "In описывает положение внутри, into — движение внутрь. Для выхода используй out of. On обозначает положение на поверхности, onto — движение на неё. Назови путь после подходящего глагола walk, run, climb или jump."
+      ]
+    ],
+    "examples": [
+      [
+        "We walked across the square.",
+        "Мы пересекли площадь пешком."
+      ],
+      [
+        "We drove through a long tunnel.",
+        "Мы проехали через длинный тоннель."
+      ],
+      [
+        "We walked through the tunnel.",
+        "Мы прошли через туннель."
+      ],
+      [
+        "She went up the stairs.",
+        "Она поднялась по лестнице."
+      ],
+      [
+        "He jumped over the fence.",
+        ""
+      ],
+      [
+        "They walked across the street.",
+        ""
+      ],
+      [
+        "We walked along the river.",
+        ""
+      ],
+      [
+        "The cat ran out of the room.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "He jumped over the fence.",
+        "Over означает движение через верх препятствия."
+      ],
+      [
+        "",
+        "They walked across the street.",
+        "Across обозначает переход на другую сторону."
+      ],
+      [
+        "",
+        "We walked along the river.",
+        "Along означает движение вдоль реки."
+      ]
     ]
   },
   {
@@ -7359,6 +13004,67 @@ const courseUnits = [
         "note": "",
         "why": "Автор действия в пассивной конструкции вводится через by."
       }
+    ],
+    "details": [
+      [
+        "Как добирались и чем пользовались",
+        "Для способа передвижения скажи by bus, by car или by train без артикля. Пешком — on foot. Для конкретного транспорта с определителем используй in my car или on the bus. Инструмент обычно вводит with."
+      ],
+      [
+        "Что ещё может выражать предлог",
+        "By может называть автора работы, with — спутника, about — тему разговора. At часто обозначает возраст или скорость — at the age of ten, at 60 kilometres an hour. On используется в on holiday и on the phone."
+      ]
+    ],
+    "examples": [
+      [
+        "We travelled by train.",
+        "Мы путешествовали на поезде."
+      ],
+      [
+        "She cut the paper with scissors.",
+        "Она разрезала бумагу ножницами."
+      ],
+      [
+        "We went there by bus.",
+        "Мы поехали туда на автобусе."
+      ],
+      [
+        "She's on holiday.",
+        "Она в отпуске."
+      ],
+      [
+        "I cut the paper with scissors.",
+        ""
+      ],
+      [
+        "He left school at the age of sixteen.",
+        ""
+      ],
+      [
+        "We talked about the film.",
+        ""
+      ],
+      [
+        "This book was written by a young author.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "I cut the paper with scissors.",
+        "Инструмент scissors вводится через with."
+      ],
+      [
+        "",
+        "He left school at the age of sixteen.",
+        "Возраст выражается сочетанием at the age of."
+      ],
+      [
+        "",
+        "We talked about the film.",
+        "About вводит тему разговора."
+      ]
     ]
   },
   {
@@ -7421,6 +13127,50 @@ const courseUnits = [
         "note": "",
         "why": "Interested сочетается с in перед learning."
       }
+    ],
+    "details": [
+      [
+        "Учи прилагательное с предлогом",
+        "Запоминай сразу связку с примером — afraid of dogs, good at maths, interested in art, different from mine, kind to me. Предлог в английском сочетании может отличаться от того, который подсказывает русский перевод."
+      ],
+      [
+        "Если дальше идёт действие",
+        "После предлога глагол обычно принимает форму на -ing. Поэтому good at drawing и interested in learning. Вежливая благодарность строится так же — Thank you for helping. После предлога возможно и местоимение — afraid of it."
+      ]
+    ],
+    "examples": [
+      [
+        "He’s good at drawing faces.",
+        "Он хорошо рисует лица."
+      ],
+      [
+        "She’s afraid of flying.",
+        "Она боится летать."
+      ],
+      [
+        "I'm interested in history.",
+        "Я интересуюсь историей."
+      ],
+      [
+        "She's good at drawing.",
+        "Она хорошо рисует."
+      ],
+      [
+        "He's afraid of dogs.",
+        ""
+      ],
+      [
+        "Thank you for helping me.",
+        ""
+      ],
+      [
+        "I'm tired of waiting.",
+        ""
+      ],
+      [
+        "Are you interested in learning French?",
+        ""
+      ]
     ]
   },
   {
@@ -7483,6 +13233,67 @@ const courseUnits = [
         "note": "",
         "why": "Ask for означает попросить предмет."
       }
+    ],
+    "details": [
+      [
+        "Как соединить действие с объектом",
+        "Слушать кого-то — listen to, ждать — wait for, смотреть на — look at, зависеть от — depend on. Учи глагол вместе с предлогом и дополнением. Русский глагол может присоединять объект напрямую, английскому всё равно нужен предлог."
+      ],
+      [
+        "Как предлог меняет смысл",
+        "Look at значит направить взгляд, look for — искать, look after — присматривать. В вопросе объект может уйти в начало, но предлог остаётся. Сравни также hear something — услышать и listen to something — слушать намеренно."
+      ]
+    ],
+    "examples": [
+      [
+        "I’m looking at the map.",
+        "Я смотрю на карту."
+      ],
+      [
+        "What are you looking for?",
+        "Что ты ищешь?"
+      ],
+      [
+        "Listen to this song.",
+        "Послушай эту песню."
+      ],
+      [
+        "We're waiting for the bus.",
+        "Мы ждём автобус."
+      ],
+      [
+        "Look at the picture.",
+        ""
+      ],
+      [
+        "It depends on the weather.",
+        ""
+      ],
+      [
+        "This bag belongs to me.",
+        ""
+      ],
+      [
+        "She asked for a glass of water.",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Look at the picture.",
+        "Look at означает направить взгляд на предмет."
+      ],
+      [
+        "",
+        "It depends on the weather.",
+        "Depend сочетается с on."
+      ],
+      [
+        "",
+        "This bag belongs to me.",
+        "Belong to выражает принадлежность."
+      ]
     ]
   },
   {
@@ -7545,6 +13356,67 @@ const courseUnits = [
         "note": "вернулся",
         "why": "Come back означает вернуться."
       }
+    ],
+    "details": [
+      [
+        "Что добавляет частица",
+        "В come in, go out, sit down, stand up и run away второе слово уточняет направление или переход в другое положение. Такая фраза может быть законченной без названия предмета. Back часто передаёт возвращение, away — удаление."
+      ],
+      [
+        "Когда перевод по частям мешает",
+        "Некоторые сочетания приобретают самостоятельный смысл. Wake up — проснуться, break down о машине — сломаться, go on — продолжаться. Время и лицо выражает первый глагол, частица сохраняется — went out, came back."
+      ]
+    ],
+    "examples": [
+      [
+        "The puppy ran away.",
+        "Щенок убежал."
+      ],
+      [
+        "The bus broke down.",
+        "Автобус сломался."
+      ],
+      [
+        "Please come in.",
+        "Пожалуйста, входите."
+      ],
+      [
+        "The plane took off.",
+        "Самолёт взлетел."
+      ],
+      [
+        "I get up at seven.",
+        ""
+      ],
+      [
+        "She went out for a walk.",
+        ""
+      ],
+      [
+        "The children ran away.",
+        ""
+      ],
+      [
+        "When did you come back?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "I get up at seven.",
+        "Get up означает встать с постели."
+      ],
+      [
+        "",
+        "She went out for a walk.",
+        "Go out означает выйти из дома."
+      ],
+      [
+        "",
+        "The children ran away.",
+        "Run away означает убежать."
+      ]
     ]
   },
   {
@@ -7607,6 +13479,67 @@ const courseUnits = [
         "note": "",
         "why": "The radio уже обозначает объект, добавлять it не нужно."
       }
+    ],
+    "details": [
+      [
+        "Куда поставить предмет",
+        "В разделяемых сочетаниях вроде turn off, put on, take off и pick up существительное может стоять после частицы или между двумя словами. С длинным названием предмета обычно проще оставить его в конце."
+      ],
+      [
+        "Почему с it порядок меняется",
+        "Короткое объектное местоимение ставь внутрь разделяемой пары — turn it off, put them on. Не переноси правило на сочетания с предлогом. В look after him слово him остаётся после after. Учи новый оборот сразу в примере с местоимением."
+      ]
+    ],
+    "examples": [
+      [
+        "Please turn off the light.",
+        "Пожалуйста, выключи свет."
+      ],
+      [
+        "Please turn it off before you leave.",
+        "Пожалуйста, выключи его перед уходом."
+      ],
+      [
+        "Please turn it off.",
+        "Пожалуйста, выключи это."
+      ],
+      [
+        "She put them on.",
+        "Она надела их."
+      ],
+      [
+        "Pick it up.",
+        ""
+      ],
+      [
+        "He took his coat off.",
+        ""
+      ],
+      [
+        "Don't throw it away.",
+        ""
+      ],
+      [
+        "Can you turn the radio down?",
+        ""
+      ]
+    ],
+    "context25": [
+      [
+        "",
+        "Pick it up.",
+        "Местоимение it ставится между pick и up."
+      ],
+      [
+        "",
+        "He took his coat off.",
+        "His coat уже обозначает объект, второе дополнение it лишнее."
+      ],
+      [
+        "",
+        "Don't throw it away.",
+        "Местоимение it ставится между throw и away."
+      ]
     ]
   }
 ];

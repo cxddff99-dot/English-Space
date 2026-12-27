@@ -69,7 +69,9 @@ function openUnit(n){
   for(const [heading,body] of u.details||[]){
     theory+='<div class="theory-block"><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></div>';
   }
-  theory+='<div class="theory-block"><h3>Типичные ошибки</h3>'+theoryMistakes(u).map(([bad,good,why])=>'<div class="mistake"><p><span class="error-text">'+esc(bad)+'</span></p><p><b>'+esc(good)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
+  if(u.context25){
+    theory+='<div class="theory-block"><h3>Почему здесь выбрана эта форма</h3>'+u.context25.map(([ru,en,why])=>'<div class="mistake"><p>'+esc(ru)+'</p><p><b>'+esc(en)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
+  }else theory+='<div class="theory-block"><h3>Типичные ошибки</h3>'+theoryMistakes(u).map(([bad,good,why])=>'<div class="mistake"><p><span class="error-text">'+esc(bad)+'</span></p><p><b>'+esc(good)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
   $('unitTheory').innerHTML=theory;
   $('unitExamples').innerHTML='<h3>Примеры с переводом</h3>'+theoryExamples(u).map(([en,ru])=>'<div class="example"><b>'+esc(en)+'</b><br><span class="muted">'+esc(ru)+'</span></div>').join('');
   unitSession={questions:questionsForUnit(u),counted:0,right:0};
