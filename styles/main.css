@@ -137,3 +137,17 @@ details[open] summary {margin-bottom:18px}
  .courseHead {padding:0 0 12px}
  #page-course>.card {padding:0}
 }
+
+#skills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#skills [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#studio[hidden],#grammarCard[hidden]{display:none!important}
+#studio{overflow-wrap:anywhere}
+#studio textarea{width:100%;height:auto;min-height:145px;resize:vertical;font:inherit;line-height:1.6;margin:8px 0}
+#studio .story{font:1.22rem/1.75 Georgia,serif;padding:18px;background:var(--soft);border-radius:16px;white-space:pre-wrap}
+#studio .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#studio details{padding:14px 0;border-top:1px solid var(--line)}
+#studio summary{cursor:pointer;font-weight:600}
+#studio .reply{white-space:pre-wrap;line-height:1.65}
+#studio select{width:100%;margin:6px 0 12px}
+#studio a{text-decoration:none;display:inline-flex;align-items:center}
+#studio button{white-space:normal}

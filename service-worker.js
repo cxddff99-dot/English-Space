@@ -1,7 +1,7 @@
-const CACHE_NAME = 'english-space-v12';
+const CACHE_NAME = 'english-space-v14';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
-  './art/paper.png','./art/study.png','./styles/app-shell.css','./scripts/app-shell.js','./data/practice-blocks.js','./data/route.js','./scripts/route.js','./styles/main.css', './scripts/app.js', './scripts/assessment.js', './data/lessons/units.js',
+  './art/paper.png','./art/study.png','./styles/app-shell.css','./scripts/app-shell.js','./data/practice-blocks.js','./data/route.js','./scripts/route.js','./scripts/studio.js','./styles/main.css', './scripts/app.js', './scripts/assessment.js', './data/lessons/units.js',
   './avatars/cat-01.png', './avatars/cat-02.png', './avatars/cat-03.png', './avatars/cat-04.png', './avatars/cat-05.png', './avatars/cat-06.png',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
 ];

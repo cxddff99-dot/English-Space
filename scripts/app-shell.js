@@ -1,10 +1,10 @@
 let activePage = 'home';
 let practiceMode = 'units';
-const avatarOptions = ['◉', '✦', '☀', '🌿', '🦊', '🐈'];
 const catAvatars = ['cat-01', 'cat-02', 'cat-03', 'cat-04', 'cat-05', 'cat-06'];
 const avatarNames = ['Обычный', 'Радостный', 'Любопытный', 'Сонный', 'Подмигивающий', 'В очках'];
+function selectedAvatar() { return catAvatars.includes(data.avatar) ? data.avatar : catAvatars[0]; }
 function avatarContent(value) {
-  return catAvatars.includes(value) ? '<img src="./avatars/' + value + '.png" alt="">' : value;
+  return '<img src="./avatars/' + value + '.png" alt="">';
 }
 function localDay(date = new Date()) {
   return [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
@@ -27,7 +27,7 @@ function renderHome() {
   const name = data.userName || 'Сергей';
   $('greeting').textContent = 'Привет, ' + name;
   $('sideName').textContent = name;
-  $('sideAvatar').innerHTML = avatarContent([...avatarOptions, ...catAvatars].includes(data.avatar) ? data.avatar : avatarOptions[0]);
+  $('sideAvatar').innerHTML = avatarContent(selectedAvatar());
   $('resumeTitle').textContent = 'Unit ' + unit.n + ' · ' + unit.title;
   $('resumeStatus').textContent = data.units.includes(unit.n) ? 'Юнит пройден · можно повторить' : 'Теория и упражнения';
   $('homeProgress').textContent = data.units.length + ' / ' + allUnits.length;
@@ -121,9 +121,9 @@ $('profileForm').onsubmit = e => {
   persist();renderHome();
 };
 function renderAvatars() {
-  const selected = data.avatar || avatarOptions[0];
-  $('avatars').innerHTML = [...avatarOptions, ...catAvatars].map((a, i) => {
-    const label = i < avatarOptions.length ? 'Аватар ' + a : 'Котик: ' + avatarNames[i - avatarOptions.length];
+  const selected = selectedAvatar();
+  $('avatars').innerHTML = catAvatars.map((a, i) => {
+    const label = 'Котик: ' + avatarNames[i];
     return '<button type="button" class="pill ' + (selected === a ? 'active' : '') + (catAvatars.includes(a) ? ' cat-avatar' : '') + '" data-avatar="' + a + '" aria-label="' + label + '" aria-pressed="' + (selected === a) + '">' + avatarContent(a) + '</button>';
   }).join('');
 }
