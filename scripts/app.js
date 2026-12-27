@@ -16,7 +16,25 @@ function restoreData(source){
   if(!source.theme)source.theme='light';
   return source;
 }
-try{data=JSON.parse(localStorage.getItem(KEY))}catch{}
+const previousKey=KEY+'_before_24'
+try{
+ const original=localStorage.getItem(KEY)
+ data=JSON.parse(original)
+ if(original&&Array.isArray(data?.units)&&!localStorage.getItem(previousKey)){
+   try{localStorage.setItem(previousKey,original)}catch{console.warn('Недостаточно места для копии')}
+ }
+ if(localStorage.getItem(previousKey)){
+   const backup=document.createElement('button')
+   backup.className='secondary'
+   backup.textContent='Скачать копию до обновления 2.4'
+   backup.onclick=()=>{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([localStorage.getItem(previousKey)],{type:'application/json'}))
+    a.download='English_Space_before_2.4.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+   }
+   $('export').after(backup)
+ }
+}catch{}
 data=restoreData(data);
 
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Не удалось сохранить данные. Возможно, хранилище браузера заполнено. Экспортируй резервную копию.')}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -107,9 +125,9 @@ function renderStats(){let pct=data.quiz.total?Math.round(data.quiz.right/data.q
 function render(){document.body.classList.toggle('dark',data.theme==='dark');renderUnits();renderWordsList();renderCard();renderStats()}
 $('theme').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';persist();render()});
 $('export').addEventListener('click',()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='english-space-backup.json';a.click();URL.revokeObjectURL(u)});
-$('import').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.units)||!Array.isArray(d.words)||!d.quiz)throw Error();data=restoreData(d);unitSession=null;$("unitLesson").hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;makeBulkSet();persist();render();resumeCourse();if(typeof buildPractice==="function")buildPractice();alert('Резервная копия восстановлена.')}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''});
+$('import').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.units)||!Array.isArray(d.words)||!d.quiz)throw Error();data=restoreData(d);unitSession=null;$("unitLesson").hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;makeBulkSet();localStorage.setItem(KEY,JSON.stringify(data));location.reload();return}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''});
 function resumeCourse(){
   const next=allUnits.find(u=>u.n===data.lastUnit && !data.units.includes(u.n))||allUnits.find(u=>u.n===routeUnits.find(n=>!data.units.includes(n)))||allUnits[0];
   openUnit(next.n);
 }
-render();makeBulkSet();resumeCourse();
+render();makeBulkSet();if(data.lastUnit)resumeCourse();fold(false);

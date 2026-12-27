@@ -30,6 +30,7 @@ function renderHome() {
   $('sideAvatar').innerHTML = avatarContent(selectedAvatar());
   $('resumeTitle').textContent = 'Unit ' + unit.n + ' · ' + unit.title;
   $('resumeStatus').textContent = data.units.includes(unit.n) ? 'Юнит пройден · можно повторить' : 'Теория и упражнения';
+  if(!data.units.length&&!data.skipIntro&&(data.intro24||[]).length<8){$('resumeTitle').textContent='Pre-A1 · Знакомство с английским';$('resumeStatus').textContent='Мини-уроки · '+(data.intro24||[]).length+' / 8'}
   $('homeProgress').textContent = data.units.length + ' / ' + allUnits.length;
   $('homeBar').style.width = Math.min(100,data.units.length / allUnits.length * 100) + '%';
   $('dueCount').textContent = dueWords().length + ' слов';

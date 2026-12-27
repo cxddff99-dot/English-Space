@@ -113,10 +113,10 @@ function evaluateQuestion(q,i,prefix){
   return {answered:true,ok,correction:q.type==='fill'||q.type==='choice'?targetedCorrection(q):sentenceCorrection(q.sentence,given,q)};
 }
 function evaluateSet(session,prefix,summaryId){
-  let right=0,answered=0;
+  let right=0,answered=0;session.scores={};
   session.questions.forEach((q,i)=>{
     const result=evaluateQuestion(q,i,prefix),feedback=$(prefix+i+'-feedback');
-    if(result.answered)answered++;if(result.ok)right++;
+    (session.scores[q.unit]??=[]).push(result.ok?1:0);if(result.answered)answered++;if(result.ok)right++;
     feedback.hidden=false;
     feedback.className='item-feedback '+(result.ok?'is-correct':result.answered?'is-wrong':'is-empty');
     feedback.innerHTML=result.ok?'<b>Правильно</b>':!result.answered?'<b>Не отвечено</b>':'<b>Неправильно</b><p class="correction">'+result.correction+'</p><p class="note">'+esc(q.why)+'</p>';
@@ -127,6 +127,15 @@ function evaluateSet(session,prefix,summaryId){
   // Updating the same attempt must not keep adding duplicate results.
   data.quiz.total=Math.max(0,data.quiz.total+answered-(session.counted||0));
   data.quiz.right=Math.max(0,data.quiz.right+right-(session.right||0));
+  data.skills24??={}
+  session.before24??={}
+  for(const [n,marks] of Object.entries(session.scores)){
+    if(!session.before24[n])session.before24[n]=data.skills24[n]||[]
+    if(session.after24?.[n] && session.after24[n]!==data.skills24[n])continue
+    session.after24??={}
+    session.after24[n]=data.skills24[n]=session.before24[n].concat(marks).slice(-24)
+  }
+  if(typeof renderRoute==='function')renderRoute()
   session.counted=answered;session.right=right;persist();renderStats();
 }
 

@@ -20,6 +20,396 @@ const lessons=[
 ['A2.3','День в городе',[97,98,99,32],'Hi Jo, I am so happy that you are coming to visit us on Saturday. When you arrive at the station, look for a small café opposite the main entrance. I will meet you there at ten. If your train is late, send me a message. We have two plans for the afternoon. If the weather is good, we will walk along the river and have lunch in the park. You should bring comfortable shoes because the path is quite long. If it rains, we can visit the new photography exhibition instead. The tickets are cheap and there is a nice restaurant upstairs. My brother works there on Saturdays. When he finishes work, we can all go to the old cinema together. There is a film about a young architect who builds houses in the mountains. Do you like the sound of that? Let me know which plan you prefer. See you soon, Mia',
 'Привет, Джо, очень рада, что ты приедешь к нам в субботу. Когда приедешь на вокзал, найди маленькое кафе напротив главного входа. Я встречу тебя там в десять. Если поезд опоздает, напиши мне. У нас два плана на вторую половину дня. Если погода будет хорошей, мы прогуляемся вдоль реки и пообедаем в парке. Возьми удобную обувь, потому что путь довольно долгий. Если пойдёт дождь, вместо прогулки можно посетить новую фотовыставку. Билеты дешёвые, а наверху есть хороший ресторан. Мой брат работает там по субботам. Когда он закончит работу, мы можем все вместе пойти в старый кинотеатр. Там показывают фильм о молодом архитекторе, который строит дома в горах. Как тебе идея? Напиши, какой план тебе больше нравится. До скорой встречи, Миа','Что Миа предлагает на случай дождя?','Фотовыставку|Обед в парке|Прогулку по набережной','Пригласи друга в свой город. Договорись о встрече, предложи планы на хорошую и плохую погоду, дай совет и задай вопрос. Используй if, when и should.','100–120','entrance=вход|path=тропа|exhibition=выставка']
 ]
+const baseCount=lessons.length
+const texts24=[
+ [
+  "I am Mia. I am at home. Are you at home?",
+  "Я Мия. Я дома. Ты дома?",
+  "Где Мия?",
+  "Дома",
+  "В школе",
+  "Представься и спроси друга, дома ли он.",
+  "home=дом"
+ ],
+ [
+  "This is my bag. These are my books. That is your pen.",
+  "Это моя сумка. Это мои книги. А то твоя ручка.",
+  "Что принадлежит собеседнику?",
+  "Ручка",
+  "Книги",
+  "Покажи свои вещи и вещи друга с this и these.",
+  "bag=сумка"
+ ],
+ [
+  "This is Sam’s bike. It is old. Its wheels are new.",
+  "Это велосипед Сэма. Он старый. Колёса у него новые.",
+  "Что новое?",
+  "Колёса",
+  "Велосипед",
+  "Опиши две вещи своего брата или друга.",
+  "wheel=колесо"
+ ],
+ [
+  "Leo works at a café. He likes tea. He does not drink coffee.",
+  "Лео работает в кафе. Он любит чай. Он не пьёт кофе.",
+  "Что любит Лео?",
+  "Чай",
+  "Кофе",
+  "Расскажи о привычках друга и задай вопрос с does.",
+  "drink=пить"
+ ],
+ [
+  "We usually have lunch at noon. On Fridays we eat outside. We always have tea after lunch.",
+  "Обычно мы обедаем в полдень. По пятницам мы едим на улице. После обеда мы всегда пьём чай.",
+  "Когда обед на улице?",
+  "По пятницам",
+  "Каждый день",
+  "Опиши свой распорядок со временем и наречиями частоты.",
+  "noon=полдень"
+ ],
+ [
+  "Ben can swim. I cannot swim. Please help me, Ben!",
+  "Бен умеет плавать. Я не умею плавать. Пожалуйста, помоги мне, Бен!",
+  "Кто умеет плавать?",
+  "Бен",
+  "Рассказчик",
+  "Расскажи, что умеешь, и попроси друга помочь тебе.",
+  "swim=плавать"
+ ],
+ [
+  "There is a bridge behind our house. There are two boats under it. It is cold outside.",
+  "За нашим домом есть мост. Под ним две лодки. На улице холодно.",
+  "Где лодки?",
+  "Под мостом",
+  "На мосту",
+  "Опиши вид из окна с there is и there are.",
+  "bridge=мост"
+ ],
+ [
+  "I usually walk to work. Today it is raining. I am waiting for the bus.",
+  "Обычно я хожу на работу пешком. Сегодня идёт дождь. Я жду автобус.",
+  "Как рассказчик обычно добирается до работы?",
+  "Пешком",
+  "На автобусе",
+  "Сравни обычный день с сегодняшним.",
+  "wait=ждать"
+ ],
+ [
+  "Which coat do you like? I like the red coat because it is warm. It is nice but expensive.",
+  "Какое пальто тебе нравится? Мне нравится красное пальто, потому что оно тёплое. Оно красивое, но дорогое.",
+  "Что мешает покупке?",
+  "Цена",
+  "Цвет",
+  "Задай вопрос о выборе и объясни свой ответ с because и but.",
+  "coat=пальто"
+ ],
+ [
+  "We have some rice. We do not have any milk. How many eggs do we need?",
+  "У нас есть рис. У нас нет молока. Сколько яиц нам нужно?",
+  "Чего нет дома?",
+  "Молока",
+  "Риса",
+  "Напиши сообщение о продуктах и спроси о количестве.",
+  "rice=рис"
+ ],
+ [
+  "I would like a sandwich. The sandwich with cheese looks good. Would you like a drink too?",
+  "Я хочу сэндвич. Сэндвич с сыром выглядит аппетитно. Тебе ещё что-нибудь попить?",
+  "Что в сэндвиче?",
+  "Сыр",
+  "Рыба",
+  "Составь диалог в кафе с заказом и предложением напитка.",
+  "cheese=сыр"
+ ],
+ [
+  "Yesterday we went to the lake. The water was cold. We did not swim. We played cards instead.",
+  "Вчера мы поехали к озеру. Вода была холодной. Мы не купались. Вместо этого мы играли в карты.",
+  "Почему не купались?",
+  "Холодная вода",
+  "Не было времени",
+  "Напиши другу про вчерашний день и спроси про его выходные.",
+  "lake=озеро"
+ ],
+ [
+  "I am meeting Jo on Friday. We are going to plan our trip. We are taking the train on Sunday.",
+  "Я встречаюсь с Джо в пятницу. Мы собираемся спланировать поездку. В воскресенье мы едем на поезде.",
+  "Когда встреча?",
+  "В пятницу",
+  "В воскресенье",
+  "Опиши договорённость и намерение с going to.",
+  "trip=поездка"
+ ],
+ [
+  "The phone is ringing. I will answer it. Shall we call Tom later?",
+  "Телефон звонит. Я отвечу. Позвоним Тому позже?",
+  "Что сделает рассказчик сейчас?",
+  "Ответит",
+  "Позвонит Тому",
+  "Предложи помощь с will и совместное действие с shall.",
+  "later=позже"
+ ],
+ [
+  "Whose keys are these? The small ones are mine. The big ones are hers.",
+  "Чьи это ключи? Маленькие мои. Большие её.",
+  "Какие ключи у рассказчика?",
+  "Маленькие",
+  "Большие",
+  "Уточни, кому принадлежат вещи, используя mine и ones.",
+  "key=ключ"
+ ],
+ [
+  "I love music. I go to work early. After work I often go to the cinema. The cinema is near my flat.",
+  "Я люблю музыку. Я рано иду на работу. После работы я часто хожу в кино. Кинотеатр рядом с моей квартирой.",
+  "Что рядом с квартирой?",
+  "Кинотеатр",
+  "Работа",
+  "Опиши дорогу на работу и вечерний досуг. Проверь артикли.",
+  "early=рано"
+ ],
+ [
+  "We met at the station. We went for a walk in the park. Then we had lunch at a café near the river.",
+  "Мы встретились на вокзале. Мы пошли гулять в парк. Затем мы пообедали в кафе у реки.",
+  "Где была встреча?",
+  "На вокзале",
+  "В кафе",
+  "Опиши маршрут прогулки с go и have.",
+  "station=вокзал"
+ ],
+ [
+  "The bus is cheaper than the train. It is not as fast as the train. The plane is the fastest, but I prefer the train.",
+  "Автобус дешевле поезда. Он не такой быстрый, как поезд. Самолёт самый быстрый, но я предпочитаю поезд.",
+  "Что быстрее всего?",
+  "Самолёт",
+  "Поезд",
+  "Сравни три способа добраться до города.",
+  "cheap=дешёвый"
+ ],
+ [
+  "We arrived too late. There were only a few seats left. Luckily we found enough seats for everyone.",
+  "Мы приехали слишком поздно. Оставалось всего несколько мест. К счастью, мы нашли достаточно мест для всех.",
+  "Всем хватило мест?",
+  "Да",
+  "Нет",
+  "Опиши неудачную поездку с too, enough и a few.",
+  "seat=место"
+ ],
+ [
+  "I was cooking when the lights went out. My sister was reading while I was making dinner. After a minute the lights came back on.",
+  "Я готовил, когда погас свет. Сестра читала, пока я готовил ужин. Через минуту свет снова включился.",
+  "Кто читал?",
+  "Сестра",
+  "Рассказчик",
+  "Расскажи, что происходило в момент неожиданного события.",
+  "light=свет"
+ ],
+ [
+  "I have just moved into a new flat. I have already painted the kitchen. I have not bought a table yet.",
+  "Я только что переехал в новую квартиру. Я уже покрасил кухню. Стол я ещё не купил.",
+  "Чего пока нет?",
+  "Стола",
+  "Кухни",
+  "Сообщи о переезде с just, already и yet.",
+  "paint=красить"
+ ],
+ [
+  "Have you ever been to Spain? I went there three years ago. My cousin has lived in Madrid since 2020.",
+  "Ты когда-нибудь был в Испании? Я ездил туда три года назад. Моя двоюродная сестра живёт в Мадриде с 2020 года.",
+  "Кто живёт в Мадриде?",
+  "Сестра рассказчика",
+  "Рассказчик",
+  "Спроси об опыте и расскажи о конкретной поездке.",
+  "ever=когда-либо"
+ ],
+ [
+  "There was a market here in May. There has been a garden here since June. We still visit it every week.",
+  "В мае здесь был рынок. С июня здесь сад. Мы по-прежнему бываем там каждую неделю.",
+  "Что здесь сейчас?",
+  "Сад",
+  "Рынок",
+  "Сравни улицу раньше и сейчас с since и still.",
+  "market=рынок"
+ ],
+ [
+  "Who called you? It was my aunt. Who did she invite? She invited us to dinner. How long does it take to get there?",
+  "Кто тебе звонил? Моя тётя. Кого она пригласила? Она пригласила нас на ужин. Сколько времени занимает дорога туда?",
+  "Кто позвонил?",
+  "Тётя",
+  "Дядя",
+  "Составь диалог с вопросами к подлежащему и дополнению.",
+  "invite=приглашать"
+ ],
+ [
+  "I need the map, but Paul does not. He knows the town and I do not. Please give it to me.",
+  "Мне нужна карта, а Полу нет. Он знает город, а я нет. Дай её мне, пожалуйста.",
+  "Кому нужна карта?",
+  "Рассказчику",
+  "Полу",
+  "Попроси передать вещь и сопоставь две привычки с do и don’t.",
+  "map=карта"
+ ],
+ [
+  "It might snow tonight. We have to leave early tomorrow. You should take a warm coat. You must not park outside the gate.",
+  "Сегодня ночью может пойти снег. Завтра нам нужно выехать рано. Тебе стоит взять тёплое пальто. Перед воротами нельзя парковаться.",
+  "Что запрещено?",
+  "Парковаться у ворот",
+  "Выезжать рано",
+  "Напиши гостю совет, запрет и предположение о погоде.",
+  "gate=ворота"
+ ],
+ [
+  "I usually work at home. Today I am working in the library. I have worked here before and I can work here again.",
+  "Обычно я работаю дома. Сегодня я работаю в библиотеке. Я работал здесь раньше и могу поработать здесь снова.",
+  "Где рассказчик сегодня?",
+  "В библиотеке",
+  "Дома",
+  "Используй один глагол после can, be и have в разных формах.",
+  "library=библиотека"
+ ],
+ [
+  "I enjoy drawing buildings. I went to the park to sketch a bridge. My teacher wants me to draw it again in winter.",
+  "Мне нравится рисовать здания. Я пошёл в парк, чтобы набросать мост. Учитель хочет, чтобы я нарисовал его снова зимой.",
+  "Зачем рассказчик пошёл в парк?",
+  "Нарисовать мост",
+  "Встретить учителя",
+  "Расскажи об увлечении с enjoy и объясни цель поездки.",
+  "sketch=делать набросок"
+ ],
+ [
+  "I got home late and made dinner. Then I did the washing-up and listened to a podcast. It was about buildings in Japan.",
+  "Я поздно пришёл домой и приготовил ужин. Потом я помыл посуду и послушал подкаст. Он был о зданиях в Японии.",
+  "О чём подкаст?",
+  "Об архитектуре",
+  "О еде",
+  "Опиши вечер с get, make, do и listen to.",
+  "washing-up=мытьё посуды"
+ ],
+ [
+  "Someone left a bag on the train. Nobody knew the owner. I took it to the station office myself.",
+  "Кто-то оставил сумку в поезде. Никто не знал владельца. Я сам отнёс её в бюро на вокзале.",
+  "Кто знал владельца?",
+  "Никто",
+  "Рассказчик",
+  "Расскажи о находке с someone, nobody и myself.",
+  "owner=владелец"
+ ],
+ [
+  "Both rooms have windows. Neither room has a balcony. Most guests prefer the room on the left because it gets more sun.",
+  "В обеих комнатах есть окна. Ни в одной нет балкона. Большинство гостей предпочитают комнату слева, потому что там больше солнца.",
+  "Где есть балкон?",
+  "Нигде",
+  "Слева",
+  "Сравни две гостиницы с both, neither и most.",
+  "guest=гость"
+ ],
+ [
+  "We walked through the forest and over a bridge. I was afraid of falling. My friend is good at finding safe paths.",
+  "Мы прошли через лес и по мосту. Я боялся упасть. Мой друг хорошо находит безопасные тропы.",
+  "Чего боялся рассказчик?",
+  "Упасть",
+  "Заблудиться",
+  "Опиши поход с направлениями и конструкцией good at.",
+  "forest=лес"
+ ],
+ [
+  "I put on my boots and went out. A little dog ran away from the gate. I picked it up and took it home.",
+  "Я надел ботинки и вышел. Маленькая собака отбежала от ворот. Я поднял её и отнёс домой.",
+  "Кого подобрали?",
+  "Собаку",
+  "Кошку",
+  "Расскажи о прогулке с тремя фразовыми глаголами.",
+  "pick up=поднимать"
+ ],
+ [
+  "When you arrive, call me. If it rains, we will visit a museum. My friend who works there can show us the old maps.",
+  "Когда приедешь, позвони мне. Если пойдёт дождь, мы посетим музей. Мой друг, который там работает, может показать нам старые карты.",
+  "Что покажет друг?",
+  "Карты",
+  "Фотографии",
+  "Предложи план встречи с if, when и who.",
+  "arrive=прибывать"
+ ],
+ [
+  "This theatre was built in 1920. The doors are painted every spring. Local plays are performed here on Fridays.",
+  "Этот театр построили в 1920 году. Двери красят каждую весну. По пятницам здесь ставят местные пьесы.",
+  "Когда красят двери?",
+  "Весной",
+  "Каждую пятницу",
+  "Расскажи о здании в настоящем и прошедшем пассиве.",
+  "play=пьеса"
+ ],
+ [
+  "I used to live above a bakery. I used to buy bread there every morning. Now I live near a station and bake my own bread.",
+  "Раньше я жил над пекарней. Каждое утро я покупал там хлеб. Теперь я живу у вокзала и пеку хлеб сам.",
+  "Что изменилось?",
+  "Рассказчик сам печёт хлеб",
+  "Пекарня закрылась",
+  "Сравни привычки в детстве и сейчас с used to.",
+  "bakery=пекарня"
+ ],
+ [
+  "I love jazz. So do I! I have never seen a live jazz concert. Neither have I. Shall we go together?",
+  "Я люблю джаз. Я тоже! Я никогда не был на живом джазовом концерте. Я тоже. Пойдём вместе?",
+  "Кто уже был на таком концерте?",
+  "Никто",
+  "Оба",
+  "Напиши диалог с двумя способами выразить согласие.",
+  "together=вместе"
+ ],
+ [
+  "Do you know where the library is? Nina told me that it was near the museum. She said it closed at six.",
+  "Ты знаешь, где библиотека? Нина сказала мне, что она рядом с музеем. Она сказала, что библиотека закрывается в шесть.",
+  "Когда закрывается библиотека?",
+  "В шесть",
+  "В семь",
+  "Задай косвенный вопрос и передай ответ друга через said и told.",
+  "near=рядом"
+ ],
+ [
+  "If I had a garden, I would plant apple trees. If it were large enough, I would build a small studio there. I would work there every morning.",
+  "Если бы у меня был сад, я бы посадил яблони. Если бы он был достаточно большим, я бы построил там маленькую студию. Я бы работал там каждое утро.",
+  "Есть ли уже такой сад?",
+  "Это мечта",
+  "Да",
+  "Опиши, что бы ты сделал, если бы переехал за город.",
+  "plant=сажать"
+ ],
+ [
+  "The hotel we stayed at was near the sea. The woman we met there was a photographer. The pictures she showed us were amazing.",
+  "Отель, в котором мы остановились, был у моря. Женщина, с которой мы там познакомились, была фотографом. Снимки, которые она показала, были потрясающими.",
+  "Кем была новая знакомая?",
+  "Фотографом",
+  "Врачом",
+  "Опиши место и людей с сочетаниями the place we visited и the people we met.",
+  "picture=снимок"
+ ],
+ [
+  "The station is being repaired. A new roof has already been built. The main entrance is still being painted, so passengers use the side door.",
+  "Вокзал ремонтируют. Новую крышу уже построили. Главный вход ещё красят, поэтому пассажиры пользуются боковой дверью.",
+  "Что уже готово?",
+  "Крыша",
+  "Главный вход",
+  "Опиши ремонт и различи завершённые и текущие работы в пассиве.",
+  "roof=крыша"
+ ],
+ [
+  "We flew to the Netherlands in May. We stayed in Amsterdam and walked along the Amstel. Then we took a train to Germany.",
+  "В мае мы прилетели в Нидерланды. Мы остановились в Амстердаме и гуляли вдоль Амстела. Затем мы поехали на поезде в Германию.",
+  "Куда поехали поездом?",
+  "В Германию",
+  "В Амстердам",
+  "Напиши заметку о путешествии и используй названия города, страны и реки.",
+  "along=вдоль"
+ ]
+]
+texts24.forEach(([en,ru,q,yes,no,task,word],j)=>{
+ const [title,ids]=blocks24[j],level=learningStages.find(s=>s.blocks.includes(blocks24[j])).name.split(' ')[0]
+ lessons.push([level,'Блок '+(j+1)+' · '+title,ids,en,ru,q,yes+'|'+no,task,j<5?'10–25':j<16?'25–50':j<27?'40–70':'60–100',word])
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-story]')
+ if(!b)return
+ index=baseCount+Number(b.dataset.story);pos=0;dir=0;size=0;goto('practice');choose(Number(b.dataset.mode))
+})
 const modes=['Грамматика и тесты','Чтение','Перевод','Письмо','История']
 let mode=0,index=0,dir=0,size=0,pos=0
 const root=$('studio'),ready=l=>l[2].every(n=>data.units.includes(n))
