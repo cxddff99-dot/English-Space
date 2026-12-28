@@ -14,7 +14,7 @@
  const errors=n=>n+' '+plural(n,'ошибка','ошибки','ошибок')
  const link=(text,id)=>'<button type="button" class="plink" id="'+id+'">'+text+'</button>'
  const title=n=>'Unit '+n+' · '+esc(shortTitle[n-1])
- const tab=(v)=>{for(const id of ['pHome','session26','report'])$(id).hidden=v!==id;window.scrollTo(0,0)}
+ const tab=(v)=>{page.classList.remove("intro");$("practiceReturn").hidden=v!=="pHome";for(const id of ['pHome','session26','report'])$(id).hidden=v!==id;window.scrollTo(0,0)}
  let current='units',selected=new Set(),session=null,lastReport=null,activeKey='',timer=0
  const blockKeys=learningStages.flatMap((s,si)=>s.blocks.map((b,i)=>['block:'+si+':'+i,b[0],b[1]]))
  const plans=[...blockKeys,...practiceBlocks.map((b,i)=>['theme:'+i,b.title,b.units]),...learningStages.map((s,i)=>['stage:'+i,labels['stage:'+i]||'Тест · '+s.name.split(' · ')[1],routePracticeNumbers('stage:'+i)])]
@@ -36,7 +36,9 @@
   const plan=plans.find(x=>x[0]===key)
   launch(key,plan?.[1]||'Повторение пройденного',routePracticeNumbers(key))
  }
- window.practice26={route,studio}
+ window.practice26={route,studio,select,home,quick(minutes,units){
+  launch('quick','Занятие с Лексом · '+minutes+' мин',units,[],minutes)
+ }}
  menu.innerHTML='<h2>Направления</h2>'+groups.map(([h,...rows])=>'<section><h3>'+h+'</h3>'+rows.map(([k,v])=>'<button data-kind="'+k+'">'+v+'</button>').join('')+'</section>').join('')
  menu.onclick=e=>{const b=e.target.closest('[data-kind]');if(!b)return;const k=b.dataset.kind;if(/^s\d/.test(k))openStudio(+k[1]);else select(k)}
  function select(key,picked=true){
@@ -85,7 +87,7 @@
   $('clear26').onclick=()=>{choice.clear();filter()}
   $('begin26').onclick=()=>launch(key,key==='units'?'Тренировка по юнитам':labels[key],ns.filter(n=>choice.has(n)))
  }
- function launch(key,name,ns,avoid=[]){
+ function launch(key,name,ns,avoid=[],minutes=0){
   if(!ns.length)return select('units')
   const exam=key==='stage:2'||key==='stage:5'
   const buckets=ns.map(n=>{
@@ -93,18 +95,18 @@
    const fresh=pool.filter(q=>!avoid.includes(q.id))
    return fresh.length?fresh:pool
   })
-  const qs=[],max=exam?ns.length:key==='fix'?3*ns.length:key==='review'?Infinity:Math.max(24,ns.length)
+  const qs=[],max=minutes|| (exam?ns.length:key==='fix'?3*ns.length:key==='review'?Infinity:Math.max((key==="units"||key==="done")?(Number(data.prefs?.count)||24):24,ns.length))
   for(let i=0;i<Math.max(...buckets.map(b=>b.length))&&qs.length<max;i++){
    for(const b of buckets)if(b[i]&&qs.length<max)qs.push(b[i])
   }
-  start(key,name,ns,qs)
+  start(key,name,minutes?[...new Set(qs.map(q=>q.unit))]:ns,qs)
  }
  function start(key,name,ns,qs){
   session={key,name,ns,questions:qs,counted:0,right:0}
   document.getElementById("session26").dataset.exam=String(key==='stage:2'||key==='stage:5')
   tab('session26')
   $('trainingHead').innerHTML='<div class="pFlex">'+link('‹ К выбору тем','back26')+'<span id="num26"></span></div><div class="progress"><span id="answered26"></span></div><h2>'+esc(name)+'</h2><p class="muted">'+(ns.length<=3?ns.map(title).join(' / '):units(ns.length)+' · '+qs.length+' заданий')+'</p><div id="jumps">'+qs.map((_,i)=>'<button data-jump="'+i+'">'+(i+1)+'</button>').join('')+'</div>'
-  $('back26').onclick=home
+  $('back26').onclick=()=>{home();if(key==='quick')window.practiceIntro()}
   $('bulkPractice').innerHTML=qs.map((q,i)=>renderQuestion(q,i,'bq')).join('')
   $('bulkPracticeResult').hidden=true
   $('jumps').onclick=e=>{if(e.target.dataset.jump!=null)jump(+e.target.dataset.jump)}
@@ -153,11 +155,11 @@
   }else if(/^(stage|block):/.test(key)){
    data.tests24??={};data.tests24[key]=Math.max(data.tests24[key]||0,pct)
   }
-  const attempt={key,name,date:Date.now(),rows,right:session.right,pct,ns}
+  const attempt={tracked30:true,key,name,date:Date.now(),rows,right:session.right,pct,ns}
   data.attempts26=[attempt,...log()]
   persist();renderRoute();report(attempt,true)
  }
- const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+ const reduced=()=>data.prefs?.still||matchMedia('(prefers-reduced-motion: reduce)').matches
  function celebrate(el){
   for(let i=0;i<24;i++){
    const a=i*Math.PI/12,r=32+Math.random()*23
@@ -203,9 +205,9 @@
   const target=Math.ceil(rows.length*.85)-right
   const test=/^(stage|block|theme):/.test(key)
   root.innerHTML='<div class="pFlex">'+link('‹ Практика','exit26')+link('История попыток','history26')+'</div><div class="pFlex scoreLine"><h2>'+esc(name)+'</h2><b id="score26"></b></div><p class="muted">'+right+' из '+rows.length+' верно · '+errors(misses.length-skip)+(skip?' · Пропущено '+skip:'')+(test?(target>0?' · До зачёта ещё '+target+' '+plural(target,'верный ответ','верных ответа','верных ответов'):' · Зачёт ✓'):'')+'</p><div class="progress"><span id="scoreBar"></span></div><div class="pFlex heading26"><h3 id="focusTitle"></h3>'+link('','toggle26')+'</div><div id="analysis26"></div><div class="pActions">'+(repeat.length?'<button class="primary" id="fix26">Повторить '+(skip===misses.length?'пропущенные':skip?'ошибки и пропуски':'ошибки')+' →</button>':'')+link('Пройти заново','again26')+'</div>'
-  $('exit26').onclick=home;$('history26').onclick=()=>select('log')
+  $('exit26').onclick=()=>{home();window.practiceIntro()};$('history26').onclick=()=>select('log')
   const retry=items=>start('retry', 'Работа над ошибками',[...new Set(items.map(r=>r.n))],items.map(question).filter(Boolean))
-  $('again26').onclick=()=>key==='retry'?retry(rows):launch(key,name,ns)
+  $('again26').onclick=()=>key==='retry'?retry(rows):launch(key,name,ns,[],key==='quick'?rows.length:0)
   if(repeat.length)$('fix26').onclick=()=>retry(misses)
   let showAll=!misses.length
   function build(){

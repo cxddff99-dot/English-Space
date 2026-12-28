@@ -444,7 +444,7 @@ function draw(){
  b.onclick=()=>{data.words.push({id:Date.now(),en,ru,custom:true,due:0,interval:0,seen:0});persist();render();sync()}
  b.sync28=sync;sync();$('gloss').append(b)
  })
- shuffleArray(list).forEach(a=>{const b=document.createElement('button');b.className='secondary';b.textContent=a;b.onclick=()=>{$('answers').dataset.choice=a;$('checkRead').textContent=a===correct?'Правильно':'Прочитай ещё раз и попробуй другой ответ.'};$('answers').append(b)})
+ shuffleArray(list).forEach(a=>{const b=document.createElement('button');b.className='secondary';b.textContent=a;b.onclick=()=>{if(a===correct){(data.readTexts??={})[index]=true;persist()}$('answers').dataset.choice=a;$('checkRead').textContent=a===correct?'Правильно':'Прочитай ещё раз и попробуй другой ответ.'};$('answers').append(b)})
  $('toWrite').onclick=()=>choose(3)
  return
  }

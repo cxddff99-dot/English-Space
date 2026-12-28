@@ -19,12 +19,14 @@ function updateShell(page = activePage) {
     if (button.dataset.page === page) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
+  window.pageChanged?.(page);
   moveDot();
   renderHome();
 }
 function renderHome() {
   const unit = allUnits.find(u => u.n === data.lastUnit && !data.units.includes(u.n)) || allUnits.find(u => u.n === routeUnits.find(n => !data.units.includes(n))) || allUnits[0];
   const name = data.userName || 'Сергей';
+  window.drawDashboard?.(unit,name);
   $('greeting').textContent = 'Привет, ' + name;
   $('sideName').textContent = name;
   $('sideAvatar').innerHTML = avatarContent(selectedAvatar());
@@ -81,7 +83,7 @@ function trackTime() {
     data.activity ||= {};
     const day=localDay();
     data.activity[day]=(Number(data.activity[day])||0)+elapsed;
-    persist();
+    persist();window.goalCheck?.();
   }
   lastTick=now;
 }
@@ -93,7 +95,7 @@ function clock() {
 window.addEventListener('resize',moveDot);
 new ResizeObserver(moveDot).observe($('navigation'));
 document.fonts.ready.then(moveDot);
-renderAvatars();clock();setInterval(clock,30000);
+renderAvatars();clock();setInterval(()=>{if(activePage==='home')renderHome()},60000);
 lessonTab('theory');goto('home');
 
 function restoreDraft(n) {

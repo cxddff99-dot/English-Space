@@ -1,0 +1,226 @@
+body:not(.dark){--soft:#eef3fb;--green2:#e8f0ff;--green:#1048fa;--ink:#12161e}
+[hidden]{display:none!important}
+.esArt{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.dark .esArt{mix-blend-mode:normal;border-radius:20px;background:white}
+.esRow,.esStrip,.esPerson,.esShort,.esChoice,.opt,.esTabs,.esPills,.planLine,#dashboard header{display:flex;align-items:center;gap:14px}
+.esRow,.esStrip,.opt,#dashboard header{justify-content:space-between}
+:is(#dashboard,#practiceIntro,#profileBody,#esDialog) :is(h1,h2,p){margin:0}
+:is(#dashboard,#practiceIntro,#profileBody,#esDialog) h2{font-size:clamp(19px,1.65vw,25px)}
+:where(.esLink,.esShort button,.esChoice,.opt,.esTabs button,.esPills button,.planLine,#mapTrail button){background:transparent;color:inherit;border:0;text-align:left;padding:0}
+button.esLink{color:var(--green);font-weight:550;min-height:44px}
+.esRow span,.esStrip span,.esPerson p,.esSettings small,.esMetrics>div,.esTabs button,.esBadge small{color:var(--muted)}
+.esStrip,.esMetrics{padding:clamp(18px,2.1vw,34px);background:var(--green2);border-radius:16px}
+#dashboard,#profileBody,#practiceIntro{font-size:clamp(16px,1.3vw,19px)}
+#dashboard{min-height:min(90dvh,980px);display:flex;justify-content:space-around;gap:26px;flex-direction:column}
+#dashboard h1{font-size:clamp(26px,3vw,40px);overflow-wrap:anywhere}
+#dashboard .dayCat{width:37%;height:clamp(105px,17vh,200px)}
+@media(prefers-reduced-motion:no-preference){.dayCat,#lex .lexWelcome .esArt{animation:floatLex 5s ease-in-out infinite}}
+@keyframes floatLex{50%{transform:translateY(-4px)}}
+.esStrip strong{color:var(--green)}
+#dashboard .esStrip h2{font-size:1.55em;margin:4px 0}
+.esStrip button{flex:none;padding-inline:24px}
+.esSplit,#page-practice.intro #practiceIntro,.esSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.esSplit>div,.esSettings>section,#practiceIntro>div{padding-right:clamp(16px,3vw,44px);min-width:0}
+.esSplit>div+div,#practiceIntro>div+div,.esSettings>section:nth-child(even){border-left:1px solid var(--line);padding:0 0 0 clamp(16px,3vw,44px)}
+.esSplit .esRow{margin-bottom:20px}
+.planLine,.esChoice{width:100%;min-height:58px}
+.planLine+.planLine,.esChoice+.esChoice,.opt+.opt{border-top:1px solid var(--line)}
+.planLine i{width:23px;height:23px;border:1px solid var(--muted);border-radius:50%;display:grid;place-items:center;flex:none;font:15px sans-serif}
+.planLine i.checked{background:var(--green);color:var(--paper);border-color:transparent}
+.esChart{display:flex;align-items:end;gap:6px;min-height:160px;overflow:auto;text-align:center;padding:5px 0}
+.esChart>div{flex:1;min-width:32px;font-size:clamp(13px,1.15vw,16px)}
+.esChart i{display:block;width:85%;max-width:60px;background:#a6bcff;margin:6px auto;border-radius:7px}
+.esChart .today{background:var(--green)}
+.esShort{border-top:1px solid var(--line);padding:32px 0 16px}
+.esShort button{display:flex;justify-content:center;align-items:center;gap:14px;min-height:44px;flex:1}
+.esShort button+button{border-left:1px solid var(--line)}
+.esShort svg,.esChoice svg{color:var(--green);flex:none}
+.esShort button:hover,.planLine:hover,.esChoice:hover,button.opt:hover{color:var(--green)}
+#practiceIntro,.intro #pHome,.intro #practiceReturn{display:none!important}
+#page-practice.intro #practiceIntro{display:grid!important;min-height:min(74dvh,810px)}
+#practiceIntro>div{display:flex;flex-direction:column;justify-content:center}
+#practiceIntro>div+div{text-align:center;align-items:center;gap:22px}
+#practiceIntro h2{font-size:1.4em}
+#practiceIntro .esChoice{min-height:clamp(62px,9vh,100px)}
+.esChoice span{margin-left:auto;color:var(--muted)}
+#practiceIntro img{height:min(33vh,330px)}
+.esPills{gap:6px;flex-wrap:wrap}
+.esPills button{padding:9px 16px;border-radius:26px;background:var(--soft);font-size:.92em;text-align:center}
+.esPills button[aria-pressed=true]{background:#1048fa;color:white}
+#practiceIntro .esPills,#pick30{width:min(100%,420px)}
+#practiceIntro .esPills button{flex:1;padding:12px 5px}
+#practiceIntro p{font-size:.9em}
+#practiceReturn+#pHome{height:calc(100dvh - 163px)}
+.esTabs{border-bottom:1px solid var(--line);margin:14px 0 24px;gap:clamp(16px,3vw,42px);overflow:auto;font-size:17px}
+.esTabs button{padding:10px 0 14px;white-space:nowrap;border-bottom:3px solid transparent}
+.esTabs [aria-pressed=true]{color:var(--green);border-color:currentColor;font-weight:600}
+.esPerson{gap:24px;margin:10px 0 24px;overflow-wrap:anywhere}
+.esPerson>div:first-child img{width:clamp(70px,10vw,155px);border-radius:100%}
+.esPerson .esArt{max-height:21vh;width:28%;margin-left:auto}
+#profileBody .esPerson h2{font-size:1.75em}
+#profileBody .esPerson p{margin:5px 0 15px}
+.esMetrics{display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0 36px}
+.esMetrics>div{padding-left:12%;border-left:1px solid var(--line);font-size:.93em}
+.esMetrics>div:first-child{padding-left:0;border:0}
+.esMetrics b{display:block;color:var(--ink);font-size:clamp(19px,2.3vw,36px);letter-spacing:-.03em}
+.esCalendar{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:6px;margin-top:16px}
+.esCalendar span{padding:4px 0}
+.esCalendar .studied{border-radius:50px;color:var(--green);background:var(--green2);font-weight:650}
+.esBadges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px;text-align:center}
+.esBadge{display:flex;align-items:center;flex-direction:column;position:relative;font-size:1.06em;gap:4px}
+.esBadge .esArt{height:clamp(78px,13vh,155px);max-width:78%}
+.esBadge i{position:absolute;right:4%;color:var(--green);font-style:normal}
+.esBadge.locked i{color:var(--muted)}
+.esBadge.locked img{filter:grayscale(1);opacity:.7}
+.esBadges.mini{font-size:.8em;gap:6px;margin-bottom:20px}
+.mini .esArt{height:105px;max-width:100%}
+.esDonut{display:grid;place-items:center;border-radius:50%;width:min(46%,158px);aspect-ratio:1;background:conic-gradient(var(--green) var(--pct),var(--line) 0)}
+.esDonut b{display:grid;place-items:center;background:var(--paper);width:74%;height:74%;border-radius:50%;font-size:1.4em}
+#profileBody .esSplit h2{margin-bottom:12px}
+#profileBody .esSplit{margin-bottom:22px}
+.ranges{flex-wrap:wrap}
+.ranges progress{accent-color:var(--green);height:10px;width:100%}
+.esSettings{row-gap:36px;font-size:.95em}
+#profileBody .esSettings h2{margin-bottom:14px}
+.esSettings .esPills{margin-bottom:8px}
+.esSettings small{display:block}
+.opt{min-height:54px;width:100%;gap:8px}
+.opt select{color:var(--muted);border:none;max-width:50%;text-align:right;background:var(--paper);font:inherit}
+.opt input{margin:0;appearance:none;width:47px;height:27px;border-radius:24px;background:var(--line);padding:3px;cursor:pointer;flex:none;transition:background .22s}
+.opt input:before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:white;transition:transform .22s}
+.opt input:checked{background:#1048fa}
+.opt input:checked:before{transform:translateX(20px)}
+#extras summary{padding:10px;margin-top:12px;cursor:pointer}
+#extras .card{padding:12px;margin-top:10px}
+.goalToast{position:fixed;bottom:110px;right:20px;border:0;border-radius:16px;background:var(--ink);color:var(--paper);padding:18px;z-index:85}
+#esDialog{width:min(92vw,840px);max-height:86dvh;overflow:hidden;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+#esDialog::backdrop{background:#14213555;backdrop-filter:blur(4px)}
+.modalBody{max-height:68dvh;overflow:auto;overscroll-behavior:contain}
+#mapTrail{padding:110px 0;overflow:hidden}
+#mapTrail button{display:flex;gap:16px;align-items:center;position:relative;margin-left:12%;height:124px;width:60%;font-size:17px}
+#mapTrail button:nth-child(even){margin-left:39%}
+#mapTrail{position:relative}
+#mapTrail .curve{position:absolute;top:50%;left:18px;width:45%;height:124px;pointer-events:none;overflow:visible}
+#mapTrail button:nth-child(even) .curve{transform:scaleX(-1);transform-origin:left}
+.phone #mapTrail .curve{display:none}
+.phone #mapTrail button:not(:last-child):before{content:'';position:absolute;top:50%;height:124px;border-left:2px dashed #7da2ff}
+#mapTrail i{border-radius:50%;width:36px;height:36px;border:3px solid var(--line);flex:none;display:grid;place-items:center;position:relative;background:var(--paper);font-style:normal}
+#mapTrail .passed i{background:var(--green);color:var(--paper);border-color:var(--green)}
+#mapTrail [aria-current] i{border:6px solid var(--green)}
+#mapTrail span{background:var(--paper);padding:12px;position:relative;border-radius:14px}
+#mapTrail [aria-current] span{background:var(--green2)}
+#mapTrail b{display:block;color:var(--green)}
+#mapTrail img{position:absolute;width:94px;left:-29px;bottom:calc(50% + 13px)}
+#page-course #catalog .course-view{gap:16px;align-items:center}
+#page-course #catalog #routeView{font-size:13px}
+#page-course #catalog #routeView:after{content:none}
+#blockSide{container-type:inline-size}
+@container(max-width:250px){#page-course #catalog .course-view{position:static;margin-bottom:6px}}
+html:not(.phone) .sidebar{z-index:95;overflow-x:hidden;grid-column:1;align-self:start;min-width:0}
+html:not(.phone) #navigation button{color:var(--ink)}
+html:not(.phone) #navigation button:hover{background:var(--green2);border-radius:10px}
+html:not(.phone) #sideAvatar{flex:none}
+html:not(.phone) .identity{overflow:hidden}
+html:not(.phone) #sideName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.still *,body.still *:before,body.still *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.largeText main,.largeText #lex .thread,.largeText main :is(#dashboard,#practiceIntro,#profileBody,#page-vocab,.lesson,.lesson p,.assessment-question){font-size:20px}
+.smallText main,.smallText #lex .thread,.smallText main :is(#dashboard,#practiceIntro,#profileBody,#page-vocab,.lesson,.lesson p,.assessment-question){font-size:14px}
+@media(min-width:561px){
+ html:not(.phone) body.autoMenu .app:has(.section.active){grid-template-columns:74px minmax(0,1fr)!important}
+ html:not(.phone) .autoMenu .app .sidebar{width:74px;padding-inline:8px!important;transition:width var(--railMotion),box-shadow var(--railMotion);grid-template-columns:auto}
+ html:not(.phone) .autoMenu .sidebar #navigation{grid-template-columns:minmax(0,1fr)}
+ html:not(.phone) .autoMenu .sidebar #navigation button{padding-left:17px!important;justify-content:flex-start;gap:14px!important}
+ html:not(.phone) .autoMenu .sidebar .identity{padding-left:10px;min-height:64px}
+ html:not(.phone) .autoMenu .sidebar :is(.nav-label,#sideName){transition:opacity var(--railMotion);min-width:0;opacity:0}
+ html:not(.phone) .autoMenu .sidebar:not(.peek) .brandTail{grid-template-columns:minmax(0,0fr);opacity:0}
+ html:not(.phone) .autoMenu .sidebar.peek{width:235px;box-shadow:6px 0 24px #172f5417}
+ html:not(.phone) .autoMenu .sidebar.peek :is(.nav-label,#sideName){opacity:1;display:block}
+ html:not(.phone) .autoMenu .sidebar.peek .brandTail{grid-template-columns:minmax(0,1fr);opacity:1}
+ html:not(.phone) .autoMenu .sidebar #navDot{right:1px;width:7px;height:7px}
+}
+.lexPage main{visibility:hidden;height:100dvh;overflow:hidden}
+.lexPage #lex .panel{border:0;transition:none}
+.lexPage #navigation button.active:not(#lexNav){font-weight:400}
+.lexPage #navigation button.active .nav-label{transform:none}
+.lexPage #navigation #lexNav{background:none;color:var(--ink);font-weight:700}
+.lexPage #navDot{visibility:hidden}
+.lexPage #lexNav:after{content:'';position:absolute;right:4px;width:9px;height:9px;background:var(--green);border-radius:50%}
+#lex .history span,#lex .expanded .head :is(img,.topic,.zoom),html:not(.phone) #lex .expanded.start .hide,#lex .expanded.start .new{display:none}
+#lex .expanded .head{padding:30px 4%;border:0;gap:10px}
+#lex .expanded .title b{font-size:30px}
+#lex .expanded .head .history{display:flex;gap:8px;border:1px solid var(--line);border-radius:12px;padding:4px 14px}
+#lex .expanded .history span{display:inline}
+#lex .expanded .lexWelcome{margin:auto;max-width:100%}
+#lex .expanded .lexWelcome .esArt{width:clamp(150px,21vw,290px);margin:0 auto 30px}
+#lex .expanded .lexWelcome h2{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em}
+#lex .expanded .lexWelcome p{font-size:clamp(17px,2vw,28px);margin:4px 0 20px}
+#lex .expanded.start .thread{display:flex;flex-direction:column;justify-content:flex-end;justify-content:safe end;flex:0 1 54vh;width:96%}
+#lex .expanded.start .lexWelcome{margin:0 auto}
+#lex .expanded form{width:min(92%,980px);background:var(--green2);border-radius:45px;padding:9px 12px 9px 26px}
+#lex .expanded.start form{margin-top:4vh}
+#lex .expanded input{font-size:19px}
+#lex .expanded .send{width:48px;height:48px;border-radius:50%}
+.phone #lex .expanded .head{padding:10px}
+.phone #lex .expanded .title b{font-size:20px}
+.phone #lex .expanded form{padding:4px 8px 4px 14px}
+.phone #lex .expanded .send{width:38px;height:38px}
+@media(max-height:550px){#lex .expanded.start .lexWelcome img{display:none}#lex .expanded.start form{margin-top:0}}
+@media(max-width:980px){
+ .esSettings,.esSplit{gap:20px}
+ .esSettings .esPills button{padding:7px 10px}
+ .esPerson{gap:12px}
+ .esShort{gap:0}
+}
+main{container-type:inline-size}
+@container(max-width:675px){
+ .esSplit,#page-practice.intro #practiceIntro,.esSettings{grid-template-columns:minmax(0,1fr);gap:22px}
+ .esSplit>div,.esSplit>div+div,#practiceIntro>div,#practiceIntro>div+div,.esSettings>section,.esSettings>section:nth-child(even){padding:0;border-left:none}
+ .esSplit>div+div,#practiceIntro>div+div{border-top:1px solid var(--line);padding-top:18px}
+ #practiceIntro>div+div{gap:14px}
+ #practiceIntro img{height:150px}
+ #practiceIntro .esChoice{min-height:52px}
+ .esPerson .esArt{display:none}
+ .esMetrics{grid-template-columns:1fr 1fr;gap:16px}
+ .esMetrics>div:nth-child(odd){padding-left:0;border:0}
+ .esBadges:not(.mini){grid-template-columns:1fr 1fr}
+ .esStrip{flex-wrap:wrap}
+ .esShort button{flex-direction:column;text-align:center;gap:5px;font-size:14px}
+ .esTabs{font-size:14px}
+ .esRow h2{font-size:19px}
+ .ranges .esPills button{padding:8px 10px;font-size:13px}
+ #dashboard{gap:16px}
+ #dashboard .dayCat{height:88px}
+ #dashboard header{gap:6px}
+ #dashboard header h1{font-size:22px}
+ .esStrip button{width:100%}
+}
+.phone #dashboard header{margin-top:34px}
+.phone #dashboard header h1{margin:0}
+.phone #mapTrail button,.phone #mapTrail button:nth-child(even){width:94%;margin-left:3%;gap:5px;font-size:14px}
+.phone #mapTrail button:before{left:18px!important;width:0!important;border-radius:0!important;border-width:0 0 0 2px!important}
+.phone #mapTrail img{width:53px;left:-8px}
+.phone #esDialog{padding:12px}
+
+#mapTrail button:hover span{color:var(--green)}
+.esBadge i svg{width:18px}
+#esDialog .modalBody{scrollbar-width:thin}
+html:not(.phone) .sidebar .identity{flex:none}
+html:not(.phone) .sidebar #sideAvatar{overflow:hidden}
+html:not(.phone) .sidebar #navigation{flex:none}
+html:not(.phone) body:not(.lexDock) .app .sidebar .identity{padding-left:3px}
+html:not(.phone) body.autoMenu .sidebar .identity{padding-left:10px!important}
+html:not(.phone) .autoMenu .app:has(.active) .sidebar .logo{font-size:24px}
+html:not(.phone) .autoMenu .app:has(.active) .sidebar .nav-label{font-size:17px}
+#profileBody #extras .secondary{white-space:normal}
+#profileBody .esSettings .esPills button{padding-inline:10px}
+#dashboard .esRow h2{margin-bottom:0}
+#page-course #catalog .course-view{flex-wrap:nowrap}
+#esDialog .esLink{font-size:21px}
+.phone .esSettings small{font-size:14px}
+@media(min-width:641px) and (max-width:950px){
+html:not(.phone) body:not(.autoMenu):not(.lexDock) .app:has(.section.active){grid-template-columns:154px minmax(0,1fr)}
+html:not(.phone) body:not(.autoMenu) .app .sidebar{padding-inline:8px}
+html:not(.phone) body:not(.autoMenu) .app .sidebar .logo{font-size:19px}
+html:not(.phone) body:not(.autoMenu):not(.lexDock) #navigation button{gap:7px;padding:0 15px 0 4px}
+html:not(.phone) body:not(.autoMenu) .sidebar #navigation .nav-label{font-size:14px}
+}

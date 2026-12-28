@@ -33,6 +33,7 @@ function place(r){
  pop.style.setProperty('--tip',Math.min(w-18,Math.max(18,c-x))+'px')
 }
 document.addEventListener('click',e=>{
+ if(data.prefs?.translate===false)return
  const t=e.target
  if(pop.contains(t))return
  close()

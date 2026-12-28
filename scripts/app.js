@@ -91,7 +91,7 @@ $('unitExercises').addEventListener('click',e=>{
  const missing=total-unitSession.counted
  const pass=!missing&&right*5>=total*4
  data.lessonResults??={}
- data.lessonResults[n]={right,total,pct,missing}
+ data.lessonResults[n]={right,total,pct,missing};if(right===total)(data.perfect??={})[n]=true
  if(pass&&!data.units.includes(n)){
   data.units.push(n);data.unitReviews??={};data.unitReviews[n]={completed:Date.now(),step:0}
  }
@@ -109,7 +109,7 @@ $('unitFilters').addEventListener('click',e=>{if(!e.target.dataset.filter)return
 
 function dueWords(){let now=Date.now();return data.words.filter(w=>!w.due||w.due<=now)}
 function renderStats(){let pct=data.quiz.total?Math.round(data.quiz.right/data.quiz.total*100):0,due=dueWords().length;$('pWords').textContent=data.words.length;$('pAnswers').textContent=data.quiz.total;$('pAccuracy').textContent=data.quiz.total?pct+'%':'—';$('levels').innerHTML=[['A0','Старт и основы',Math.min(100,Math.round(data.units.length/10*100))],['A1','Базовое общение',Math.min(100,Math.round(data.units.length/35*100))],['A2','Повседневные ситуации',Math.min(100,Math.round(data.units.length/70*100))],['B1','Самостоятельное использование',Math.min(100,Math.round(data.units.length/115*100))]].map(([l,d,v])=>`<div style="margin:15px 0"><div class="barrow"><b>${l}</b><span class="muted">${d} · ${v}%</span></div><div class="progress"><span style="width:${v}%"></span></div></div>`).join('')}
-function render(){document.body.classList.toggle('dark',data.theme==='dark');renderUnits();window.refreshVocabulary?.();renderStats()}
+function render(){document.body.classList.toggle('dark',data.theme==='dark'||(data.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches));renderUnits();window.refreshVocabulary?.();renderStats()}
 $('theme').addEventListener('click',()=>{data.theme=data.theme==='dark'?'light':'dark';persist();render()});
 $('export').addEventListener('click',()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='english-space-backup.json';a.click();URL.revokeObjectURL(u)});
 $('import').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.units)||!Array.isArray(d.words)||!d.quiz)throw Error();data=restoreData(d);unitSession=null;$("unitLesson").hidden=true;$('catalog').hidden=false;$('switcher').hidden=true;localStorage.setItem(KEY,JSON.stringify(data));location.reload();return}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''});

@@ -59,6 +59,7 @@ async function storeRows(rows){
   for(const row of rows)tx.objectStore('messages').put(row);
  });
 }
+const validMessage=m=>m&&['key','dialog','topic','user','text'].every(k=>typeof m[k]==='string')&&(!m.rows||Array.isArray(m.rows)&&m.rows.every(x=>Array.isArray(x)&&x.every(v=>typeof v==='string'||v==null)));
 function allRows(){return [...chats.values()].flat()}
 function merge(rows){
  const keys=new Set(allRows().map(r=>r.key));
@@ -84,7 +85,7 @@ byId('lexFile').onchange=async e=>{
  try{
   await ready;
   const {format,rows}=JSON.parse(await file.text());
-  if(format!=='Lex293'||!Array.isArray(rows)||!rows.every(m=>m&&['key','dialog','topic','user','text'].every(k=>typeof m[k]==='string')&&(!m.rows||Array.isArray(m.rows)&&m.rows.every(x=>Array.isArray(x)&&x.every(v=>typeof v==='string'||v==null)))))throw Error();
+  if(format!=='Lex293'||!Array.isArray(rows)||!rows.every(validMessage))throw Error();
   const ids=new Set(allRows().map(m=>m.key)),fresh=rows.filter(m=>!ids.has(m.key));
   await storeRows(fresh);merge(fresh);render();byId('lexResult').textContent='Добавлено записей: '+fresh.length;
  }catch{byId('lexResult').textContent='Не удалось загрузить копию диалогов Лекса.'}
@@ -237,7 +238,7 @@ function context(){
   lastActions=key;const row=q('.lexActions');row.replaceChildren();
   for(const a of actions)el(row,'button','',a).onclick=()=>send(a);
  }
- q('.lexActions').hidden=busy||historyOpen||welcome;
+ q('.lexActions').hidden=busy||historyOpen||welcome||full;
  q('form').hidden=historyOpen;
  q('.new').disabled=busy;q('.history').disabled=busy;
  layout();
@@ -284,17 +285,10 @@ function render(){
  if(warning)el(thread,'p','',warning);
  if(welcome){
   const box=el(thread,'div','lexWelcome','');
-  box.innerHTML='<div class="mascot">'+cat+'<i></i></div>';
-  el(box,'h2','','Привет, '+(data.userName||'Сергей')+'!');
-  el(box,'p','','Чем займёмся сегодня?');
-  const grid=el(box,'div','modes','');
-  for(const [label,prefix,path] of [['Разобрать правило','Объясни правило: ','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'],['Проверить текст','Проверь мой текст: ','M4 3h16v18H4z M8 8h8M8 12h6M8 16h4'],['Начать диалог','Давай поговорим по-английски на тему ','M4 18Q0 14 3 8C7 1 21 3 21 12Q21 20 9 19L4 22Z M8 12h.2M12 12h.2M16 12h.2']]){
-   const b=el(grid,'button','',label);b.insertAdjacentHTML('afterbegin',icon(path));
-   b.onclick=()=>{choose(uuid());input.value=prefix;input.focus()};
-  }
-  const recent=[...chats].filter(([,rows])=>rows.length).sort((a,b)=>(b[1].at(-1).time||0)-(a[1].at(-1).time||0)).slice(0,3);
-  if(recent.length)el(box,'h3','','Последние чаты');
-  for(const [id,rows] of recent)el(box,'button','recent',rows[0].user).onclick=()=>choose(id);
+  box.innerHTML='<img class="esArt" alt="" src="./art/pen.webp">';
+  el(box,'h2','','Hello, I’m Lex! Your personal teacher!');
+  el(box,'p','','What shall we work on today?');
+  if(errors.has(current))el(box,'div','lexError',errors.get(current));
   thread.scrollTop=0;return;
  }
  if(!messages().length)el(thread,'div','reply','Привет! Я Лекс. Что разберём вместе?');
@@ -330,7 +324,13 @@ function typing(){
 async function send(raw){
  const s=raw.trim();if(busy||!s)return;
  if(!navigator.onLine){errors.set(current,'Для ответа Лекса нужен интернет.');render();return}
- if(welcome)choose(uuid());
+ const limit=Number(data.prefs?.limit)||0;
+ const day=localDay();
+ if(limit&&(data.lexUsage?.[day]||0)>=limit){errors.set(current,'Достигнут дневной лимит. Изменить его можно в настройках профиля.');render();return}
+ if(welcome){
+  const y=q('form').getBoundingClientRect().top;choose(uuid());
+  if(!data.prefs?.still&&!matchMedia('(prefers-reduced-motion: reduce)').matches)q('form').animate([{transform:'translateY('+(y-q('form').getBoundingClientRect().top)+'px)'},{transform:'translateY(0)'}],{duration:320,easing:'ease-out'})
+ }
  busy=true;errors.delete(current);const {topic,detail}=snapshot||screen();
  const history=messages().slice(-4).map(m=>({topic:m.topic,question:m.user,answer:[m.text,...(m.rows||[]).map(row=>row.join('')),m.tail].filter(Boolean).join(' ').slice(0,1100)}));
  const m={key:uuid(),time:Date.now(),dialog:current,user:s,text:'',topic,ai:true};
@@ -338,7 +338,7 @@ async function send(raw){
  const wait=typing(),output=el(thread,'div','reply lexAnswer','');
  thread.scrollTop=thread.scrollHeight;
  let displayed=0,raf=0,complete=false;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reduced=data.prefs?.still||matchMedia('(prefers-reduced-motion: reduce)').matches;
  function flush(){
   raf=0;
   if(!output.isConnected)return;
@@ -353,7 +353,7 @@ async function send(raw){
   if(displayed<m.text.length)raf=requestAnimationFrame(flush);
   else if(complete)output.textContent=m.text;
  }
- const result=await ask({question:s,lesson:(topic+'\n'+detail).slice(0,3400),history,stream:true},part=>{
+ const result=await ask({question:s,lesson:(['Стиль: '+(data.prefs?.tone||'Дружеский'),'Объяснения: '+(data.prefs?.detail||'Краткие'),topic].filter(Boolean).join(' · ')+'\n'+detail).slice(0,3400),history,stream:true},part=>{
   m.text+=part;if(!raf)raf=requestAnimationFrame(flush);
  });
  complete=true;
@@ -361,6 +361,7 @@ async function send(raw){
   messages().pop();if(!messages().length)chats.delete(current);
   input.value=s;errors.set(current,result.error||'Не удалось получить ответ.');
  }else{
+  const usage=data.lexUsage??={};usage[day]=(usage[day]||0)+1;persist();
   if(result.error)m.text+='\n\n[Ответ прервался]';
   if(!raf)flush();
   try{await storeRows([m])}catch{warning='Не удалось сохранить ответ. Сохрани диалоги через профиль.';el(thread,'div','lexError',warning)}
@@ -377,13 +378,17 @@ function layout(){
  if(panel.hidden||closing)return;
  const phone=mobile(),modal=phone||full;
  const w=vv?.width||innerWidth,h=vv?.height||innerHeight;
- const width=modal?w:Math.round(Math.min(w*.46,Math.max(334,w*.36)));
+ const rail=full&&!phone?document.querySelector('main').getBoundingClientRect().left:0;
+ const width=modal?w-rail:Math.round(Math.min(w*.46,Math.max(334,w*.36)));
  const height=phone&&!full&&h>520?Math.round(h*.67):h;
  document.body.classList.toggle('lexDock',!modal);
  document.body.classList.toggle('lexModal',modal);
  document.body.style.setProperty('--lexWidth',width+'px');
- app.inert=modal;
- panel.setAttribute('aria-modal',String(modal));
+ app.inert=phone;
+ document.querySelector('main').inert=full&&!phone;
+ document.body.classList.toggle('lexPage',full&&!phone);
+ input.placeholder=full?'Написать Лексу…':'Задать вопрос…';
+ panel.setAttribute('aria-modal',String(phone));
  q('.shade').hidden=!phone||full;
  Object.assign(panel.style,{width:width+'px',height:height+'px',top:((vv?.offsetTop||0)+h-height)+'px',left:((vv?.offsetLeft||0)+w-width)+'px'});
 }
@@ -398,7 +403,7 @@ let closing=null;
 function closePanel(){
  if(panel.hidden||closing)return;
  input.blur();q('.shade').hidden=true;
- if(document.body.classList.contains('lexDock')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&panel.animate){
+ if(document.body.classList.contains('lexDock')&&!data.prefs?.still&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&panel.animate){
   const from=getComputedStyle(panel).transform;
   panel.classList.remove('appear');
   panel.classList.add('leaving');
@@ -409,8 +414,8 @@ function closePanel(){
   };
  }else panel.hidden=true;
  document.body.classList.remove('lexDock','lexModal');
- app.inert=false;trigger.setAttribute('aria-expanded','false');
- snapshot=null;trigger.focus({preventScroll:true});
+ app.inert=false;document.querySelector('main').inert=false;document.body.classList.remove('lexPage');trigger.setAttribute('aria-expanded','false');
+ snapshot=null;if(!full)trigger.focus({preventScroll:true});
 }
 function openPanel(landing){
  if(closing){
@@ -423,16 +428,26 @@ function openPanel(landing){
  maximize(landing);
  if(!busy)render();else context();
  panel.classList.add('appear');
- q('.hide').focus({preventScroll:true});
+ (landing?q('.history'):q('.hide')).focus({preventScroll:true});
 }
-trigger.oncontextmenu=e=>e.preventDefault();
+q('.history').insertAdjacentHTML('beforeend','<span>История</span>');
+ window.lexUI={
+ open(){openPanel(true)},
+ history(){openPanel(true);if(!busy){historyOpen=true;render()}},
+ errors(text){if(busy)return;openPanel(true);input.value=text;input.focus()},
+ async backup(){await ready;if(busy)throw Error('Дождись ответа Лекса.');return allRows()},
+ async restore(rows){await ready;if(busy||!Array.isArray(rows)||!rows.every(validMessage))throw Error('Проверь файл диалогов.');const ids=new Set(allRows().map(r=>r.key));const fresh=rows.filter(m=>!ids.has(m.key));if(fresh.length){await storeRows(fresh);merge(fresh)}}
+ };
+ document.querySelector('.sidebar').addEventListener('click',e=>{if(full&&!panel.hidden&&e.target.closest('[data-page],[data-goto]'))closePanel()},true);
+ new ResizeObserver(()=>{if(full&&!panel.hidden)layout()}).observe(document.querySelector('main'));
+ trigger.oncontextmenu=e=>e.preventDefault();
 trigger.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return;
  longPress=false;
  pressTimer=setTimeout(()=>{longPress=true;openPanel(true)},550);
 };
 for(const ev of ['pointerup','pointercancel','pointerleave'])trigger.addEventListener(ev,()=>clearTimeout(pressTimer));
-trigger.onclick=e=>{if(!longPress||!e.detail)openPanel(e.shiftKey);longPress=false};
+trigger.onclick=e=>{if(!longPress||!e.detail)openPanel(e.shiftKey||(!mobile()&&activePage==="home"&&panel.hidden));longPress=false};
 panel.onanimationend=e=>{if(e.target===panel)panel.classList.remove('appear')};
 zoom.onclick=()=>maximize(!full);
 q('.hide').onclick=q('.shade').onclick=closePanel;

@@ -138,6 +138,15 @@ function evaluateSet(session,prefix,summaryId){
   result.hidden=false;
   result.textContent='Результат: '+right+' из '+session.questions.length+(answered<session.questions.length?' · Не отвечено: '+(session.questions.length-answered):'');
   // Updating the same attempt must not keep adding duplicate results.
+  const day=localDay()
+  const history=data.scoresByDate??={}
+  if(session.day&&history[session.day]){
+    history[session.day].total-=session.counted||0
+    history[session.day].right-=session.right||0
+  }
+  session.day=day
+  const score=history[day]??={right:0,total:0}
+  score.total+=answered;score.right+=right
   data.quiz.total=Math.max(0,data.quiz.total+answered-(session.counted||0));
   data.quiz.right=Math.max(0,data.quiz.right+right-(session.right||0));
   data.skills24??={}

@@ -139,11 +139,16 @@ $('page-vocab').addEventListener('click',e=>{
   const word=queue[pos++]
   word.interval=k==='again'?0:Math.min(30,(word.interval||.5)*2)
   word.due=Date.now()+(word.interval?word.interval*86400000:600000)
-  word.seen=(word.seen||0)+1;back=false;saved();return cards()
+  ;((data.repeats??={})[localDay()]??={})[word.en]=true;word.seen=(word.seen||0)+1;back=false;saved();return cards()
  }
  }
  draw()
 })
 window.openVocabulary=i=>{if(i!=null)switchTab(i);else if(tab===3&&pos>=queue.length)begin(dueWords());else draw()}
+window.planWords=count=>{
+ const seen=data.repeats?.[localDay()]||{}
+ const words=[...dueWords(),...data.words]
+ begin([...new Set(words)].filter(w=>!Object.hasOwn(seen,w.en)).slice(0,Math.max(0,count-Object.keys(seen).length)))
+}
 window.refreshVocabulary=()=>switchTab(0)
 })()
