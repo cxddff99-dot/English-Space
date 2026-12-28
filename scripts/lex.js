@@ -21,11 +21,74 @@ const read=k=>{try{return JSON.parse(localStorage.getItem('lex29.'+k))}catch{ret
 const save=(k,v)=>{try{localStorage.setItem('lex29.'+k,JSON.stringify(v))}catch{q('small').textContent='В памяти вкладки'}};
 const cache=new Map();
 let id=-1,u,chat,full=false;
+const byId=id=>document.getElementById(id);
+const urlBox=byId('lexUrl'),passBox=byId('lexPass'),status=byId('lexStatus'),connect=byId('lexConnect');
+let link=null,busy=false,workerCode='';
+try{link=JSON.parse(sessionStorage.getItem('lex29.connection'))}catch{}
+urlBox.value=link?.url||read('url')||'';
+function mode(){
+ q('small').textContent=link?'PlusVibe':'Офлайн';
+ status.textContent=link?'Подключено к Worker. Первый вопрос проверит работу PlusVibe.':'Офлайн. Запросы к ИИ отключены.';
+}
+mode();
+byId('lexCopy').disabled=true;
+fetch('./worker.txt').then(r=>r.text()).then(code=>{
+ if(!code.includes('APP_ORIGIN'))throw Error();
+ workerCode=code.replace('APP_ORIGIN',location.origin);
+ byId('lexCopy').disabled=false;
+}).catch(()=>{byId('lexCopy').textContent='Код не загружен. Обнови страницу.'});
+byId('lexCopy').onclick=async e=>{
+ try{await navigator.clipboard.writeText(workerCode);e.target.textContent='Код скопирован'}
+ catch{const box=byId('lexSource');box.hidden=false;box.value=workerCode;box.select()}
+};
+async function request(config,body){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body.check?12000:75000);
+ try{
+  const res=await fetch(config.url+'/lex',{method:'POST',redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:ctrl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+config.pass},body:JSON.stringify(body)});
+  const result=await res.json();
+  if(!res.ok||!result.text)return {error:result.text||'Проверь настройки Worker.'};
+  return result;
+ }catch{return {error:'Нет связи с Worker. Проверь адрес, интернет и публикацию кода. Перед повтором вопроса проверь списания.'}}
+ finally{clearTimeout(timer)}
+}
+function switchMode(config){
+ delete chat.error;link=config;passBox.value='';
+ try{if(link)sessionStorage.setItem('lex29.connection',JSON.stringify(link));else sessionStorage.removeItem('lex29.connection')}catch{}
+ mode();render();
+}
+byId('lexOff').onclick=()=>switchMode(null);
+connect.onclick=async()=>{
+ const url=urlBox.value.trim().replace(/\/$/,''),pass=passBox.value.trim();
+ if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/i.test(url))return status.textContent='Вставь полный адрес своего Worker на workers.dev без пути.';
+ if(!/^[-_a-zA-Z0-9]{20,100}$/.test(pass)||pass.startsWith('sk-'))return status.textContent='Введи отдельный пароль Лекса из 20–100 латинских букв и цифр. Не используй API-ключ.';
+ connect.disabled=byId('lexOff').disabled=true;
+ status.textContent='Проверяю Worker…';
+ const result=await request({url,pass},{check:true});
+ connect.disabled=byId('lexOff').disabled=false;
+ if(result.text!=='Лекс подключён')return status.textContent=result.error||'Проверь код Worker.';
+ save('url',url);switchMode({url,pass});
+};
+async function onlineSend(s){
+ if(busy)return;
+ const target=chat,key=id;
+ const history=target.messages.filter(m=>m.ai).slice(-4).map(m=>({question:m.user,answer:m.text.slice(0,1100)}));
+ const lesson=u?('Unit '+u.n+' · '+u.topic+' '+u.title+'\n'+u.rule).slice(0,2000):'Общий вопрос';
+ busy=true;input.value='';delete target.draft;target.waiting=s;render();
+ const result=await request(link,{question:s,lesson,history});
+ busy=false;delete target.waiting;
+ if(result.error){target.error=result.error;target.draft=s;if(chat===target)input.value=s}
+ else{
+  target.messages.push({user:s,text:result.text,ai:true});target.messages=target.messages.slice(-12);
+  save(key,{messages:target.messages,index:target.index,pending:target.pending});
+ }
+ render();
+}
+
 function context(){
  const active=course.classList.contains('active')&&!lesson.hidden;
  const next=active?Number(lesson.dataset.unit)||0:0;
  if(next!==id){
-  if(chat)chat.draft=input.value;
+  if(chat&&!chat.waiting)chat.draft=input.value;
   id=next;u=courseUnits.find(x=>x.n===id);
   if(!cache.has(id))cache.set(id,read(id)||{messages:[],index:0});
   chat=cache.get(id);input.value=chat.draft||'';
@@ -39,7 +102,8 @@ function el(parent,tag,cls,text){
 }
 function render(){
  thread.replaceChildren();
- if(!chat.messages.length)el(thread,'div','reply',u?
+ if(link&&!chat.messages.length&&!chat.waiting)el(thread,'div','reply','Привет! Я Лекс. Задай вопрос по английскому. Сообщения отправляются через PlusVibe и расходуют баланс.');
+ if(!link&&!chat.messages.length)el(thread,'div','reply',u?
  'Привет! Я Лекс. Могу напомнить правило, показать пример или дать задание по этому юниту. Пока отвечаю по материалам курса без ИИ.':
  'Привет! Я Лекс. Открой юнит в разделе «Курс», и мы разберём его вместе. В офлайн-режиме я использую материалы урока.');
  for(const m of chat.messages){
@@ -53,8 +117,11 @@ function render(){
   }
   if(m.tail)el(thread,'div','reply',m.tail);
  }
+ if(chat.waiting){el(thread,'div','mine',chat.waiting);el(thread,'div','reply','Лекс думает…')}
+ if(chat.error)el(thread,'div','reply',chat.error);
+ input.disabled=q('.send').disabled=busy;
  const tools=q('.lexActions');tools.replaceChildren();
- const actions=!u?['Открыть курс']:chat.pending?['Показать ответ','Ещё пример','Правило']:['Ещё пример','Объясни проще','Задание'];
+ const actions=busy?[]:link?(u?['Ещё пример','Объясни проще','Задание']:[]):!u?['Открыть курс']:chat.pending?['Показать ответ','Ещё пример','Правило']:['Ещё пример','Объясни проще','Задание'];
  for(const label of actions)el(tools,'button','',label).onclick=()=>label==='Открыть курс'?(close(),document.querySelector('[data-page="course"]').click()):send(label);
  thread.scrollTop=thread.scrollHeight;
 }
@@ -91,6 +158,9 @@ function answer(s){
 }
 function send(s){
  s=s.trim();if(!s)return;
+ if(busy)return;
+ delete chat.error;
+ if(link)return onlineSend(s);
  chat.messages.push({user:s,...answer(s)});chat.messages=chat.messages.slice(-12);
  input.value='';delete chat.draft;save(id,chat);render();
 }

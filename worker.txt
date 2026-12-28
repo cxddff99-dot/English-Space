@@ -1,0 +1,28 @@
+const SITE = "APP_ORIGIN";
+export default {
+ async fetch(req, env) {
+  if(req.headers.get("Origin")!==SITE) return new Response("English Space — Лекс",{status:403});
+  const headers={"Access-Control-Allow-Origin":SITE,"Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin"};
+  const reply=(status,text)=>Response.json({text},{status,headers});
+  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
+  if(req.method!=="POST"||new URL(req.url).pathname!=="/lex")return reply(404,"Проверь адрес Worker.");
+  if(!env.PLUSVIBE_API_KEY?.startsWith("sk-pv-")||!/^[-_a-zA-Z0-9]{20,100}$/.test(env.LEX_PASSWORD||"")||env.LEX_PASSWORD.startsWith("sk-"))return reply(503,"Проверь оба секрета Worker и их формат.");
+  if(req.headers.get("Authorization")!=="Bearer "+env.LEX_PASSWORD)return reply(401,"Неверный пароль Лекса.");
+  if(+req.headers.get("Content-Length")>32000)return reply(413,"Слишком длинный запрос.");
+  const data=await req.json().catch(()=>null);
+  if(data?.check===true)return reply(200,"Лекс подключён");
+  if(!data||typeof data.question!=="string"||!data.question.trim()||data.question.length>420)return reply(400,"Проверь вопрос.");
+  const messages=[{role:"system",content:"Ты Лекс, кот-преподаватель английского для уровня A0–A2. Отвечай только по изучению английского, по-русски, коротко и дружелюбно, без Markdown. Дай английский пример с переводом. Объясняй ошибки и отвечай на уточнения. Фрагмент урока для справки: "+String(data.lesson||"").slice(0,2000)}];
+  if(Array.isArray(data.history))for(const m of data.history.slice(-4)){
+   if(typeof m?.question==="string"&&typeof m.answer==="string")messages.push({role:"user",content:m.question.slice(0,420)},{role:"assistant",content:m.answer.slice(0,1100)});
+  }
+  messages.push({role:"user",content:data.question});
+  try{
+   const r=await fetch("https://plusvibeapi.ru/v1/chat/completions",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+env.PLUSVIBE_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-6.2-sol:slate",messages,reasoning_effort:"low",stream:false,max_tokens:1200})});
+   if(!r.ok)return reply(502,"PlusVibe ("+r.status+"). "+({401:"Проверь ключ.",403:"Проверь доступ к модели.",402:"Проверь баланс.",429:"Попробуй позже."}[r.status]||"Проверь доступность модели."));
+   const text=(await r.json()).choices?.[0]?.message?.content;
+   if(typeof text==="string"&&text.trim())return reply(200,text.trim().slice(0,6000));
+  }catch{}
+  return reply(502,"Нет ответа PlusVibe. Проверь статистику запросов перед повтором.");
+ }
+};

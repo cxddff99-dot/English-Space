@@ -36,3 +36,7 @@ body.dark #lex .head img{background:white;border-radius:50%}
 @media(max-width:600px){#lex .fab{width:60px;height:60px}#lex .fab img{width:49px}#lex .head img{width:40px}#lex .head{gap:2px}#lex .grip{display:none}}
 @media(max-height:500px){#lex .head{padding:5px 9px}#lex .head img{width:34px}#lex .lexActions{padding:3px 12px}#lex form{margin:2px 12px 8px}#lex .title b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#lex .appear{animation:none}}
+#lexSetup label,#lexSetup input,#lexSetup textarea{display:block;width:100%;margin:12px 0;font-size:16px}
+#lexSetup summary{cursor:pointer;color:var(--green)}
+#lexSetup textarea{height:150px}
+#lex .send:disabled{opacity:.5}
