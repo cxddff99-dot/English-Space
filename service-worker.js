@@ -1,12 +1,13 @@
-const CACHE_NAME = 'english-space-v23';
+const CACHE_NAME = 'english-space-v29';
 const APP_SHELL = [
+  "./scripts/lex.js","./styles/lex.css","./avatars/lex.svg",
   './', './index.html','./data/vocabulary/lexicon.js','./scripts/lookup.js','./styles/lookup.css','./scripts/vocab.js','./styles/vocab.css','./scripts/practice.js','./styles/practice.css','./styles/course.css','./styles/phone.css','./scripts/phone.js', './manifest.webmanifest',
   './art/paper.png','./art/study.png','./styles/app-shell.css','./scripts/app-shell.js','./data/practice-blocks.js','./data/route.js','./scripts/route.js','./scripts/studio.js','./styles/main.css', './scripts/app.js', './scripts/assessment.js', './data/lessons/units.js',
   './avatars/cat-01.png', './avatars/cat-02.png', './avatars/cat-03.png', './avatars/cat-04.png', './avatars/cat-05.png', './avatars/cat-06.png',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL.map(url=>new Request(url,{cache:'reload'})))));
   self.skipWaiting();
 });
 self.addEventListener('activate', event => {
