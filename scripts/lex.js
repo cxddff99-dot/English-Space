@@ -7,43 +7,106 @@ const cat='<img alt="" draggable="false" src="./avatars/lex.svg">';
 root.innerHTML=`
 <button class="fab" aria-label="Спросить Лекса" aria-controls="lexPanel" aria-expanded="false">${cat}</button>
 <div class="panel" id="lexPanel" role="dialog" aria-label="Лекс" hidden>
-<div class="head">${cat}<div class="title"><b>Лекс</b><small>Офлайн</small><div class="topic"></div></div>
+<div class="head">${cat}<div class="title"><b>Лекс</b><small></small><div class="topic"></div></div>
+<button class="history" aria-label="История диалогов" title="История диалогов">${icon('M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2')}</button>
+<button class="new" aria-label="Новый диалог" title="Новый диалог">${icon('M5 12h14M12 5v14')}</button>
 <button class="zoom" aria-label="Развернуть"></button>
 <button class="hide" aria-label="Свернуть">${icon('M5 12h14')}</button></div>
 <div class="thread" role="log" tabindex="0" aria-label="Переписка"></div>
 <div class="verify" hidden></div><div class="lexActions"></div>
-<div class="lexModes"><span class="privacy">Вопрос, тема и до 4 пар реплик передаются через Cloudflare в PlusVibe.</span><button class="toggleAI"></button></div><form><input maxlength="420" autocomplete="off" placeholder="Задать вопрос…" aria-label="Вопрос Лексу"><button class="send" aria-label="Отправить">${icon('M12 20V4m-7 7 7-7 7 7')}</button></form>
+<form><input maxlength="420" autocomplete="off" placeholder="Задать вопрос…" aria-label="Вопрос Лексу"><button class="send" aria-label="Отправить">${icon('M12 20V4m-7 7 7-7 7 7')}</button></form>
 <div class="grip" title="Изменить размер">${icon('M6 17 17 6m-5 12 6-6')}</div></div>`;
 document.body.append(root);
 const q=s=>root.querySelector(s),fab=q('.fab'),panel=q('.panel'),thread=q('.thread'),input=q('input'),zoom=q('.zoom');
 const lesson=document.getElementById('unitLesson'),course=document.getElementById('page-course');
 const read=k=>{try{return JSON.parse(localStorage.getItem('lex29.'+k))}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('lex29.'+k,JSON.stringify(v))}catch{q('small').textContent='В памяти вкладки'}};
-const cache=new Map();
-let id=-1,u,chat,full=false;
+const byId=id=>document.getElementById(id);
+let full=false,u=null,busy=false,sitekey='',current=read('active293')||'general',historyOpen=false;
+const chats=new Map(),drafts=new Map(),errors=new Map();
+const uuid=()=>crypto.randomUUID();
+const titleOf=n=>n?'Unit '+n+' · '+(courseUnits[n-1]?.topic||'Курс'):'Общий чат';
+const messages=()=>chats.get(current)||[];
+function append(m){
+ if(!chats.has(m.dialog))chats.set(m.dialog,[]);
+ chats.get(m.dialog).push(m);
+}
+const oldKeys=['general',...courseUnits.map(x=>'unit'+x.n)];
+for(const key of oldKeys){
+ const n=key==='general'?0:+key.slice(4),old=read(n);
+ if(Array.isArray(old?.messages))old.messages.forEach((m,i)=>append({...m,dialog:key,key:'old-'+n+'-'+i,topic:titleOf(n)}));
+}
+if(!read('active293')&&!chats.has('general')&&chats.size)current=chats.keys().next().value;
+const db=new Promise((resolve,reject)=>{
+ const r=indexedDB.open('EnglishSpaceLex293',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('messages',{keyPath:'key'});
+ r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result);
+});
+async function storeRows(rows){
+ const conn=await db;
+ return new Promise((ok,fail)=>{
+  const tx=conn.transaction('messages','readwrite');
+  tx.oncomplete=ok;tx.onabort=fail;
+  for(const row of rows)tx.objectStore('messages').put(row);
+ });
+}
+function allRows(){return [...chats.values()].flat()}
+function merge(rows){
+ const keys=new Set(allRows().map(r=>r.key));
+ for(const m of rows)if(!keys.has(m.key)){append(m);keys.add(m.key)}
+ for(const group of chats.values())group.sort((a,b)=>(a.time||0)-(b.time||0));
+}
+let warning='';
+const ready=db.then(conn=>new Promise((resolve,reject)=>{
+ const r=conn.transaction('messages').objectStore('messages').getAll();
+ r.onsuccess=()=>{merge(r.result);resolve()};r.onerror=reject;
+})).catch(()=>{warning='История доступна только в этой вкладке. Сохрани копию в профиле.'});
+byId('lexExport').onclick=async()=>{
+ await ready;
+ if(busy){byId('lexResult').textContent='Дождись ответа Лекса и сохрани копию ещё раз.';return}
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'Lex293',rows:allRows()})],{type:'application/json'}));
+ a.download='English-Space-Lex.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+byId('lexImport').onclick=()=>byId('lexFile').click();
+byId('lexFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(busy){byId('lexResult').textContent='Дождись ответа Лекса.';e.target.value='';return}
+ try{
+  await ready;
+  const {format,rows}=JSON.parse(await file.text());
+  if(format!=='Lex293'||!Array.isArray(rows)||!rows.every(m=>m&&['key','dialog','topic','user','text'].every(k=>typeof m[k]==='string')&&(!m.rows||Array.isArray(m.rows)&&m.rows.every(x=>Array.isArray(x)&&x.every(v=>typeof v==='string'||v==null)))))throw Error();
+  const ids=new Set(allRows().map(m=>m.key)),fresh=rows.filter(m=>!ids.has(m.key));
+  await storeRows(fresh);merge(fresh);render();byId('lexResult').textContent='Добавлено записей: '+fresh.length;
+ }catch{byId('lexResult').textContent='Не удалось загрузить копию диалогов Лекса.'}
+ e.target.value='';
+};
 const endpoint='https://english-space-lex.cxddff99.workers.dev/lex';
 try{sessionStorage.removeItem('lex29.connection')}catch{}
-let link=navigator.onLine, busy=false, manualOffline=false,sitekey='';
-function mode(){
- link=navigator.onLine&&!manualOffline;
- q('small').textContent=link?'ИИ · PlusVibe':'Офлайн';
- q('.toggleAI').textContent=link?'Офлайн':'Включить ИИ';
- q('.toggleAI').disabled=busy||!navigator.onLine;
- q('.privacy').hidden=!link;
-}
-q('.toggleAI').onclick=()=>{
- manualOffline=!manualOffline;delete chat.error;mode();render()
-};
-for(const name of ['online','offline'])window.addEventListener(name,()=>{mode();render()});
-mode();
-async function request(body){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body.check?12000:75000);
+async function request(body,receive){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body.check?12000:110000);
  try{
   const res=await fetch(endpoint,{method:'POST',redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(res.ok&&res.body&&res.headers.get('content-type')?.includes('ndjson')){
+   const reader=res.body.getReader(),decoder=new TextDecoder();let rest='';
+   while(true){
+    const part=await reader.read();if(part.done)break;
+    const lines=(rest+decoder.decode(part.value,{stream:true})).split('\n');rest=lines.pop();
+    for(const line of lines){
+     if(!line.trim())continue;
+     const event=JSON.parse(line);
+     if(event.error)return {error:event.error};
+     if(event.delta)receive(event.delta);
+     if(event.done)return {done:true};
+    }
+   }
+   return {error:'Ответ прервался.'};
+  }
   const result=await res.json();
-  if(!res.ok||!result.text)return {error:result.text||'Чат временно недоступен.'};
+  if(!res.ok)return {error:'Лекс временно недоступен. Попробуй позже ('+res.status+').'};
+  if(!body.check&&result.text)receive(result.text);
   return result;
- }catch{return {error:'Нет ответа от сервера. Проверь интернет или выбери «Офлайн».'}}
+ }catch{return {error:'Связь прервалась. Проверь интернет.'}}
  finally{clearTimeout(timer)}
 }
 function loadTurnstile(){
@@ -68,7 +131,7 @@ async function verify(){
    timeout=setTimeout(reject,45000);
    widget=window.turnstile.render(box,{
     sitekey,action:'lex_chat',theme:document.body.classList.contains('dark')?'dark':'light',
-    size:'flexible',retry:'never',callback:resolve,
+    retry:'never',callback:resolve,
     'error-callback':()=>{reject();return true},'expired-callback':()=>reject(),'timeout-callback':()=>reject()
    });
   });
@@ -78,7 +141,7 @@ async function verify(){
   box.replaceChildren();box.hidden=true;
  }
 }
-async function ask(body){
+async function ask(body,receive){
  if(!sitekey){
   const init=await request({check:true});
   if(!init.sitekey)return {error:init.error||'Подключение Лекса обновляется. Попробуй позже.'};
@@ -86,110 +149,188 @@ async function ask(body){
  }
  try{
   const token=await verify();
-  const result=await request({...body,token});
+  const result=await request({...body,token},receive);
   if(result.error)sitekey='';
   return result;
  }catch{
   sitekey='';
-  return {error:'Cloudflare не смог проверить подключение. Проверь блокировщики в Safari или выбери офлайн-режим.'};
+  return {error:'Не удалось проверить подключение. Проверь блокировщики в Safari.'};
  }
 }
-async function onlineSend(s){
- if(busy)return;
- const target=chat,key=id;
- const history=target.messages.filter(m=>m.ai).slice(-4).map(m=>({question:m.user,answer:m.text.slice(0,1100)}));
- const lesson=u?('Unit '+u.n+' · '+u.topic+' '+u.title+'\n'+u.rule).slice(0,2000):'Общий вопрос';
- busy=true;input.value='';delete target.draft;target.waiting=s;render();
- const result=await ask({question:s,lesson,history});
- busy=false;delete target.waiting;
- if(result.error){target.error=result.error;target.draft=s;if(chat===target)input.value=s}
- else{
-  target.messages.push({user:s,text:result.text,ai:true});target.messages=target.messages.slice(-12);
-  save(key,{messages:target.messages,index:target.index,pending:target.pending});
- }
- render();
+let selected=null,frame=0,lastActions='';
+const shown=e=>!!e&&!!e.getClientRects().length;
+const text=e=>e?.innerText?.trim()||'';
+function relevant(box){
+ if(!shown(box))return null;
+ const r=box.getBoundingClientRect();
+ return r.top<innerHeight&&r.bottom>0;
 }
-
+function screen(){
+ const page=document.querySelector('.section.active')?.id;
+ const progress='Пройденные юниты: '+(data.units.join(', ')||'пока нет')+'. Верно '+data.quiz.right+' из '+data.quiz.total+'.';
+ let topic='Главная',detail=progress+' Следующая тема: '+text(byId('resumeTitle')),actions=['Что изучать сегодня?','Что повторить?','Давай поговорим'];
+ u=null;
+ if(page==='page-course'||page==='page-practice'){
+  const study=page==='page-course',area=byId(study?'unitExercises':'bulkPractice');
+  topic=study?'Курс':'Практика';
+  if(study&&!lesson.hidden)u=courseUnits[Number(lesson.dataset.unit)-1];
+  if(u){
+   topic=titleOf(u.n);detail=u.title+' '+u.rule;actions=['Объясни проще','Приведи примеры','Проверь мои знания'];
+  }
+  if(!study){
+   actions=['Что повторить?','Дай задание','Составь план'];
+   if(shown(byId('report'))){
+    topic='Результаты практики';detail=text(byId('report')).slice(0,2000);
+    actions=['Разбери ошибки','Что повторить?','Дай похожее задание'];
+   }else if(shown(byId('studio'))){
+    const story=document.querySelector('#studio .story');
+    topic='Практика · '+(text(document.querySelector('#studio h2'))||'Текст');
+    detail=text(story).slice(0,1800)+'\nМой ответ: '+(byId('composition')?.value||'').slice(0,900);
+    actions=['Объясни текст','Разбери грамматику','Проверь мой ответ'];
+   }else if(shown(byId('picker'))){
+    detail+=' Выбранные темы: '+[...document.querySelectorAll('#picker input:checked')].map(e=>text(e.closest('label'))).join(', ').slice(0,650);
+   }
+  }
+  if(shown(area)){
+   const activeExam=!study&&byId('session26').dataset.exam==='true';
+   const task=selected&&area.contains(selected)&&shown(selected)?selected:[...area.querySelectorAll('.assessment-question')].find(relevant);
+   if(activeExam){
+    topic='Экзамен';detail='Идёт экзамен. Не подсказывай ответы до завершения.';actions=['Как распределить время?','Как проверить себя?'];
+   }else if(task){
+    const n=Number(task.dataset.sourceUnit)||u?.n;
+    const num=Number(task.id.match(/\d+/)?.[0])+1;
+    topic='№ '+num+' · '+(n?titleOf(n):topic);
+    const answers=[...task.querySelectorAll('input')].map(e=>e.type==='radio'?(e.checked?text(e.parentElement):''):e.value).filter(Boolean);
+    detail='Задание: '+text(task).slice(0,1450)+'\nОтвет ученика: '+(answers.join(' / ')||'пока нет')+'\nПравило: '+(courseUnits[n-1]?.rule||'');
+    actions=['Дай подсказку','Объясни ошибку','Напомни правило'];
+   }
+  }
+ }else if(page==='page-vocab'){
+  const word=text(document.querySelector('.vopen .vrow b, .vflip b'));
+  topic=word?'Словарь · '+word:'Словарь';
+  detail=word?'Текущее слово: '+word:'Слово не выбрано. Для повторения: '+data.words.slice(-6).map(w=>w.en).join(', ');
+  actions=word?['Примеры употребления','Синонимы','Как запомнить?']:['Проверь слова','Как запоминать?','Дай новые слова'];
+ }else if(page==='page-progress'){topic='Профиль';actions=['Мой прогресс','Что повторить?','План на неделю']}
+ return {topic,detail,actions};
+}
+function el(p,tag,cls,s){const e=document.createElement(tag);e.className=cls;e.textContent=s;p.append(e);return e}
 function context(){
- const active=course.classList.contains('active')&&!lesson.hidden;
- const next=active?Number(lesson.dataset.unit)||0:0;
- if(next!==id){
-  if(chat&&!chat.waiting)chat.draft=input.value;
-  id=next;u=courseUnits.find(x=>x.n===id);
-  if(!cache.has(id))cache.set(id,read(id)||{messages:[],index:0});
-  chat=cache.get(id);input.value=chat.draft||'';
-  q('.topic').textContent=u?'Unit '+id+' · '+u.topic:'English Space';
-  render();
+ const {topic,actions}=screen();
+ q('.topic').textContent=topic;q('.topic').title=topic;
+ const key=actions.join('|');
+ if(key!==lastActions){
+  lastActions=key;const row=q('.lexActions');row.replaceChildren();
+  for(const a of actions)el(row,'button','',a).onclick=()=>send(a);
  }
+ q('.lexActions').hidden=busy||historyOpen;
+ q('form').hidden=historyOpen;
+ q('.new').disabled=busy;q('.history').disabled=busy;
  layout();
 }
-function el(parent,tag,cls,text){
- const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node;
+function update(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;context()})}
+function focusTask(e){
+ const task=e.target.closest?.('.assessment-question');
+ if(task)selected=task;
+ else if(e.target.closest?.('#jumps button'))selected=byId('bq'+e.target.closest('button').dataset.jump+'-question');
+ else if(e.target.closest?.('#navigation,#showTheory,#showExercises,[data-open-unit]'))selected=null;
+ update();
 }
+for(const type of ['focusin','pointerdown','change','click'])document.addEventListener(type,focusTask,true);
+document.addEventListener('scroll',e=>{
+ if(e.target!==thread&&!selected&&!panel.hidden)update();
+},true);
+function choose(key){
+ drafts.set(current,input.value);current=key;save('active293',key);
+ input.value=drafts.get(current)||'';historyOpen=false;render();
+}
+q('.new').onclick=()=>choose(uuid());
+q('.history').onclick=()=>{historyOpen=!historyOpen;render()};
 function render(){
- mode();
- thread.replaceChildren();
- if(link&&!chat.messages.length&&!chat.waiting)el(thread,'div','reply','Привет! Я Лекс. Задай вопрос по английскому или попроси меня разобрать пример из урока.');
- if(!link&&!chat.messages.length)el(thread,'div','reply',u?
- 'Привет! Я Лекс. Могу напомнить правило, показать пример или дать задание по этому юниту. Пока отвечаю по материалам курса без ИИ.':
- 'Привет! Я Лекс. Открой юнит в разделе «Курс», и мы разберём его вместе. В офлайн-режиме я использую материалы урока.');
- for(const m of chat.messages){
-  if(m.user)el(thread,'div','mine',m.user);
+ context();thread.replaceChildren();
+ q('.history').setAttribute('aria-pressed',String(historyOpen));
+ if(historyOpen){
+  el(thread,'h3','','История диалогов');
+  const groups=[...chats].sort((a,b)=>(b[1].at(-1).time||0)-(a[1].at(-1).time||0));
+  if(!groups.length)el(thread,'p','','Здесь появятся твои беседы.');
+  for(const [key,rows] of groups){
+   const b=el(thread,'button','lexEntry','');
+   const name=key==='general'?'Общий чат':/^unit\d+$/.test(key)?titleOf(+key.slice(4)):rows[0].user;
+   el(b,'b','',name);el(b,'span','',rows.at(-1).user);
+   if(key===current)b.setAttribute('aria-current','true');
+   b.onclick=()=>choose(key);
+  }
+  thread.scrollTop=0;return;
+ }
+ if(warning)el(thread,'p','',warning);
+ if(!messages().length)el(thread,'div','reply','Привет! Я Лекс. Что разберём вместе?');
+ let topic='';
+ for(const m of messages()){
+  if(topic!==m.topic)el(thread,'div','lexDivider',topic=m.topic);
+  el(thread,'div','mine',m.user);
   if(m.text)el(thread,'div','reply',m.text);
   if(m.rows){
-   const block=el(thread,'div','sample','');
-   for(const [pre,key,post,ru] of m.rows){
-    const line=el(block,'b','',pre);el(line,'strong','',key);line.append(post);block.append(ru||'');
+   const sample=el(thread,'div','sample','');
+   for(const [a,b,c,d] of m.rows){
+    const line=el(sample,'b','',a);el(line,'strong','',b);line.append(c);sample.append(d||'');
    }
   }
   if(m.tail)el(thread,'div','reply',m.tail);
  }
- if(chat.waiting){el(thread,'div','mine',chat.waiting);el(thread,'div','reply','Лекс думает…')}
- if(chat.error)el(thread,'div','reply',chat.error);
- input.disabled=q('.send').disabled=busy;
- const tools=q('.lexActions');tools.replaceChildren();
- const actions=busy?[]:link?(u?['Ещё пример','Объясни проще','Задание']:[]):!u?['Открыть курс']:chat.pending?['Показать ответ','Ещё пример','Правило']:['Ещё пример','Объясни проще','Задание'];
- for(const label of actions)el(tools,'button','',label).onclick=()=>label==='Открыть курс'?(close(),document.querySelector('[data-page="course"]').click()):send(label);
+ if(errors.has(current))el(thread,'div','lexError',errors.get(current));
  thread.scrollTop=thread.scrollHeight;
 }
-const row=a=>[a.pre,a.correct,a.post,a.ru];
-const norm=s=>s.trim().toLowerCase().replace(/’/g,"'").replace(/[.!?]+$/,'');
-function answer(s){
- if(!u)return {text:'Выбери юнит в разделе «Курс». Тогда я смогу показать его правило и примеры.'};
- const t=norm(s),items=u.items;
- if(t==='показать ответ'&&chat.pending){
-  const a=chat.pending;delete chat.pending;return {text:a.why,rows:[row(a)]};
- }
- if(/пример|example/.test(t)){
-  const a=items[chat.index++%items.length];delete chat.pending;
-  return {text:a.why,rows:[row(a)]};
- }
- if(/задани|упражнен|провер[ьи]|тест/.test(t)){
-  const a=chat.pending=items[chat.index++%items.length];
-  return {text:'Заполни пропуск. Напиши только пропущенную часть.',rows:[[a.pre,'___',a.post,a.ru]]};
- }
- if(id===1&&(/\bare\b.*\bis\b|\bis\b.*\bare\b|neighbours/.test(t)||t==='объясни проще')){
-  chat.pending={pre:'My friends ',correct:'are',post:' here.',ru:'Мои друзья здесь.',why:'Friends — несколько друзей, поэтому используем are.'};
-  return {text:'Один сосед — my neighbour, поэтому is. Несколько соседей — my neighbours, поэтому are.',rows:[['My neighbour ','is',' friendly.','Мой сосед дружелюбный.'],['My neighbours ','are',' friendly.','Мои соседи дружелюбные.']],tail:'Попробуй сам: My friends ___ here.'};
- }
- if(chat.pending&&!/правил|почему|объясни|проще/.test(t)){
-  const a=chat.pending;delete chat.pending;
-  const ok=[a.correct,a.pre+a.correct+a.post].some(v=>norm(v)===t);
-  return {text:ok?'Правильно!':'Вариант из урока. '+a.why,rows:[row(a)]};
- }
- if(/проще|правил|почему|объясни|теори|не понимаю|как |разбер/.test(t)){
-  const a=items[chat.index%items.length];
-  return t.includes('проще')?{text:a.why||u.rule,rows:[row(a)]}:{text:u.rule,rows:[row(a)]};
- }
- return {text:'Пока я отвечаю по готовым материалам. Выбери подсказку ниже или напиши «Правило».'};
+function typing(){
+ const wait=el(thread,'div','lexThink','');
+ wait.setAttribute('aria-label','Лекс думает');
+ wait.innerHTML=`<svg class="lexFace" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path fill="#06070a" d="M47 95Q-8 95 11 43Q24 -1 30 9L46 37Q64 -3 68 9Q73 17 84 54Q94 95 47 95"/>
+<g class="lexEyes" fill="white"><ellipse cx="29" cy="61" rx="11" ry="12"/><ellipse cx="64" cy="61" rx="11" ry="12"/></g><g fill="white"><path d="M43 75Q46 73 50 75L47 79Z"/></g>
+<g class="lexPupils"><circle cx="34" cy="56" r="6"/><circle cx="69" cy="56" r="6"/>
+</g><path class="lexFrames" stroke="#1556ff" stroke-width="4" fill="none" d="M14 46h29v24h-4v5H18v-5h-4zM51 46h29v24h-4v5H55v-5h-4zM43 55h8M8 53h6m66 0h6"/>
+<path stroke="#1556ff" stroke-width="3.3" stroke-linecap="round" fill="none" d="M82 11l-6 5 6 5m7-13-5 16m8-13 6 5-6 5"/>
+</svg>
+<i></i><i></i><i></i>`;
+ return wait;
 }
-function send(s){
- s=s.trim();if(!s)return;
- if(busy)return;
- delete chat.error;
- if(link)return onlineSend(s);
- chat.messages.push({user:s,...answer(s)});chat.messages=chat.messages.slice(-12);
- input.value='';delete chat.draft;save(id,chat);render();
+async function send(raw){
+ const s=raw.trim();if(busy||!s)return;
+ if(!navigator.onLine){errors.set(current,'Для ответа Лекса нужен интернет.');render();return}
+ busy=true;errors.delete(current);const {topic,detail}=screen();
+ const history=messages().slice(-4).map(m=>({topic:m.topic,question:m.user,answer:[m.text,...(m.rows||[]).map(row=>row.join('')),m.tail].filter(Boolean).join(' ').slice(0,1100)}));
+ const m={key:uuid(),time:Date.now(),dialog:current,user:s,text:'',topic,ai:true};
+ append(m);input.value='';input.disabled=q('.send').disabled=true;render();
+ const wait=typing(),output=el(thread,'div','reply lexAnswer','');
+ thread.scrollTop=thread.scrollHeight;
+ let displayed=0,raf=0,complete=false;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function flush(){
+  raf=0;
+  if(!output.isConnected)return;
+  const follow=thread.scrollHeight-thread.scrollTop-thread.clientHeight<70;
+  const step=Math.max(2,Math.ceil((m.text.length-displayed)/15));
+  let end=reduced||panel.hidden?m.text.length:Math.min(m.text.length,displayed+step);
+  if(end<m.text.length&&/[\uD800-\uDBFF]/.test(m.text[end-1]))end++;
+  if(end>displayed){
+   wait.remove();el(output,'span','lexChunk',m.text.slice(displayed,end));displayed=end;
+   if(follow)thread.scrollTop=thread.scrollHeight;
+  }
+  if(displayed<m.text.length)raf=requestAnimationFrame(flush);
+  else if(complete)output.textContent=m.text;
+ }
+ const result=await ask({question:s,lesson:(topic+'\n'+detail).slice(0,3400),history,stream:true},part=>{
+  m.text+=part;if(!raf)raf=requestAnimationFrame(flush);
+ });
+ complete=true;
+ if(!m.text){
+  messages().pop();if(!messages().length)chats.delete(current);
+  input.value=s;errors.set(current,result.error||'Не удалось получить ответ.');
+ }else{
+  if(result.error)m.text+='\n\n[Ответ прервался]';
+  if(!raf)flush();
+  try{await storeRows([m])}catch{warning='Не удалось сохранить ответ. Сохрани диалоги через профиль.';el(thread,'div','lexError',warning)}
+ }
+ busy=false;input.disabled=q('.send').disabled=false;
+ if(!m.text)render();else context();
 }
 q('form').onsubmit=e=>{e.preventDefault();send(input.value)};
 const vv=window.visualViewport;
@@ -200,9 +341,9 @@ function layout(){
  const {x,y,w,h}=view(),small=w<=600;
  const side=document.getElementById('blockSide').getBoundingClientRect();
  const anchor=u&&side.width>250&&side.right<w-280?side.right:w-12;
- const bottom=h-(document.body.classList.contains('phone')?102:30);
+ const nav=byId('navigation').getBoundingClientRect();const bottom=(nav.width>nav.height&&nav.top>h*0.5)?Math.min(h-15,nav.top-y-15):h-30;
  const size=small?60:78;
- const fx=clamp(prefs.fx??anchor-size-14,10,w-size-10),fy=clamp(prefs.fy??bottom-size,10,h-size-10);
+ const fx=clamp(prefs.fx??anchor-size-14,10,w-size-10),fy=clamp(prefs.fy??bottom-size,10,bottom-size);
  Object.assign(fab.style,{left:x+fx+'px',top:y+fy+'px'});
  const W=full||small?w-16:Math.min(w-16,prefs.w||440),H=full?h-16:Math.min(h-24,prefs.h||610);
  const left=full?8:clamp(prefs.x??fx+size+14-W,8,w-W-8);
@@ -251,10 +392,11 @@ for(const handle of [fab,q('.head'),q('.grip')]){
  };
  handle.onlostpointercapture=()=>{if(drag&&moved)save('layout',prefs);drag=null};
 }
-const observer=new MutationObserver(context);
+const observer=new MutationObserver(update);
+observer.observe(document.querySelector("main"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","data-unit","class"]});
 observer.observe(course,{attributes:true,attributeFilter:['class']});
 observer.observe(lesson,{attributes:true,attributeFilter:['hidden','data-unit']});
 new ResizeObserver(layout).observe(document.getElementById('blockSide'));
 window.addEventListener('resize',layout);vv?.addEventListener('resize',layout);vv?.addEventListener('scroll',layout);
-context();
+fab.disabled=true;ready.then(()=>{render();fab.disabled=false});
 })();
