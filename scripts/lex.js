@@ -374,7 +374,7 @@ const mobile=()=>document.documentElement.classList.contains('phone');
 const app=document.querySelector('.app');
 let snapshot=null,welcome=false,pressTimer,longPress=false,dragStart;
 function layout(){
- if(panel.hidden)return;
+ if(panel.hidden||closing)return;
  const phone=mobile(),modal=phone||full;
  const w=vv?.width||innerWidth,h=vv?.height||innerHeight;
  const width=modal?w:Math.round(Math.min(w*.46,Math.max(334,w*.36)));
@@ -394,13 +394,28 @@ function maximize(on){
  if(!on&&welcome){welcome=false;render()}
  layout();
 }
+let closing=null;
 function closePanel(){
- input.blur();panel.hidden=true;q('.shade').hidden=true;
+ if(panel.hidden||closing)return;
+ input.blur();q('.shade').hidden=true;
+ if(document.body.classList.contains('lexDock')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&panel.animate){
+  const from=getComputedStyle(panel).transform;
+  panel.classList.remove('appear');
+  panel.classList.add('leaving');
+  const exit=closing=panel.animate([{transform:from},{transform:'translateX(100%)'}],{duration:340,easing:'cubic-bezier(.44,0,.2,1)',fill:'forwards'});
+  exit.onfinish=()=>{
+   if(closing!==exit)return;
+   panel.hidden=true;panel.classList.remove('leaving');closing=null;exit.cancel();
+  };
+ }else panel.hidden=true;
  document.body.classList.remove('lexDock','lexModal');
  app.inert=false;trigger.setAttribute('aria-expanded','false');
  snapshot=null;trigger.focus({preventScroll:true});
 }
 function openPanel(landing){
+ if(closing){
+  closing.cancel();closing=null;panel.hidden=true;panel.classList.remove('leaving');
+ }
  if(!panel.hidden&&!landing){closePanel();return}
  snapshot=screen();
  historyOpen=false;welcome=landing&&!busy;
