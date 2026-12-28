@@ -83,7 +83,6 @@ body.dark #lex .lexFace{background:white;border-radius:50%}
 .lexDock .app{margin-right:var(--lexWidth);grid-template-columns:74px minmax(0,1fr)}
 .lexDock .sidebar{padding:24px 8px}
 .lexDock :is(.nav-label,#sideName,.nav-icon){display:none}
-.lexDock #navigation button{justify-content:center;padding:0}
 .lexDock #navigation svg.phone-symbol{display:block;width:24px;height:24px}
 .lexDock #navDot{right:1px;width:6px;height:6px}
 .lexDock #courseSplit,.lexDock .grid{grid-template-columns:minmax(0,1fr)}
@@ -123,7 +122,6 @@ html:not(.phone) #lex .head:before{display:none}
 @media(max-height:520px){#lex .lexActions{display:none}}
 @media(prefers-reduced-motion:reduce){#lex .panel{animation:none;transition:none}}
 html:not(.phone) body.lexDock .app:has(.section.active){grid-template-columns:74px minmax(0,1fr)}
-html:not(.phone) body.lexDock .app:has(.section.active) #navigation button{padding:0}
 @media(max-width:1100px){
  .lexDock #pHome{grid-template-columns:minmax(0,1fr);height:auto}
  .lexDock #courseTop{flex-wrap:wrap}
@@ -132,12 +130,13 @@ html:not(.phone) body.lexDock .app:has(.section.active) #navigation button{paddi
 }
 @media(max-height:650px){html:not(.phone) .sidebar{overflow-y:auto;gap:12px;padding-block:12px}html:not(.phone) #navigation button{height:46px}}
 
-/* Collapse both words around the centre before the rail moves. */
+/* The wordmark and rail share a single timeline in both directions. */
 html:not(.phone) .sidebar .logo{display:flex;justify-content:center;min-width:0;flex:none}
 .sidebar .brandName{position:relative;display:flex;align-items:baseline;white-space:nowrap;line-height:inherit}
-.brandName .brandTail{flex:none;max-width:3em;overflow:hidden;white-space:nowrap}
+.brandName .brandTail{flex:none;display:grid;grid-template-columns:minmax(0,1fr);white-space:nowrap}
+.brandTail i{min-width:0;overflow:hidden;font-style:normal}
 .brandName span{position:absolute;left:100%;top:0}
-.lexDock .brandTail{max-width:0;opacity:0}
+.lexDock .brandTail{grid-template-columns:minmax(0,0fr);opacity:0}
 @media(min-width:561px){
  html:not(.phone) body:not(.lexDock) .app{margin-right:0}
  html:not(.phone) .sidebar{min-width:0}
@@ -145,12 +144,11 @@ html:not(.phone) .sidebar .logo{display:flex;justify-content:center;min-width:0;
  html:not(.phone) #navigation .nav-label{overflow:hidden}
 }
 @media(min-width:561px) and (prefers-reduced-motion:no-preference){
- html:not(.phone) body{--railEase:cubic-bezier(.44,0,.2,1);--railWait:0ms;--wordWait:230ms}
- html:not(.phone) body.lexDock{--railWait:230ms;--wordWait:0ms}
- html:not(.phone) .app{transition:grid-template-columns 290ms var(--railEase) var(--railWait),margin-right 340ms var(--railEase)}
- html:not(.phone) .sidebar{transition:padding 290ms var(--railEase) var(--railWait)}
- html:not(.phone) .brandName .brandTail{transition:max-width 290ms var(--railEase) var(--wordWait),opacity 225ms ease var(--wordWait)}
- html:not(.phone) #lex .panel.appear:not(.expanded){animation:lexSlide 340ms var(--railEase)}
+ html:not(.phone) body{--railMotion:340ms cubic-bezier(.44,0,.2,1)}
+ html:not(.phone) .app{transition:grid-template-columns var(--railMotion),margin-right var(--railMotion)}
+ html:not(.phone) .sidebar,html:not(.phone) #navigation button{transition:padding var(--railMotion)}
+ html:not(.phone) .brandName .brandTail{transition:grid-template-columns var(--railMotion),opacity var(--railMotion)}
+ html:not(.phone) #lex .panel.appear:not(.expanded){animation:lexSlide var(--railMotion)}
 }
 @media(max-width:560px){
  html:not(.phone) .sidebar .logo:before{content:none}
@@ -160,14 +158,11 @@ html:not(.phone) .sidebar .logo{display:flex;justify-content:center;min-width:0;
 #lex .panel.leaving{pointer-events:none;transition:none}
 @media(min-width:561px){
  html:not(.phone) body.lexDock .app:has(:is(#page-course,#page-practice).active){grid-template-columns:74px minmax(0,1fr)}
- html:not(.phone) body.lexDock .app:has(:is(#page-course,#page-practice).active) #navigation button{padding:0}
-}
-@media(min-width:561px){
- html:not(.phone) body.lexDock .sidebar #navigation button,
- html:not(.phone) body.lexDock .app:has(:is(#page-course,#page-practice).active) #navigation button{justify-content:flex-start;padding:0 0 0 17px}
+ /* Align all icons in the 74px rail, including views with compact tablet rules. */
+ html:not(.phone) body.lexDock .app .sidebar #navigation button,
+ html:not(.phone) body.lexDock .app:has(:is(#page-course,#page-practice).active) #navigation button{
+  justify-content:flex-start;padding:0 0 0 calc(37px - 8px - 12px)
+ }
  html:not(.phone) .sidebar #navigation button svg{flex:none}
  html:not(.phone) .sidebar #navigation button{overflow:hidden}
-}
-@media(min-width:561px) and (prefers-reduced-motion:no-preference){
- html:not(.phone) #navigation button{transition:padding 290ms var(--railEase) var(--railWait)}
 }
