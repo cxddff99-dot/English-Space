@@ -5,19 +5,28 @@ root.id='lex';
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
 const cat='<img alt="" draggable="false" src="./avatars/lex.svg">';
 root.innerHTML=`
-<button class="fab" aria-label="Спросить Лекса" aria-controls="lexPanel" aria-expanded="false">${cat}</button>
+<div class="shade" hidden></div>
 <div class="panel" id="lexPanel" role="dialog" aria-label="Лекс" hidden>
 <div class="head">${cat}<div class="title"><b>Лекс</b><small></small><div class="topic"></div></div>
 <button class="history" aria-label="История диалогов" title="История диалогов">${icon('M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2')}</button>
 <button class="new" aria-label="Новый диалог" title="Новый диалог">${icon('M5 12h14M12 5v14')}</button>
 <button class="zoom" aria-label="Развернуть"></button>
-<button class="hide" aria-label="Свернуть">${icon('M5 12h14')}</button></div>
+<button class="hide" aria-label="Закрыть">${icon('M6 6l12 12M6 18 18 6')}</button></div>
 <div class="thread" role="log" tabindex="0" aria-label="Переписка"></div>
 <div class="verify" hidden></div><div class="lexActions"></div>
 <form><input maxlength="420" autocomplete="off" placeholder="Задать вопрос…" aria-label="Вопрос Лексу"><button class="send" aria-label="Отправить">${icon('M12 20V4m-7 7 7-7 7 7')}</button></form>
-<div class="grip" title="Изменить размер">${icon('M6 17 17 6m-5 12 6-6')}</div></div>`;
+</div>`;
+const nav=document.getElementById('navigation');
+const trigger=document.createElement('button');
+trigger.id='lexNav';
+trigger.setAttribute('aria-controls','lexPanel');
+trigger.setAttribute('aria-expanded','false');
+trigger.setAttribute('aria-label','Лекс');
+trigger.title='Лекс · удерживай для полного экрана';
+trigger.innerHTML=icon('M3 14Q3 10 5 4L10 8H14L19 4Q22 12 21 15C21 23 3 23 3 14Z M9 13v1m6-1v1')+'<span class="nav-label">Лекс</span>';
+nav.querySelector('[data-page=progress]').before(trigger);
 document.body.append(root);
-const q=s=>root.querySelector(s),fab=q('.fab'),panel=q('.panel'),thread=q('.thread'),input=q('input'),zoom=q('.zoom');
+const q=s=>root.querySelector(s),panel=q('.panel'),thread=q('.thread'),input=q('input'),zoom=q('.zoom');
 const lesson=document.getElementById('unitLesson'),course=document.getElementById('page-course');
 const read=k=>{try{return JSON.parse(localStorage.getItem('lex29.'+k))}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('lex29.'+k,JSON.stringify(v))}catch{q('small').textContent='В памяти вкладки'}};
@@ -163,7 +172,8 @@ const text=e=>e?.innerText?.trim()||'';
 function relevant(box){
  if(!shown(box))return null;
  const r=box.getBoundingClientRect();
- return r.top<innerHeight&&r.bottom>0;
+ const clip=lesson.contains(box)?lesson.getBoundingClientRect():null;
+ return r.top<Math.min(innerHeight-(mobile()?80:0),clip?.bottom??Infinity)&&r.bottom>Math.max(0,clip?.top??0);
 }
 function screen(){
  const page=document.querySelector('.section.active')?.id;
@@ -173,9 +183,14 @@ function screen(){
  if(page==='page-course'||page==='page-practice'){
   const study=page==='page-course',area=byId(study?'unitExercises':'bulkPractice');
   topic=study?'Курс':'Практика';
-  if(study&&!lesson.hidden)u=courseUnits[Number(lesson.dataset.unit)-1];
+  if(study&&shown(lesson))u=courseUnits[Number(lesson.dataset.unit)-1];
   if(u){
    topic=titleOf(u.n);detail=u.title+' '+u.rule;actions=['Объясни проще','Приведи примеры','Проверь мои знания'];
+  }
+  if(u&&shown(byId('unitTheory'))){
+   const parts=[...lesson.querySelectorAll('.theory-block>p,.theory-block>h3,.theory-table tr,.mistake,.example,.guide p')].filter(relevant);
+   const visible=parts.map(text).join('\n').slice(0,1900);
+   detail='Видимый фрагмент теории: '+visible+'\nТема: '+detail;
   }
   if(!study){
    actions=['Что повторить?','Дай задание','Составь план'];
@@ -185,7 +200,7 @@ function screen(){
    }else if(shown(byId('studio'))){
     const story=document.querySelector('#studio .story');
     topic='Практика · '+(text(document.querySelector('#studio h2'))||'Текст');
-    detail=text(story).slice(0,1800)+'\nМой ответ: '+(byId('composition')?.value||'').slice(0,900);
+    detail=text(story).slice(0,1500)+'\n'+text(document.querySelector('#work h3'))+' '+text(byId('answers')).slice(0,450)+'\nМой ответ: '+(byId('composition')?.value||byId('answers')?.dataset.choice||'пока нет').slice(0,1000);
     actions=['Объясни текст','Разбери грамматику','Проверь мой ответ'];
    }else if(shown(byId('picker'))){
     detail+=' Выбранные темы: '+[...document.querySelectorAll('#picker input:checked')].map(e=>text(e.closest('label'))).join(', ').slice(0,650);
@@ -193,60 +208,65 @@ function screen(){
   }
   if(shown(area)){
    const activeExam=!study&&byId('session26').dataset.exam==='true';
-   const task=selected&&area.contains(selected)&&shown(selected)?selected:[...area.querySelectorAll('.assessment-question')].find(relevant);
+   const task=selected&&area.contains(selected)&&relevant(selected)?selected:[...area.querySelectorAll('.assessment-question')].filter(relevant).sort((a,b)=>Math.abs(a.getBoundingClientRect().top-innerHeight*.28)-Math.abs(b.getBoundingClientRect().top-innerHeight*.28))[0];
    if(activeExam){
     topic='Экзамен';detail='Идёт экзамен. Не подсказывай ответы до завершения.';actions=['Как распределить время?','Как проверить себя?'];
    }else if(task){
     const n=Number(task.dataset.sourceUnit)||u?.n;
     const num=Number(task.id.match(/\d+/)?.[0])+1;
-    topic='№ '+num+' · '+(n?titleOf(n):topic);
-    const answers=[...task.querySelectorAll('input')].map(e=>e.type==='radio'?(e.checked?text(e.parentElement):''):e.value).filter(Boolean);
-    detail='Задание: '+text(task).slice(0,1450)+'\nОтвет ученика: '+(answers.join(' / ')||'пока нет')+'\nПравило: '+(courseUnits[n-1]?.rule||'');
+    topic=(study?'':'Практика · ')+'№ '+num+' · '+(n?titleOf(n):topic);
+    const answers=[...task.querySelectorAll('input')].map(e=>e.type==='radio'?(e.checked?text(e.parentElement):''):(e.value||'[пусто]')).filter(Boolean);
+    detail='Сначала помоги с правилом, без готового ответа, если его прямо не попросили. '+(study?'':text(byId('trainingHead')?.querySelector('h2')))+' Задание: '+text(task).slice(0,1450)+'\nОтвет ученика: '+(answers.join(' / ')||'пока нет')+'\nПравило: '+(courseUnits[n-1]?.rule||'');
     actions=['Дай подсказку','Объясни ошибку','Напомни правило'];
    }
   }
  }else if(page==='page-vocab'){
   const word=text(document.querySelector('.vopen .vrow b, .vflip b'));
   topic=word?'Словарь · '+word:'Словарь';
-  detail=word?'Текущее слово: '+word:'Слово не выбрано. Для повторения: '+data.words.slice(-6).map(w=>w.en).join(', ');
+  detail=word?'Текущее слово: '+word+' — '+(data.words.find(w=>w.en===word)?.ru||''):'Слово не выбрано. Для повторения: '+data.words.slice(-6).map(w=>w.en).join(', ');
   actions=word?['Примеры употребления','Синонимы','Как запомнить?']:['Проверь слова','Как запоминать?','Дай новые слова'];
  }else if(page==='page-progress'){topic='Профиль';actions=['Мой прогресс','Что повторить?','План на неделю']}
  return {topic,detail,actions};
 }
 function el(p,tag,cls,s){const e=document.createElement(tag);e.className=cls;e.textContent=s;p.append(e);return e}
 function context(){
- const {topic,actions}=screen();
+ const {topic,actions}=snapshot||screen();
  q('.topic').textContent=topic;q('.topic').title=topic;
  const key=actions.join('|');
  if(key!==lastActions){
   lastActions=key;const row=q('.lexActions');row.replaceChildren();
   for(const a of actions)el(row,'button','',a).onclick=()=>send(a);
  }
- q('.lexActions').hidden=busy||historyOpen;
+ q('.lexActions').hidden=busy||historyOpen||welcome;
  q('form').hidden=historyOpen;
  q('.new').disabled=busy;q('.history').disabled=busy;
  layout();
 }
-function update(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;context()})}
+function update(){
+ if(panel.hidden||full||mobile()||frame)return;
+ frame=requestAnimationFrame(()=>{frame=0;if(!panel.hidden&&!full&&!mobile()){snapshot=screen();context()}});
+}
 function focusTask(e){
+ if(root.contains(e.target)||trigger.contains(e.target))return;
  const task=e.target.closest?.('.assessment-question');
  if(task)selected=task;
  else if(e.target.closest?.('#jumps button'))selected=byId('bq'+e.target.closest('button').dataset.jump+'-question');
- else if(e.target.closest?.('#navigation,#showTheory,#showExercises,[data-open-unit]'))selected=null;
- update();
+ else if(e.target.closest?.('#navigation,#showTheory,#showExercises,[data-route-unit]'))selected=null;
+ if(!panel.hidden&&e.target.closest?.('#navigation,.identity,[data-goto]'))closePanel();
+ else update();
 }
-for(const type of ['focusin','pointerdown','change','click'])document.addEventListener(type,focusTask,true);
-document.addEventListener('scroll',e=>{
- if(e.target!==thread&&!selected&&!panel.hidden)update();
-},true);
+for(const type of ['focusin','pointerdown','input','change','click'])document.addEventListener(type,focusTask,true);
+document.addEventListener('scroll',e=>{if(!root.contains(e.target))update()},true);
 function choose(key){
+ welcome=false;
  drafts.set(current,input.value);current=key;save('active293',key);
  input.value=drafts.get(current)||'';historyOpen=false;render();
 }
-q('.new').onclick=()=>choose(uuid());
+q('.new').onclick=()=>{welcome=full;historyOpen=false;if(!full)choose(uuid());else render()};
 q('.history').onclick=()=>{historyOpen=!historyOpen;render()};
 function render(){
  context();thread.replaceChildren();
+ panel.classList.toggle('start',welcome&&!historyOpen);
  q('.history').setAttribute('aria-pressed',String(historyOpen));
  if(historyOpen){
   el(thread,'h3','','История диалогов');
@@ -262,6 +282,21 @@ function render(){
   thread.scrollTop=0;return;
  }
  if(warning)el(thread,'p','',warning);
+ if(welcome){
+  const box=el(thread,'div','lexWelcome','');
+  box.innerHTML='<div class="mascot">'+cat+'<i></i></div>';
+  el(box,'h2','','Привет, '+(data.userName||'Сергей')+'!');
+  el(box,'p','','Чем займёмся сегодня?');
+  const grid=el(box,'div','modes','');
+  for(const [label,prefix,path] of [['Разобрать правило','Объясни правило: ','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'],['Проверить текст','Проверь мой текст: ','M4 3h16v18H4z M8 8h8M8 12h6M8 16h4'],['Начать диалог','Давай поговорим по-английски на тему ','M4 18Q0 14 3 8C7 1 21 3 21 12Q21 20 9 19L4 22Z M8 12h.2M12 12h.2M16 12h.2']]){
+   const b=el(grid,'button','',label);b.insertAdjacentHTML('afterbegin',icon(path));
+   b.onclick=()=>{choose(uuid());input.value=prefix;input.focus()};
+  }
+  const recent=[...chats].filter(([,rows])=>rows.length).sort((a,b)=>(b[1].at(-1).time||0)-(a[1].at(-1).time||0)).slice(0,3);
+  if(recent.length)el(box,'h3','','Последние чаты');
+  for(const [id,rows] of recent)el(box,'button','recent',rows[0].user).onclick=()=>choose(id);
+  thread.scrollTop=0;return;
+ }
  if(!messages().length)el(thread,'div','reply','Привет! Я Лекс. Что разберём вместе?');
  let topic='';
  for(const m of messages()){
@@ -295,7 +330,8 @@ function typing(){
 async function send(raw){
  const s=raw.trim();if(busy||!s)return;
  if(!navigator.onLine){errors.set(current,'Для ответа Лекса нужен интернет.');render();return}
- busy=true;errors.delete(current);const {topic,detail}=screen();
+ if(welcome)choose(uuid());
+ busy=true;errors.delete(current);const {topic,detail}=snapshot||screen();
  const history=messages().slice(-4).map(m=>({topic:m.topic,question:m.user,answer:[m.text,...(m.rows||[]).map(row=>row.join('')),m.tail].filter(Boolean).join(' ').slice(0,1100)}));
  const m={key:uuid(),time:Date.now(),dialog:current,user:s,text:'',topic,ai:true};
  append(m);input.value='';input.disabled=q('.send').disabled=true;render();
@@ -334,69 +370,75 @@ async function send(raw){
 }
 q('form').onsubmit=e=>{e.preventDefault();send(input.value)};
 const vv=window.visualViewport;
-const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
-let prefs=read('layout')||{},drag=null,moved=false;
-function view(){return {x:vv?.offsetLeft||0,y:vv?.offsetTop||0,w:vv?.width||innerWidth,h:vv?.height||innerHeight}}
+const mobile=()=>document.documentElement.classList.contains('phone');
+const app=document.querySelector('.app');
+let snapshot=null,welcome=false,pressTimer,longPress=false,dragStart;
 function layout(){
- const {x,y,w,h}=view(),small=w<=600;
- const side=document.getElementById('blockSide').getBoundingClientRect();
- const anchor=u&&side.width>250&&side.right<w-280?side.right:w-12;
- const nav=byId('navigation').getBoundingClientRect();const bottom=(nav.width>nav.height&&nav.top>h*0.5)?Math.min(h-15,nav.top-y-15):h-30;
- const size=small?60:78;
- const fx=clamp(prefs.fx??anchor-size-14,10,w-size-10),fy=clamp(prefs.fy??bottom-size,10,bottom-size);
- Object.assign(fab.style,{left:x+fx+'px',top:y+fy+'px'});
- const W=full||small?w-16:Math.min(w-16,prefs.w||440),H=full?h-16:Math.min(h-24,prefs.h||610);
- const left=full?8:clamp(prefs.x??fx+size+14-W,8,w-W-8);
- const top=full?8:clamp(prefs.y??fy+size-H,8,h-H-8);
- Object.assign(panel.style,{left:x+left+'px',top:y+top+'px',width:W+'px',height:H+'px'});
- q('.grip').hidden=full;
+ if(panel.hidden)return;
+ const phone=mobile(),modal=phone||full;
+ const w=vv?.width||innerWidth,h=vv?.height||innerHeight;
+ const width=modal?w:Math.round(Math.min(w*.46,Math.max(334,w*.36)));
+ const height=phone&&!full&&h>520?Math.round(h*.67):h;
+ document.body.classList.toggle('lexDock',!modal);
+ document.body.classList.toggle('lexModal',modal);
+ document.body.style.setProperty('--lexWidth',width+'px');
+ app.inert=modal;
+ panel.setAttribute('aria-modal',String(modal));
+ q('.shade').hidden=!phone||full;
+ Object.assign(panel.style,{width:width+'px',height:height+'px',top:((vv?.offsetTop||0)+h-height)+'px',left:((vv?.offsetLeft||0)+w-width)+'px'});
 }
 function maximize(on){
- full=on;zoom.setAttribute('aria-label',on?'Восстановить размер':'Развернуть');
- zoom.innerHTML=icon(on?'M13 4v7h7m-9 9v-7H4m9-2 7-7M4 20l7-7':'M13 4h7v7M4 13v7h7M20 4l-7 7m-2 2-7 7');layout();
+ full=on;panel.classList.toggle('expanded',full);
+ zoom.setAttribute('aria-label',on?'Вернуться к панели':'Развернуть');
+ zoom.innerHTML=icon(on?'M13 4v7h7m-9 9v-7H4m9-2 7-7M4 20l7-7':'M13 4h7v7M4 13v7h7M20 4l-7 7m-2 2-7 7');
+ if(!on&&welcome){welcome=false;render()}
+ layout();
 }
-function close(){
- input.blur();panel.hidden=true;fab.hidden=false;fab.setAttribute('aria-expanded','false');layout();fab.focus({preventScroll:true});
+function closePanel(){
+ input.blur();panel.hidden=true;q('.shade').hidden=true;
+ document.body.classList.remove('lexDock','lexModal');
+ app.inert=false;trigger.setAttribute('aria-expanded','false');
+ snapshot=null;trigger.focus({preventScroll:true});
 }
-fab.onclick=e=>{
- if(moved&&e.detail)return;
- context();fab.hidden=true;panel.hidden=false;fab.setAttribute('aria-expanded','true');
- maximize(false);panel.classList.add('appear');thread.scrollTop=thread.scrollHeight;
+function openPanel(landing){
+ if(!panel.hidden&&!landing){closePanel();return}
+ snapshot=screen();
+ historyOpen=false;welcome=landing&&!busy;
+ panel.hidden=false;trigger.setAttribute('aria-expanded','true');
+ maximize(landing);
+ if(!busy)render();else context();
+ panel.classList.add('appear');
  q('.hide').focus({preventScroll:true});
-};
-panel.onanimationend=()=>panel.classList.remove('appear');
-zoom.onclick=()=>maximize(!full);q('.hide').onclick=close;
-root.onkeydown=e=>{if(e.key==='Escape'&&!panel.hidden)close()};
-for(const handle of [fab,q('.head'),q('.grip')]){
- handle.onpointerdown=e=>{
-  if(e.button!==0||!e.isPrimary||(handle!==fab&&(full||e.target.closest('button'))))return;
-  moved=false;const target=handle===fab?fab:panel;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,l:target.offsetLeft,t:target.offsetTop,w:target.offsetWidth,h:target.offsetHeight};
-  handle.setPointerCapture(e.pointerId);
- };
- handle.onpointermove=e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!moved&&Math.hypot(dx,dy)<5)return;
-  moved=true;const {x,y,w,h}=view(),l=drag.l-x,t=drag.t-y;
-  if(handle===fab){
-   prefs.fx=clamp(l+dx,10,w-drag.w-10);prefs.fy=clamp(t+dy,10,h-drag.h-10);
-   delete prefs.x;delete prefs.y;
-  }else if(handle===q('.head')){
-   prefs.x=clamp(l+dx,8,w-drag.w-8);prefs.y=clamp(t+dy,8,h-drag.h-8);
-  }else{
-   prefs.w=clamp(drag.w+dx,325,w-16);prefs.h=clamp(drag.h+dy,330,h-24);
-   prefs.x=Math.min(l,w-prefs.w-8);prefs.y=Math.min(t,h-prefs.h-8);
-  }
-  layout();
- };
- handle.onlostpointercapture=()=>{if(drag&&moved)save('layout',prefs);drag=null};
 }
+trigger.oncontextmenu=e=>e.preventDefault();
+trigger.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ longPress=false;
+ pressTimer=setTimeout(()=>{longPress=true;openPanel(true)},550);
+};
+for(const ev of ['pointerup','pointercancel','pointerleave'])trigger.addEventListener(ev,()=>clearTimeout(pressTimer));
+trigger.onclick=e=>{if(!longPress||!e.detail)openPanel(e.shiftKey);longPress=false};
+panel.onanimationend=e=>{if(e.target===panel)panel.classList.remove('appear')};
+zoom.onclick=()=>maximize(!full);
+q('.hide').onclick=q('.shade').onclick=closePanel;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)closePanel()});
+const head=q('.head');
+head.onpointerdown=e=>{
+ if(!mobile()||e.target.closest('button'))return;
+ dragStart=e.clientY;head.setPointerCapture(e.pointerId);
+};
+head.onpointerup=e=>{
+ if(dragStart==null)return;
+ const dy=e.clientY-dragStart;dragStart=null;
+ if(dy>45)closePanel();else if(dy< -45)maximize(true);
+};
+head.onpointercancel=()=>{dragStart=null};
+new MutationObserver(layout).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 const observer=new MutationObserver(update);
 observer.observe(document.querySelector("main"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","data-unit","class"]});
 observer.observe(course,{attributes:true,attributeFilter:['class']});
 observer.observe(lesson,{attributes:true,attributeFilter:['hidden','data-unit']});
 new ResizeObserver(layout).observe(document.getElementById('blockSide'));
 window.addEventListener('resize',layout);vv?.addEventListener('resize',layout);vv?.addEventListener('scroll',layout);
-fab.disabled=true;ready.then(()=>{render();fab.disabled=false});
+trigger.disabled=true;ready.then(()=>{render();trigger.disabled=false});
 })();

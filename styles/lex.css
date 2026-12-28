@@ -3,10 +3,8 @@
 #lex button{border:0;background:none;color:inherit;display:grid;place-items:center;padding:0;min-width:36px;min-height:38px;border-radius:20px;transition:background .15s,transform .15s}
 #lex button:active{transform:scale(.94)}
 #lex button:hover{background:var(--soft)}
-#lex .fab,#lex .panel{position:absolute;background:var(--paper);border:1px solid var(--edge);box-shadow:0 12px 40px #12295024,0 2px 8px #18346412}
-#lex .fab{width:78px;height:78px;border:1.5px solid var(--accent);border-radius:50%;touch-action:none;cursor:grab;background:white;box-shadow:0 4px 16px #0e2e702c}
+#lex .panel{position:absolute;background:var(--paper);border:1px solid var(--edge);box-shadow:0 12px 40px #12295024,0 2px 8px #18346412}
 #lex img{width:52px;pointer-events:none;user-select:none}
-#lex .fab img{width:64px}
 #lex .panel{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;transform-origin:bottom right}
 #lex .appear{animation:lexopen .22s ease-out}
 @keyframes lexopen{from{opacity:0;transform:translateY(12px) scale(.91)}}
@@ -30,10 +28,9 @@
 #lex form:focus-within{box-shadow:0 0 0 1px var(--green)}
 #lex .send{background:var(--accent);color:white;width:38px}
 #lex .send:hover{background:#0534db}
-#lex .grip{position:absolute;right:0;bottom:0;width:31px;height:31px;cursor:nwse-resize;touch-action:none;color:var(--muted);padding:5px}
 #lex svg{width:21px;height:21px;display:block}
 body.dark #lex .head img{background:white;border-radius:50%}
-@media(max-width:600px){#lex .fab{width:60px;height:60px}#lex .fab img{width:49px}#lex .head img{width:40px}#lex .head{gap:2px}#lex .grip{display:none}}
+@media(max-width:600px){#lex .head img{width:40px}#lex .head{gap:2px}}
 @media(max-height:500px){#lex .head{padding:5px 9px}#lex .head img{width:34px}#lex .lexActions{padding:3px 12px}#lex form{margin:2px 12px 8px}#lex .title b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#lex .appear{animation:none}}
 #lex .send:disabled{opacity:.5}
@@ -78,3 +75,62 @@ body.dark #lex .lexFace{background:white;border-radius:50%}
 @keyframes lexLook{0%,100%{transform:translate(0,0)}30%,62%{transform:translate(-9px,3px)}}
 @keyframes lexAdjust{0%,55%,75%,100%{transform:translateY(0)}65%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){#lex .lexThink .lexFace,#lex .lexFace *{animation:none}}
+#lexNav{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#lexNav svg{width:24px;height:24px;flex-shrink:0}
+#navigation #lexNav[aria-expanded=true]{color:var(--green);background:var(--green2)}
+.phone #navigation [data-page=progress],.phone #navigation:has([data-page=progress].active) #navDot{display:none}
+.lexModal{overflow:hidden}
+.lexDock .app{margin-right:var(--lexWidth);grid-template-columns:74px minmax(0,1fr)}
+.lexDock .sidebar{padding:24px 8px}
+.lexDock .logo{font-size:0}
+.lexDock .logo:before{content:'es.';font-size:22px}
+.lexDock :is(.nav-label,#sideName,.nav-icon){display:none}
+.lexDock #navigation button{justify-content:center;padding:0}
+.lexDock #navigation svg.phone-symbol{display:block;width:24px;height:24px}
+.lexDock #navDot{right:1px;width:6px;height:6px}
+.lexDock #courseSplit,.lexDock .grid{grid-template-columns:minmax(0,1fr)}
+.lexDock #blockSide{display:none}
+.lexDock main{padding-inline:16px;min-width:0}
+.lexDock .continue-card{flex-wrap:wrap}
+#lex .shade{position:fixed;inset:0;background:#11182d42;touch-action:none}
+#lex .panel{border-radius:0;border:0;border-left:1px solid var(--line);box-shadow:none;padding-bottom:env(safe-area-inset-bottom);transition:width .2s,height .2s,top .2s,left .2s}
+#lex .panel.expanded{padding-top:env(safe-area-inset-top)}
+#lex .panel.expanded>:is(.thread,form,.lexActions){width:min(94%,820px);margin-inline:auto}
+#lex .head{cursor:default}
+html:not(.phone) #lex .head:before{display:none}
+#lex .appear{animation:lexSlide .22s ease-out}
+@keyframes lexSlide{from{transform:translateX(100%)}}
+.phone #lex .panel:not(.expanded){border-radius:24px 24px 0 0}
+.phone #lex .appear{animation-name:lexRise}
+@keyframes lexRise{from{transform:translateY(100%)}}
+.phone #lex .head{cursor:grab}
+.phone #lex .panel:not(.expanded) :is(.new,.history){display:none}
+.phone #lex .topic{font-size:12px}
+.phone #lex form{margin-bottom:10px}
+#lex .mine{background:var(--green2);color:var(--ink)}
+#lex .lexWelcome{margin:clamp(16px,7vh,90px) auto;text-align:center;max-width:760px}
+#lex .lexWelcome h2{font-size:clamp(27px,4vw,46px);margin:18px 0 0;letter-spacing:-1px}
+#lex .lexWelcome p{margin:0 0 28px;font-size:clamp(19px,3vw,30px)}
+#lex .mascot{position:relative;width:115px;margin:auto;height:81px;overflow:hidden}
+#lex .mascot img{width:98px}
+#lex .mascot i{position:absolute;bottom:0;left:1px;width:110px;height:10px;background:white;border:3px solid #154cff;border-radius:8px}
+#lex .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#lex .modes button{border:1px solid var(--line);border-radius:16px;padding:22px 10px;gap:14px;font-weight:600}
+#lex .modes svg{width:34px;color:var(--green)}
+#lex .lexWelcome h3{text-align:left;margin:30px 0 5px}
+#lex .recent{display:block;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:14px 0;border-radius:0;border-bottom:1px solid var(--line)}
+.phone #lex .modes{grid-template-columns:1fr}
+.phone #lex .modes button{display:flex;padding:13px}
+.phone #lex .modes svg{width:24px}
+@media(max-height:520px){#lex .lexActions{display:none}}
+@media(prefers-reduced-motion:reduce){#lex .panel{animation:none;transition:none}}
+html:not(.phone) body.lexDock .app:has(.section.active){grid-template-columns:74px minmax(0,1fr)}
+html:not(.phone) body.lexDock .app:has(.section.active) .logo{font-size:0}
+html:not(.phone) body.lexDock .app:has(.section.active) #navigation button{padding:0}
+@media(max-width:1100px){
+ .lexDock #pHome{grid-template-columns:minmax(0,1fr);height:auto}
+ .lexDock #courseTop{flex-wrap:wrap}
+ .lexDock #courseMeter{flex:1}
+ .lexDock #courseMeter .progress{display:none}
+}
+@media(max-height:650px){html:not(.phone) .sidebar{overflow-y:auto;gap:12px;padding-block:12px}html:not(.phone) #navigation button{height:46px}}

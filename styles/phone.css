@@ -18,7 +18,6 @@
 .phone [data-page=practice].active~#navDot{--x:200%}
 .phone [data-page=vocab].active~#navDot{--x:300%}
 .phone [data-page=progress].active~#navDot{--x:400%}
-.phone .app:has(:is(input:not([type=radio],[type=checkbox]),textarea):focus) #navigation{visibility:hidden}
 .phone .page-head{align-items:flex-start;flex-direction:column;gap:6px;padding:0 50px 12px 0;margin-bottom:14px}
 .phone h1,.phone #greeting{font-size:clamp(23px,6vw,27px);line-height:1.22;margin:0 0 14px}
 .phone .page-head h1{margin:0}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-space-v293';
+const CACHE_NAME = 'english-space-v294';
 const APP_SHELL = [
   "./scripts/lex.js","./styles/lex.css","./avatars/lex.svg",
   './', './index.html','./data/vocabulary/lexicon.js','./scripts/lookup.js','./styles/lookup.css','./scripts/vocab.js','./styles/vocab.css','./scripts/practice.js','./styles/practice.css','./styles/course.css','./styles/phone.css','./scripts/phone.js', './manifest.webmanifest',
