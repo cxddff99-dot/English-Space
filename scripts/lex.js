@@ -3,7 +3,7 @@
 const root=document.createElement('div');
 root.id='lex';
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
-const cat='<img alt="" draggable="false" src="./avatars/lex.svg">';
+const cat=lexArt('face','lexHead');
 root.innerHTML=`
 <div class="shade" hidden></div>
 <div class="panel" id="lexPanel" role="dialog" aria-label="Лекс" hidden>
@@ -285,7 +285,7 @@ function render(){
  if(warning)el(thread,'p','',warning);
  if(welcome){
   const box=el(thread,'div','lexWelcome','');
-  box.innerHTML='<img class="esArt" alt="" src="./art/pen.webp">';
+  box.innerHTML=lexArt('pen','esArt');
   el(box,'h2','','Hello, I’m Lex! Your personal teacher!');
   el(box,'p','','What shall we work on today?');
   if(errors.has(current))el(box,'div','lexError',errors.get(current));

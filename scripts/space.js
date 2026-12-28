@@ -26,7 +26,7 @@ sidebar.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')expand(tr
 sidebar.addEventListener('pointerleave',()=>expand(false))
 sidebar.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))expand(true)})
 sidebar.addEventListener('focusout',e=>{if(!sidebar.contains(e.relatedTarget))expand(false)})
-const art=(name,cls='')=>'<img alt="" class="esArt '+cls+'" src="./art/'+name+'.webp">'
+const art=(name,cls='')=>lexArt(name,'esArt '+cls)
 const paths={
  lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3',
  book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
@@ -125,26 +125,11 @@ function streak(){
  while(seconds(dayAt(i--))>0)count++
  return count
 }
-function awards(){
- let best=0,run=0,prev
- for(const d of Object.keys(data.activity||{}).sort()){
-  if(!data.activity[d])continue
-  run=prev===d?run+1:1;best=Math.max(best,run);prev=localDay(dayAt(1,new Date(d+'T12:00:00')))
- }
- return [
- ['Первый шаг','Пройти первый юнит',data.units.length>=1],
- ['Два дня подряд','Заниматься два дня подряд',best>=2],
- ['100 верных ответов','Ответить верно 100 раз',data.quiz.right>=100],
- ['Стабильность','Заниматься 7 дней подряд',best>=7],
- ['Книжный кот','Прочитать 10 текстов',Object.keys(data.readTexts||{}).length>=10],
- ['Коллекционер','Выучить 100 слов',data.words.filter(w=>w.interval>=7).length>=100],
- ['Отличник','Пройти юнит без ошибок',Object.keys(data.perfect||{}).length>0||Object.values(data.lessonResults||{}).some(r=>r.pct===100)],
- ['Марафонец','Выполнить 1 000 заданий',data.quiz.total>=1000],
- ['Знаток грамматики','Пройти 115 юнитов',data.units.length>=115]
- ].map(([label,hint,ok],i)=>({label,hint,ok,i}))
-}
+function awards(){return updateAwards(data)}
 function badge(a,mini=false){
- return '<div class="esBadge '+(a.ok?'earned':'locked')+'">'+art('badge'+a.i)+'<b>'+a.label+'</b>'+(mini?'':'<small>'+a.hint+'</small><i aria-label="'+(a.ok?'Получено':'Пока закрыто')+'">'+(a.ok?'✓':icon('lock'))+'</i>')+'</div>'
+ const hint=mini?'':'<small>'+a.hint+'</small>'
+ const status=mini?'':'<i aria-label="'+(a.ok?'Получено':'Пока закрыто')+'">'+(a.ok?'✓':icon('lock'))+'</i>'
+ return '<div class="esBadge '+(a.ok?'earned':'locked')+'" data-award="'+a.id+'">'+art('badge'+a.i)+'<b>'+a.label+'</b>'+hint+status+'</div>'
 }
 function metrics(rows){return '<div class="esMetrics">'+rows.map(([n,s])=>'<div><b>'+n+'</b>'+s+'</div>').join('')+'</div>'}
 const pct=q=>q.total?Math.round(q.right*100/q.total)+'%':'—'
@@ -155,7 +140,7 @@ function calendar(){
  }).join('')+'</div>'
 }
 function overview(){
- const earned=awards().filter(a=>a.ok)
+ const earned=awards().filter(a=>a.ok).sort((a,b)=>a.earnedAt-b.earnedAt)
  root.innerHTML='<div class="esPerson"><div>'+avatarContent(selectedAvatar())+'</div><div><h2>'+esc(data.userName||'Сергей')+'</h2><p>Грамматика · с нуля до A2</p><button id="editUser" class="secondary">Редактировать</button></div>'+art('proud')+'</div>'+
  metrics([[data.units.length+' из 115','Юнитов'],[pct(data.quiz),'Точность'],[fmt(total(Object.values(data.activity||{}).map(Number))),'Время занятий'],[streak(),'Дней подряд']])+
  '<div class="esSplit"><div>'+calendar()+'</div><div><h2>Достижения</h2><div class="esBadges mini">'+(earned.length?earned.slice(-3):awards().slice(0,3)).map(a=>badge(a,true)).join('')+'</div><button id="allAwards" class="esLink">Все достижения →</button></div></div>'
@@ -205,7 +190,7 @@ function stats(){
 }
 function achievements(){
  const list=awards(),count=list.filter(a=>a.ok).length
- root.innerHTML='<div class="esRow ranges"><div><h2>Мои достижения　'+count+' из 9</h2><progress max="9" value="'+count+'"></progress></div>'+pills(['Все','Получены','Впереди'],filterBadges)+'</div><div class="esBadges">'+(list.filter(a=>!filterBadges||a.ok===(filterBadges===1)).map(a=>badge(a)).join('')||'Здесь пока пусто')+'</div>'
+ root.innerHTML='<div class="esRow ranges"><div><h2>Мои достижения　'+count+' из '+list.length+'</h2><progress max="'+list.length+'" value="'+count+'"></progress></div>'+pills(['Все','Получены','Впереди'],filterBadges)+'</div><div class="esBadges">'+(list.filter(a=>!filterBadges||a.ok===(filterBadges===1)).map(a=>badge(a)).join('')||'Здесь пока пусто')+'</div>'
  root.querySelectorAll('.esPills button').forEach((b,i)=>b.onclick=()=>{filterBadges=i;achievements()})
 }
 function choice(label,key,options,value){
@@ -227,7 +212,7 @@ function settings(){
  toggle('Перевод по нажатию','translate',prefs.translate!==false)+toggle('Напоминания','remind',prefs.remind)+
  '<small>В открытом приложении напомним о дневной цели в 19:00. Сегодня — '+fmt(seconds(new Date()))+' из '+(Number(prefs.goal)||60)+' мин.</small></section><section><h2>Данные</h2>'+
  link('fullExport','Создать резервную копию')+link('fullImport','Восстановить из копии')+'<input id="restore30" type="file" accept=".json" hidden>'+link('vocExport','Экспортировать словарь')+
- '<small>В общую копию входят прогресс, настройки, словарь и переписка. Храни её в надёжном месте.</small><details id="extras"><summary>Диалоги и конфиденциальность</summary></details><small>English Space 3.0.0</small></section></div>'
+ '<small>В общую копию входят прогресс, настройки, словарь и переписка. Храни её в надёжном месте.</small><details id="extras"><summary>Диалоги и конфиденциальность</summary></details><small>English Space 3.0.1</small></section></div>'
  $('extras').append($('lexSettings'),$('export').closest('.card'))
  root.querySelectorAll('.esPills button').forEach((b,i)=>b.onclick=()=>{data.theme=['light','dark','system'][i];apply();persist();profile(3)})
  root.querySelectorAll('[data-pref]').forEach(el=>el.onchange=()=>{

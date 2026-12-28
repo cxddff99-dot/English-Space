@@ -4,7 +4,7 @@ const catAvatars = ['cat-01', 'cat-02', 'cat-03', 'cat-04', 'cat-05', 'cat-06'];
 const avatarNames = ['Обычный', 'Радостный', 'Любопытный', 'Сонный', 'Подмигивающий', 'В очках'];
 function selectedAvatar() { return catAvatars.includes(data.avatar) ? data.avatar : catAvatars[0]; }
 function avatarContent(value) {
-  return '<img src="./avatars/' + value + '.png" alt="">';
+  return lexArt(value,'esAvatar');
 }
 function localDay(date = new Date()) {
   return [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
