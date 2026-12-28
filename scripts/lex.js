@@ -11,8 +11,8 @@ root.innerHTML=`
 <button class="zoom" aria-label="Развернуть"></button>
 <button class="hide" aria-label="Свернуть">${icon('M5 12h14')}</button></div>
 <div class="thread" role="log" tabindex="0" aria-label="Переписка"></div>
-<div class="lexActions"></div>
-<form><input maxlength="420" autocomplete="off" placeholder="Задать вопрос…" aria-label="Вопрос Лексу"><button class="send" aria-label="Отправить">${icon('M12 20V4m-7 7 7-7 7 7')}</button></form>
+<div class="verify" hidden></div><div class="lexActions"></div>
+<div class="lexModes"><span class="privacy">Вопрос, тема и до 4 пар реплик передаются через Cloudflare в PlusVibe.</span><button class="toggleAI"></button></div><form><input maxlength="420" autocomplete="off" placeholder="Задать вопрос…" aria-label="Вопрос Лексу"><button class="send" aria-label="Отправить">${icon('M12 20V4m-7 7 7-7 7 7')}</button></form>
 <div class="grip" title="Изменить размер">${icon('M6 17 17 6m-5 12 6-6')}</div></div>`;
 document.body.append(root);
 const q=s=>root.querySelector(s),fab=q('.fab'),panel=q('.panel'),thread=q('.thread'),input=q('input'),zoom=q('.zoom');
@@ -21,60 +21,86 @@ const read=k=>{try{return JSON.parse(localStorage.getItem('lex29.'+k))}catch{ret
 const save=(k,v)=>{try{localStorage.setItem('lex29.'+k,JSON.stringify(v))}catch{q('small').textContent='В памяти вкладки'}};
 const cache=new Map();
 let id=-1,u,chat,full=false;
-const byId=id=>document.getElementById(id);
-const urlBox=byId('lexUrl'),passBox=byId('lexPass'),status=byId('lexStatus'),connect=byId('lexConnect');
-let link=null,busy=false,workerCode='';
-try{link=JSON.parse(sessionStorage.getItem('lex29.connection'))}catch{}
-urlBox.value=link?.url||read('url')||'';
+const endpoint='https://english-space-lex.cxddff99.workers.dev/lex';
+try{sessionStorage.removeItem('lex29.connection')}catch{}
+let link=navigator.onLine, busy=false, manualOffline=false,sitekey='';
 function mode(){
- q('small').textContent=link?'PlusVibe':'Офлайн';
- status.textContent=link?'Подключено к Worker. Первый вопрос проверит работу PlusVibe.':'Офлайн. Запросы к ИИ отключены.';
+ link=navigator.onLine&&!manualOffline;
+ q('small').textContent=link?'ИИ · PlusVibe':'Офлайн';
+ q('.toggleAI').textContent=link?'Офлайн':'Включить ИИ';
+ q('.toggleAI').disabled=busy||!navigator.onLine;
+ q('.privacy').hidden=!link;
 }
-mode();
-byId('lexCopy').disabled=true;
-fetch('./worker.txt').then(r=>r.text()).then(code=>{
- if(!code.includes('APP_ORIGIN'))throw Error();
- workerCode=code.replace('APP_ORIGIN',location.origin);
- byId('lexCopy').disabled=false;
-}).catch(()=>{byId('lexCopy').textContent='Код не загружен. Обнови страницу.'});
-byId('lexCopy').onclick=async e=>{
- try{await navigator.clipboard.writeText(workerCode);e.target.textContent='Код скопирован'}
- catch{const box=byId('lexSource');box.hidden=false;box.value=workerCode;box.select()}
+q('.toggleAI').onclick=()=>{
+ manualOffline=!manualOffline;delete chat.error;mode();render()
 };
-async function request(config,body){
+for(const name of ['online','offline'])window.addEventListener(name,()=>{mode();render()});
+mode();
+async function request(body){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body.check?12000:75000);
  try{
-  const res=await fetch(config.url+'/lex',{method:'POST',redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:ctrl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+config.pass},body:JSON.stringify(body)});
+  const res=await fetch(endpoint,{method:'POST',redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const result=await res.json();
-  if(!res.ok||!result.text)return {error:result.text||'Проверь настройки Worker.'};
+  if(!res.ok||!result.text)return {error:result.text||'Чат временно недоступен.'};
   return result;
- }catch{return {error:'Нет связи с Worker. Проверь адрес, интернет и публикацию кода. Перед повтором вопроса проверь списания.'}}
+ }catch{return {error:'Нет ответа от сервера. Проверь интернет или выбери «Офлайн».'}}
  finally{clearTimeout(timer)}
 }
-function switchMode(config){
- delete chat.error;link=config;passBox.value='';
- try{if(link)sessionStorage.setItem('lex29.connection',JSON.stringify(link));else sessionStorage.removeItem('lex29.connection')}catch{}
- mode();render();
+function loadTurnstile(){
+ if(window.turnstile)return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+  const js=document.createElement('script');
+  const fail=()=>{clearTimeout(t);js.remove();reject(Error())};
+  const t=setTimeout(fail,15000);
+  js.onload=()=>{clearTimeout(t);window.turnstile?resolve():fail()};
+  js.onerror=fail;
+  js.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  document.head.append(js);
+ });
 }
-byId('lexOff').onclick=()=>switchMode(null);
-connect.onclick=async()=>{
- const url=urlBox.value.trim().replace(/\/$/,''),pass=passBox.value.trim();
- if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/i.test(url))return status.textContent='Вставь полный адрес своего Worker на workers.dev без пути.';
- if(!/^[-_a-zA-Z0-9]{20,100}$/.test(pass)||pass.startsWith('sk-'))return status.textContent='Введи отдельный пароль Лекса из 20–100 латинских букв и цифр. Не используй API-ключ.';
- connect.disabled=byId('lexOff').disabled=true;
- status.textContent='Проверяю Worker…';
- const result=await request({url,pass},{check:true});
- connect.disabled=byId('lexOff').disabled=false;
- if(result.text!=='Лекс подключён')return status.textContent=result.error||'Проверь код Worker.';
- save('url',url);switchMode({url,pass});
-};
+async function verify(){
+ await loadTurnstile();
+ const box=q('.verify');
+ box.hidden=false;
+ let widget,timeout;
+ try{
+  return await new Promise((resolve,reject)=>{
+   timeout=setTimeout(reject,45000);
+   widget=window.turnstile.render(box,{
+    sitekey,action:'lex_chat',theme:document.body.classList.contains('dark')?'dark':'light',
+    size:'flexible',retry:'never',callback:resolve,
+    'error-callback':()=>{reject();return true},'expired-callback':()=>reject(),'timeout-callback':()=>reject()
+   });
+  });
+ }finally{
+  clearTimeout(timeout);
+  if(widget!=null)window.turnstile.remove(widget);
+  box.replaceChildren();box.hidden=true;
+ }
+}
+async function ask(body){
+ if(!sitekey){
+  const init=await request({check:true});
+  if(!init.sitekey)return {error:init.error||'Подключение Лекса обновляется. Попробуй позже.'};
+  sitekey=init.sitekey;
+ }
+ try{
+  const token=await verify();
+  const result=await request({...body,token});
+  if(result.error)sitekey='';
+  return result;
+ }catch{
+  sitekey='';
+  return {error:'Cloudflare не смог проверить подключение. Проверь блокировщики в Safari или выбери офлайн-режим.'};
+ }
+}
 async function onlineSend(s){
  if(busy)return;
  const target=chat,key=id;
  const history=target.messages.filter(m=>m.ai).slice(-4).map(m=>({question:m.user,answer:m.text.slice(0,1100)}));
  const lesson=u?('Unit '+u.n+' · '+u.topic+' '+u.title+'\n'+u.rule).slice(0,2000):'Общий вопрос';
  busy=true;input.value='';delete target.draft;target.waiting=s;render();
- const result=await request(link,{question:s,lesson,history});
+ const result=await ask({question:s,lesson,history});
  busy=false;delete target.waiting;
  if(result.error){target.error=result.error;target.draft=s;if(chat===target)input.value=s}
  else{
@@ -101,8 +127,9 @@ function el(parent,tag,cls,text){
  const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node;
 }
 function render(){
+ mode();
  thread.replaceChildren();
- if(link&&!chat.messages.length&&!chat.waiting)el(thread,'div','reply','Привет! Я Лекс. Задай вопрос по английскому. Сообщения отправляются через PlusVibe и расходуют баланс.');
+ if(link&&!chat.messages.length&&!chat.waiting)el(thread,'div','reply','Привет! Я Лекс. Задай вопрос по английскому или попроси меня разобрать пример из урока.');
  if(!link&&!chat.messages.length)el(thread,'div','reply',u?
  'Привет! Я Лекс. Могу напомнить правило, показать пример или дать задание по этому юниту. Пока отвечаю по материалам курса без ИИ.':
  'Привет! Я Лекс. Открой юнит в разделе «Курс», и мы разберём его вместе. В офлайн-режиме я использую материалы урока.');

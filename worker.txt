@@ -1,17 +1,22 @@
-const SITE = "APP_ORIGIN";
+// English Space 2.9.2 — Cloudflare Worker
+const SITE = "https://cxddff99-dot.github.io";
 export default {
- async fetch(req, env) {
-  if(req.headers.get("Origin")!==SITE) return new Response("English Space — Лекс",{status:403});
-  const headers={"Access-Control-Allow-Origin":SITE,"Access-Control-Allow-Headers":"Authorization, Content-Type","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin"};
-  const reply=(status,text)=>Response.json({text},{status,headers});
-  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
-  if(req.method!=="POST"||new URL(req.url).pathname!=="/lex")return reply(404,"Проверь адрес Worker.");
-  if(!env.PLUSVIBE_API_KEY?.startsWith("sk-pv-")||!/^[-_a-zA-Z0-9]{20,100}$/.test(env.LEX_PASSWORD||"")||env.LEX_PASSWORD.startsWith("sk-"))return reply(503,"Проверь оба секрета Worker и их формат.");
-  if(req.headers.get("Authorization")!=="Bearer "+env.LEX_PASSWORD)return reply(401,"Неверный пароль Лекса.");
-  if(+req.headers.get("Content-Length")>32000)return reply(413,"Слишком длинный запрос.");
+ async fetch(req,env) {
+  if(req.headers.get('Origin')!==SITE)return new Response('English Space · Лекс',{status:403});
+  const headers={'Access-Control-Allow-Origin':SITE,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store','Vary':'Origin'};
+  const reply=(status,text,more={})=>Response.json({text,...more},{status,headers});
+  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
+  if(req.method!=='POST'||new URL(req.url).pathname!=='/lex')return reply(404,'Проверь адрес Worker.');
+  if(!env.PLUSVIBE_API_KEY?.startsWith('sk-pv-')||!env.TURNSTILE_SITE_KEY||!env.TURNSTILE_SECRET||env.TURNSTILE_SITE_KEY===env.TURNSTILE_SECRET)
+   return reply(503,'Лекс настраивается. Проверь переменные Worker.');
+  if(!req.headers.get('Content-Type')?.startsWith('application/json')||Number(req.headers.get('Content-Length'))>36000)return reply(413,'Неверный размер запроса.');
   const data=await req.json().catch(()=>null);
-  if(data?.check===true)return reply(200,"Лекс подключён");
-  if(!data||typeof data.question!=="string"||!data.question.trim()||data.question.length>420)return reply(400,"Проверь вопрос.");
+  if(data?.check===true)return reply(200,'Готово',{sitekey:env.TURNSTILE_SITE_KEY});
+  if(!data)return reply(400,'Пустой запрос.');
+  try{
+   if(typeof data.question!=='string'||!data.question.trim()||data.question.length>420||typeof data.token!=='string'||!data.token||data.token.length>2048)return reply(400,'Проверь вопрос и повтори проверку.');
+   const v=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:data.token})}).then(r=>r.json());
+   if(!v.success||v.hostname!==new URL(SITE).hostname||v.action!=='lex_chat')return reply(403,'Проверка Cloudflare не пройдена. Попробуй ещё раз.');
   const messages=[{role:"system",content:"Ты Лекс, кот-преподаватель английского для уровня A0–A2. Отвечай только по изучению английского, по-русски, коротко и дружелюбно, без Markdown. Дай английский пример с переводом. Объясняй ошибки и отвечай на уточнения. Фрагмент урока для справки: "+String(data.lesson||"").slice(0,2000)}];
   if(Array.isArray(data.history))for(const m of data.history.slice(-4)){
    if(typeof m?.question==="string"&&typeof m.answer==="string")messages.push({role:"user",content:m.question.slice(0,420)},{role:"assistant",content:m.answer.slice(0,1100)});
@@ -19,10 +24,11 @@ export default {
   messages.push({role:"user",content:data.question});
   try{
    const r=await fetch("https://plusvibeapi.ru/v1/chat/completions",{method:"POST",redirect:"error",headers:{Authorization:"Bearer "+env.PLUSVIBE_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-6.2-sol:slate",messages,reasoning_effort:"low",stream:false,max_tokens:1200})});
-   if(!r.ok)return reply(502,"PlusVibe ("+r.status+"). "+({401:"Проверь ключ.",403:"Проверь доступ к модели.",402:"Проверь баланс.",429:"Попробуй позже."}[r.status]||"Проверь доступность модели."));
+   if(!r.ok)return reply(502,"PlusVibe ("+r.status+"). "+({401:"Ошибка авторизации сервера.",403:"Проверь доступ к модели.",402:"Бюджет Лекса закончился.",429:"Попробуй позже."}[r.status]||"Проверь доступность модели."));
    const text=(await r.json()).choices?.[0]?.message?.content;
    if(typeof text==="string"&&text.trim())return reply(200,text.trim().slice(0,6000));
   }catch{}
-  return reply(502,"Нет ответа PlusVibe. Проверь статистику запросов перед повтором.");
+  return reply(502,"Нет ответа PlusVibe. Попробуй позднее.");
+  }catch{return reply(503,"Не удалось проверить доступ к Лексу. Попробуй позднее.")}
  }
 };

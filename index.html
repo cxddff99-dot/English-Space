@@ -20,22 +20,8 @@
 <div id="report" hidden></div></section>
 <section class="section" id="page-progress"><h1>Профиль</h1><div class="card"><form id="profileForm"><label for="profileName">Твоё имя</label><div class="row"><input id="profileName" class="field" maxlength="32" required><button class="primary">Сохранить</button></div></form><h3>Аватар</h3><div id="avatars" class="pills"></div><button id="theme" class="secondary">Сменить тему</button></div>
 <div class="stats"><div class="stat"><strong id="pUnits">0</strong><span class="muted">юнитов</span></div><div class="stat"><strong id="pWords">0</strong><span class="muted">слов</span></div><div class="stat"><strong id="pAnswers">0</strong><span class="muted">ответов</span></div><div class="stat"><strong id="pAccuracy">—</strong><span class="muted">точность</span></div></div>
-<div id="levels" hidden></div><div id="lexSetup" class="card">
-<h2>Лекс · PlusVibe</h2>
-<p class="note">Для личного доступа. При отправке вопроса через Cloudflare в PlusVibe уходят текст вопроса, правило текущего юнита и до четырёх предыдущих пар сообщений этого чата с ИИ. Словарь и статистика остаются на устройстве.</p>
-<details><summary>Настроить Cloudflare</summary>
-<p>1. Скопируй код и замени им содержимое Worker в Cloudflare. Адрес этого сайта подставляется автоматически.</p>
-<button class="secondary" id="lexCopy">Скопировать код Worker</button>
-<textarea hidden id="lexSource" readonly aria-label="Код Worker"></textarea>
-<p>2. В Settings → Variables and Secrets добавь два секрета. PLUSVIBE_API_KEY — ключ PlusVibe. LEX_PASSWORD — отдельный случайный пароль из 20–100 латинских букв и цифр. Сохрани его в менеджере паролей.</p>
-<p>3. Нажми Deploy и введи ниже адрес Worker и пароль Лекса. Ключ PlusVibe сюда вводить нельзя.</p>
-</details>
-<label>Адрес твоего Worker<input class="field" id="lexUrl" type="url" autocomplete="off" placeholder="https://lex.example.workers.dev"></label>
-<label>Пароль Лекса на эту вкладку<input class="field" id="lexPass" type="password" maxlength="100" autocomplete="off" placeholder="LEX_PASSWORD"></label>
-<div class="row wrap"><button class="primary" id="lexConnect">Проверить и включить</button><button class="secondary" id="lexOff">Работать офлайн</button></div>
-<p class="note" role="status" id="lexStatus"></p></div>
-<div class="card"><h2>Резервная копия</h2><p class="note">Данные хранятся локально в браузере на этом устройстве. Экспортируй резервную копию перед переносом или очисткой данных браузера.</p><div class="row wrap"><button class="primary" id="export">Экспортировать данные</button><button class="secondary" id="import">Импортировать</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="note" style="margin-top:12px">Для переноса на другое устройство: экспортируй файл здесь, открой приложение там и импортируй его.</p></div>
-</section><footer>English Space · Личное учебное пространство · Версия 2.9.1 · учебный маршрут</footer>
+<div id="levels" hidden></div><div class="card"><h2>Резервная копия</h2><p class="note">Данные хранятся локально в браузере на этом устройстве. Экспортируй резервную копию перед переносом или очисткой данных браузера.</p><div class="row wrap"><button class="primary" id="export">Экспортировать данные</button><button class="secondary" id="import">Импортировать</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="note" style="margin-top:12px">Для переноса на другое устройство: экспортируй файл здесь, открой приложение там и импортируй его.</p></div>
+</section><footer>English Space · Личное учебное пространство · Версия 2.9.2 · учебный маршрут</footer>
 </main></div>
 
 <script src="./data/lessons/units.js" defer></script>
