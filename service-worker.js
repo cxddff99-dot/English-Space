@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-space-v321';
+const CACHE_NAME = 'english-space-v322';
 const APP_SHELL = ['./art/breakfast.png','./data/vocabulary/base.js','./scripts/word-model.js','./data/bank.js','./scripts/bank.js','./scripts/stats.js','./scripts/new.js','./styles/new.css','./styles/space.css','./scripts/space.js','./scripts/illustrations.js','./scripts/awards.js',
   "./scripts/lex.js","./styles/lex.css",
   './', './index.html','./data/vocabulary/lexicon.js','./scripts/lookup.js','./styles/lookup.css','./scripts/vocab.js','./styles/vocab.css','./scripts/practice.js','./styles/practice.css','./styles/course.css','./styles/phone.css','./scripts/phone.js', './manifest.webmanifest',

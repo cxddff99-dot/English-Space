@@ -199,6 +199,54 @@ function audit312(t,k){
  }
 }
 const ranges313=[[30,50],[70,100],[120,150]]
+const restricted322=[
+ [60,'my your his her our their its'],[65,'a an'],[69,'the'],[74,'this that these those'],
+ [97,'and but or because so'],[98,'when'],[99,'if'],[105,'before after during while'],
+ [109,'near behind under opposite beside'],[111,'with'],[76,'some any'],[42,'too either'],
+ [61,'mine yours hers ours theirs'],[10,'was were'],[27,'will shall'],[30,'can could'],
+ [29,'might'],[31,'must'],[32,'should'],[34,'would'],[12,'did'],[11,'went saw bought came took found made']
+]
+function storyPlan322(k,plan,min,max){
+ const has=n=>k.units.includes(n)
+ const forbidden=new Set(restricted322.filter(([n])=>!has(n)).flatMap(([,s])=>s.split(' ')))
+ const avoid=[]
+ if(!has(106))avoid.push('in/at/on + the/my/our/your/a/an')
+ if(!has(37))avoid.push('there is/are')
+ if(!has(9))avoid.push('have/has для обладания')
+ if(!has(26))avoid.push('going to')
+ if(!has(66))avoid.push('множественное число существительных')
+ const scope=[plan.scope,'Цель — '+Math.round((min+max)/2)+' английских слов. Придумай одну маленькую сцену. Пиши короткими фразами. Повторяй ключевые слова, меняй действия или состояния. Не перечисляй факты.',
+ has(60)?'Для уже названных предметов можно использовать my, his, her, our.':'',
+ has(3)?'Для действий сейчас подходит am/is/are + глагол с -ing.':'',
+ has(5)?'Для привычек подходит Present Simple.':'',
+ forbidden.size?'Не используй даже как связки: '+[...forbidden].join(', ')+'.':'',
+ avoid.length?'Исключи: '+avoid.join('; ')+'.':'',
+ 'Выбери только необходимые юниты из grammar. Поле units — массив их числовых номеров, без выдуманных номеров. В newWords дай перевод каждой формы вне words.'].filter(Boolean).join(' ')
+ return {scope,allow:s=>!forbidden.has(s)&&!outside311(s,k).length}
+}
+// Only regular present-tense forms of dictionary verbs from completed grammar.
+function inflections322(k){
+ const forms=new Map()
+ if(typeof vocabulary32==='undefined')return forms
+ const continuous=k.units.includes(3),simple=k.units.includes(5)
+ for(const w of vocabulary32.list){
+  const v=w.en
+  if(!w.tags.includes('v')||/^(be|can|must|may|shall|will|should|would|could|might|ought)$/.test(v))continue
+  if(simple)forms.set(v==='have'?'has':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(s|x|z|ch|sh|go|do)$/.test(v)?'es':'s'),v)
+  if(continuous){
+   const stem=/ie$/.test(v)?v.slice(0,-2)+'y':/[^eoy]e$/.test(v)?v.slice(0,-1):/^[^aeiou]*[aeiou][bdgklmnprst]$/.test(v)||/^(begin|forget|prefer|admit)$/.test(v)?v+v.slice(-1):v
+   forms.set(stem+'ing',v)
+  }
+ }
+ return forms
+}
+function storyIssue322(reason){
+ if(/недостаточно изученных/i.test(reason))return 'Лекс не смог подобрать сюжет в рамках изученных тем. Нажми «Создать текст» для другого сюжета.'
+ if(/Убери конструкции/.test(reason))return 'Лекс использовал непройденную грамматику из юнитов '+reason.split('юнитов ')[1].split('.')[0]+'.'
+ if(/newWords/.test(reason))return 'Не удалось получить перевод новых слов. '+reason.split('для ').at(-1)
+ if(/Лимит новых форм/.test(reason))return 'В рассказе слишком много новых слов. '+reason.split('Сократи')[0]
+ return 'Лекс не смог подготовить рассказ. '+reason
+}
 function checkStory(t,k,size){
  if(!t||!['title','en','ru'].every(p=>typeof t[p]==='string'&&t[p].trim()&&t[p].length<=2400)||!/[а-яё]/i.test(t.ru)||/[а-яё]/i.test(t.en))throw Error('Нужны русская и английская версии рассказа.')
  const count=tokens(t.en).length,[min,max]=ranges313[size]
@@ -208,12 +256,16 @@ function checkStory(t,k,size){
  const blocked=[...new Set([...t.units.map(Number).filter(n=>!k.units.includes(n)),...outside311(t.en,k)])]
  if(blocked.length)throw Error('Убери конструкции из юнитов '+blocked.join(', ')+'.')
  audit312(t,k)
- const unknown=[...new Set(tokens(expand311(t.en)).filter(w=>!k.words.has(w)))]
+ const forms=inflections322(k)
+ const excluded=new Set(data.words.filter(w=>w.known===false).map(w=>w.en.toLowerCase()))
+ const unknown=[...new Set(tokens(expand311(t.en)).filter(w=>!k.words.has(w)&&(excluded.has(w)||!k.words.has(forms.get(w)))))]
  if(unknown.length>[5,8,12][size])throw Error('Лимит новых форм — '+[5,8,12][size]+'. Сократи список '+unknown.slice(0,20).join(', ')+'. Остальные замени знакомыми.')
  const glossary=Array.isArray(t.newWords)?t.newWords:[]
  return unknown.map(en=>{
   const entry=glossary.find(x=>typeof x?.en==='string'&&x.en.trim().toLowerCase().replace(/’/g,"'")===en)
-  const ru=typeof entry?.ru==='string'?entry.ru.trim():(k.support?.includes(en)?vocabulary32.dict.get(en)?.ru||'':'')
+  const local=typeof vocabulary32!=='undefined'&&(vocabulary32.dict.get(en)||vocabulary32.dict.get(forms.get(en)))
+  const fallback=local?.ru||(typeof lex28!=='undefined'&&Object.hasOwn(lex28,en)?lex28[en][0]:'')
+  const ru=(typeof entry?.ru==='string'?entry.ru.trim():'')||String(fallback||'').split(';').slice(0,2).map(s=>s.trim()).join('; ').slice(0,100)
   if(!/[а-яё]/i.test(ru)||ru.length>100||/[<>]/.test(ru))throw Error('В newWords нужны переводы для '+unknown.join(', ')+'.')
   return {en,ru}
  })
@@ -336,14 +388,22 @@ function translation(t){
     const k=knowledge()
     if(!k.units.length||k.words.size<4)throw Error('Пока мало материала. Заверши юнит и повтори слова в словаре.')
     const plan=profile311(k),[min,max]=ranges313[size]
-    const request={newLimit:[5,8,12][size],topic:topics[topic],size:min+'–'+max+' английских слов',grammar:plan.grammar,scope:plan.scope,words:[...k.words].sort((a,b)=>a.length-b.length).slice(0,850),recent:(data.trans31||[]).filter(o=>o.topic===topic).slice(0,4).map(o=>String(o.en).slice(0,160))}
-    request.support=storySupport321(k,topic,request.recent)
+    const style=storyPlan322(k,plan,min,max)
+    const request={newLimit:[5,8,12][size],topic:topics[topic],size:min+'–'+max+' английских слов',grammar:plan.grammar,scope:style.scope,words:[...k.words].filter(style.allow).sort((a,b)=>a.length-b.length).slice(0,850),recent:(data.trans31||[]).filter(o=>o.topic===topic).slice(0,4).map(o=>String(o.en).slice(0,160))}
+    // The existing Worker counts exact forms. Include licensed inflections explicitly.
+    const extraForms=[...inflections322(k)].filter(([s,v])=>k.words.has(v)&&!k.words.has(s)&&style.allow(s)).map(([s])=>s)
+    const excluded=new Set(data.words.filter(w=>w.known===false).map(w=>w.en.toLowerCase()))
+    request.words.push(...extraForms.filter(s=>!excluded.has(s)).slice(0,200))
+    request.support=storySupport321(k,topic,request.recent).filter(s=>style.allow(s)&&!request.words.includes(s))
     while(request.words.length&&JSON.stringify(request).length>13000)request.words.splice(-50)
     let story,reason=''
     for(let i=0;i<2;i++){
      if(controller.signal.aborted)return
      if(i){
-      request.rewrite='Перепиши обе версии с учётом замечания. '+reason
+      request.rewrite='Сохрани тему и объём. Исправь обе версии. '+reason
+      if(!request.draft)request.rewrite='Выбери более простую сцену на ту же тему. Используй знакомые слова несколько раз в разных предложениях. Сохрани объём.'
+      else request.rewrite+=' По возможности меняй только проблемные предложения.'
+      while(request.words.length&&JSON.stringify(request).length>14800)request.words.splice(-40)
      }
      let candidate
      try{candidate=await lexUI.task('generate',request,controller.signal)}
@@ -361,11 +421,14 @@ function translation(t){
       break
      }catch(e){
       reason=e.message
+      const problems=outside311(String(candidate?.en||''),k)
+      const avoid=restricted322.filter(([n])=>problems.includes(n)).map(([,s])=>s).join(', ')
+      if(avoid)reason+=' Исключи '+avoid+'.'
       request.draft=String(candidate?.en||'').slice(0,650)
      }
     }
     if(controller.signal.aborted)return
-    if(!story)throw Error(/лимит/i.test(reason)?reason:'Не получилось составить связный рассказ по изученным темам. '+(size?'Выбери более короткий текст.':'Попробуй другую тему или отметь знакомые слова в словаре.'))
+    if(!story)throw Error(/достигнут дневной лимит/i.test(reason)?reason:storyIssue322(reason))
     const next={date:Date.now(),dir,topic,size,scope311:k.units,newWords:story.newWords,ru:story.ru,en:story.en,title:story.title,answer:''}
     if(status.isConnected)store(next);else{(data.trans31??=[]).unshift(next);persist()}
    }else{
