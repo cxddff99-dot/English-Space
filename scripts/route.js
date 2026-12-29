@@ -27,6 +27,29 @@ function showLesson(n){
  renderRoute(true)
  if(document.documentElement.classList.contains('phone'))window.scrollTo(0,0)
 }
+function manual313(n){
+ if(!Number.isInteger(n)||n<1||n>115)return false
+ const done=data.units.includes(n)
+ if(done&&!data.manual313?.[n])return false
+ const before={units:data.units,manual313:data.manual313,unitReviews:data.unitReviews,awards301:data.awards301}
+ data.manual313={...data.manual313};data.unitReviews={...data.unitReviews}
+ if(done){
+  data.units=data.units.filter(id=>id!==n)
+  delete data.manual313[n];delete data.unitReviews[n]
+ }else{
+  data.units=[...data.units,n]
+  data.manual313[n]=true;data.unitReviews[n]={completed:Date.now(),step:0}
+ }
+ if(!persist()){Object.assign(data,before);return false}
+ return true
+}
+$('mark313').onclick=()=>{
+ const n=+$('unitLesson').dataset.unit
+ if(!n)return
+ const message=data.manual313?.[n]?'Отменить ручную отметку Unit '+n+'? Ответы и черновики сохранятся.':'Засчитать Unit '+n+' как изученный? Он войдёт в статистику, повторение и темы Лекса.'
+ if(!confirm(message)||!manual313(n))return
+ renderUnits();renderRoute();renderHome();renderStats()
+}
 function renderRoute(focus=false){
  const n=selectedUnit(),root=$('routePanel'),scroll=$('blockSide').scrollTop
  const opened=new Set(Array.from(root.querySelectorAll('details[open]'),d=>d.dataset.key))
@@ -38,6 +61,8 @@ function renderRoute(focus=false){
   return data.units.includes(id)?'Пройден':r?(r.missing?'В процессе':'Нужно закрепить')+' · '+r.right+' / '+r.total:data.drafts?.[id]||id===data.lastUnit?'В процессе':''
  }
  $('passedTag').textContent=status(n)
+ $('mark313').hidden=data.units.includes(n)&&!data.manual313?.[n]
+ $('mark313').textContent=data.manual313?.[n]?'Отменить отметку':'Отметить пройденным'
  const action=(key,title)=>'<button data-route-test="'+key+'">'+title+(data.tests24?.[key]!=null?' · '+Number(data.tests24[key])+'%':'')+'</button>'
  let j=0
  root.innerHTML=learningStages.map((s,si)=>{

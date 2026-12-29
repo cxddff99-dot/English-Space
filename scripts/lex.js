@@ -31,7 +31,7 @@ const lesson=document.getElementById('unitLesson'),course=document.getElementByI
 const read=k=>{try{return JSON.parse(localStorage.getItem('lex29.'+k))}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('lex29.'+k,JSON.stringify(v))}catch{q('small').textContent='В памяти вкладки'}};
 const byId=id=>document.getElementById(id);
-let taskBusy=false,taskSupport=false,signal31;
+let taskBusy=false,taskSupport=false,stories313=false,signal31;
 let full=false,u=null,busy=false,sitekey='',current=read('active293')||'general',historyOpen=false;
 const chats=new Map(),drafts=new Map(),errors=new Map();
 const uuid=()=>crypto.randomUUID();
@@ -157,10 +157,11 @@ async function ask(body,receive){
  if(!sitekey){
   const init=await request({check:true});
   if(!init.sitekey)return {error:init.error||'Подключение Лекса обновляется. Попробуй позже.'};
-  sitekey=init.sitekey;taskSupport=init.tasks31;
+  sitekey=init.sitekey;taskSupport=init.tasks31;stories313=init.stories313;
  }
  try{
-  if(body.task&&!taskSupport)return {error:'Для перевода и проверки обнови Lex Worker до версии 3.1.0.'}
+  if(body.task==='generate'&&!stories313){sitekey='';return {error:'Для новых рассказов обнови Lex Worker до версии 3.1.3.'}}
+  if(body.task&&!taskSupport)return {error:'Для перевода и проверки обнови Lex Worker до версии 3.1.3.'}
   const token=await verify();
   if(body.task&&signal31?.aborted)return {error:'Отменено'};
   const result=await request({...body,token},receive);

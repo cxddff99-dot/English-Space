@@ -1,9 +1,13 @@
 const fs=require('fs'),assert=require('node:assert')
-const script=fs.readFileSync(__dirname+'/../cloudflare/Lex_Worker_3.1.0.txt','utf8')
+const script=fs.readFileSync(__dirname+'/../cloudflare/Lex_Worker_3.1.3.txt','utf8')
+let seen313=false
 const main=new Function('fetch',script.replace('export default','return'))(async(url,params)=>{
  if(url.includes('siteverify'))return Response.json({success:true,hostname:'cxddff99-dot.github.io',action:'lex_chat'})
  const {messages,stream}=JSON.parse(params.body)
  assert(messages[0].role==='system')
+ if(messages[0].content.includes('адаптированных рассказов')){
+  assert(messages[0].content.includes('newWords'));seen313=true
+ }
  if(stream)return new Response('data: '+JSON.stringify({choices:[{delta:{content:'{"edits":[]}'}}]})+'\n\ndata: [DONE]\n\n',{headers:{'Content-Type':'text/event-stream'}})
  return Response.json({choices:[{message:{content:'test'}}]})
 })
@@ -14,5 +18,6 @@ const main=new Function('fetch',script.replace('export default','return'))(async
  const r=await go({question:'Test',lesson:'{}',task,token:'ok',stream:true})
  const t=await r.text();assert(t.includes('"done":true'),t)
  }
+ assert(seen313)
  console.log('Worker: 4 mock streams OK')
 })()

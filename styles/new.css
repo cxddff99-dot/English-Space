@@ -153,3 +153,12 @@ body.dark .lexSilhouette{stroke:#bbc9e2;stroke-width:1.55;stroke-linejoin:round}
 #practiceIntro .scope311 summary{background:none;color:var(--green);padding:4px 0;text-align:left;cursor:pointer}
 .scope311 ul{padding-left:22px;columns:2;max-height:210px;overflow:auto;column-fill:balance}
 @media(max-width:700px){.scope311 ul{columns:1}}
+#lessonTop{flex-wrap:wrap;row-gap:4px}
+#lessonTop #mark313{font-size:14px;min-height:36px;padding:4px 0 4px 8px;white-space:normal}
+.phone #lessonTop #mark313{padding-left:0;min-height:44px}
+#practiceIntro .hub31 details.words313{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.words313 summary{color:var(--green);cursor:pointer;padding:6px 0;font-weight:600}
+.words313>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;align-items:center;gap:8px;overflow-wrap:anywhere}
+.words313 b{color:var(--ink)}
+.words313 button{border:0;background:var(--soft);color:var(--green);border-radius:50%;width:40px;height:40px;margin:3px 0;font-size:21px;padding:0}
+.words313 button:disabled{background:transparent;opacity:1}

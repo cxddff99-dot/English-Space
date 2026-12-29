@@ -138,92 +138,12 @@ function outside311(s,k){
  if(!k.units.includes(5)&&/\b(?:i|you|we|they|she|he) (?:stand|stands|like|likes|work|works|live|lives|know|knows|want|wants)\b/.test(t))denied.push(5)
  return denied
 }
-// Pairs are kept together so the English reference and Russian prompt describe one scene.
-function starter311(k,topic){
- const scenes=[],has=n=>k.units.includes(n)
- if(!has(1))return []
- function add(tags,title,en,ru){
-  if(topic!==5&&!tags.includes(String(topic)))return
-  const lines=en.split('|'),translations=ru.split('|')
-  if(lines.length!==translations.length||lines.length<2)throw Error('Неверная пара предложений')
-  const s=lines.join(' ')
-  if((!has(66)&&/\b(sisters|twins|colleagues|parents)\b/i.test(s))||(!has(42)&&/\btoo\b/i.test(s)))return
-  if(outside311(s,k).length||!tokens(s).every(w=>k.words.has(w)))return
-  scenes.push({title,en:s,ru:translations.join(' '),units:k.units})
- }
- add('01','Сборы','I am ready.|You are ready.|We are ready!','Я готов.|Ты готов.|Мы готовы!')
- add('13','Конец рабочего дня','I am tired.|I am home now.|I am happy.','Я устал.|Теперь я дома.|Я счастлив.')
- add('2','Перед поездкой','We are early.|We are ready.','Мы пришли рано.|Мы готовы.')
- add('4','Новый проект','It is new.|It is small.|It is bright.','Он новый.|Он небольшой.|Он светлый.')
- add('12','Перед выходом','Are you ready?|No, I am not.|Are we late?|No, we are early.','Ты готов?|Нет, пока нет.|Мы опаздываем?|Нет, мы пришли рано.')
- add('12','Мы опоздали?','Are we late?|No, we are not.|We are early.','Мы опоздали?|Нет.|Мы пришли рано.')
- add('12','Можно отправляться?','Are you ready?|Yes, I am.|Is he ready?|Yes, he is.|We are ready!','Ты готов?|Да.|Он готов?|Да.|Мы готовы!')
- add('13','Удобное время','Are you busy?|No, I am not.|I am free now.','Ты занят?|Нет.|Сейчас я свободен.')
- add('13','Перерыв','Are you tired?|No, I am not.|I am hungry.','Ты устал?|Нет.|Я голоден.')
- add('1','Кофе','Is my coffee ready?|Yes, it is.|Is it hot?|No, it is warm.','Мой кофе готов?|Да.|Он горячий?|Нет, он тёплый.')
- add('12','Перед поездкой','My bag is ready.|My ticket is here.|I am ready.','Моя сумка собрана.|Мой билет здесь.|Я готов.')
- add('2','Наш поезд','Is our train here?|No, it is not.|Are we early?|No, our train is late.','Наш поезд здесь?|Нет.|Мы пришли рано?|Нет, наш поезд опаздывает.')
- add('2','Где мой билет?','Where is my ticket?|Is it here?|Yes, it is.|I am ready now.','Где мой билет?|Он здесь?|Да.|Теперь я готов.')
- add('2','Ранний рейс','Our plane is here.|Are you ready?|Yes, I am.','Наш самолёт здесь.|Ты готов?|Да.')
- add('03','Семейное дело','My mother is a doctor.|My father is a doctor.|I am a medical student.','Моя мама — врач.|Мой папа — врач.|Я студент-медик.')
- add('034','В семье архитекторов','My father is an architect.|My mother is an architect.|I am a student.|My dream is architecture.','Мой отец — архитектор.|Моя мама — архитектор.|Я студент.|Моя мечта — архитектура.')
- add('03','Наш учитель','Who is your teacher?|My mother is my teacher.|Is she strict?|Yes, she is.','Кто твой учитель?|Моя мама — моя учительница.|Она строгая?|Да.')
- add('0','Кто на фото?','Is she your mother?|No, she is my sister.|Is he your father?|No, he is my brother.','Она твоя мама?|Нет, это моя сестра.|Он твой папа?|Нет, это мой брат.')
- add('0','Сёстры','Are you sisters?|Yes, we are.|Are you twins?|No, we are not.','Вы сёстры?|Да.|Вы близнецы?|Нет.')
- add('0','Семейный ужин','Is dinner ready?|No, it is not.|Are you hungry?|Yes, I am.|My sister is hungry too.','Ужин готов?|Нет.|Ты голоден?|Да.|Моя сестра тоже голодна.')
- add('0','Пора ужинать','Is dinner ready?|Yes, it is.|Where is my sister?|She is here.|We are ready!','Ужин готов?|Да.|Где моя сестра?|Она здесь.|Мы готовы!')
- add('03','Знакомство','Is your sister a doctor?|No, she is a teacher.|Is your mother a doctor?|Yes, she is.','Твоя сестра врач?|Нет, она учительница.|Твоя мама врач?|Да.')
- add('0','Кто здесь?','Is my sister here?|No, she is not.|Is my mother here?|Yes, she is.','Моя сестра здесь?|Нет.|Моя мама здесь?|Да.')
- add('03','Семья врачей','My mother is a doctor.|My father is a doctor.|Is my sister a doctor?|No, she is a teacher.','Моя мама — врач.|Мой папа — врач.|Моя сестра тоже врач?|Нет, она учительница.')
- add('03','Выбор профессии','My father is an architect.|My mother is a designer.|I am a student.|My dream is architecture.','Мой папа — архитектор.|Моя мама — дизайнер.|Я студент.|Моя мечта — архитектура.')
- add('0','Кто она?','Who is she?|She is my sister.','Кто она?|Она моя сестра.')
- add('0','Узнаёшь?','Is she your mother?|No, she is my sister.','Она твоя мама?|Нет, это моя сестра.')
- add('12','Опоздание','Are we late?|No, we are early.|Is our train here?|No, it is not.|Is our train late?|Yes, it is.','Мы опоздали?|Нет, мы пришли рано.|Наш поезд здесь?|Нет.|Наш поезд опаздывает?|Да.')
- add('0','Семейная фотография','Who is she?|She is my sister.|Who is he?|He is my brother.','Кто она?|Она моя сестра.|Кто он?|Он мой брат.')
- add('0','Наши родители','Are your parents here?|My mother is here.|Where is your father?|He is late.','Твои родители здесь?|Моя мама здесь.|Где твой папа?|Он опаздывает.')
- add('013','Время для семьи','Is your mother busy today?|Yes, she is.|Is your father busy?|No, he is free today.','Твоя мама сегодня занята?|Да.|А твой папа занят?|Нет, он сегодня свободен.')
- for(const [who,ru,p,r] of [['sister','сестра','She','Она'],['mother','мама','She','Она'],['brother','брат','He','Он'],['father','папа','He','Он']]){
-  const fem=p==='She',person=(fem?'Моя ':'Мой ')+ru,other=(fem?'Твоя ':'Твой ')+ru,subject=p.toLowerCase(),ready=fem?'готова':'готов',late=fem?'опоздала':'опоздал',tired=fem?'устала':'устал',busy=fem?'занята':'занят',free=fem?'свободна':'свободен'
-  add('02','Все готовы?',`Is your ${who} ready?|No, ${subject} is not.|Are you ready?|Yes, I am.`,`${other} ${ready}?|Нет.|А ты готов?|Да.`)
-  add('01','Ждём дома',`Where is my ${who}?|Is ${subject} here?|No, ${subject} is not.|${p} is late.`,`Где ${person.toLowerCase()}?|${r} здесь?|Нет.|${r} опаздывает.`)
-  add('01','Знакомство',`Who is ${subject}?|${p} is my ${who}.|Is ${subject} a student?|Yes, ${subject} is.`,`Кто ${subject==='she'?'она':'он'}?|${r} ${person.toLowerCase()}.|${r} ${fem?'студентка':'студент'}?|Да.`)
-  for(const [job,prof] of [['doctor','врач'],['teacher',fem?'учительница':'учитель'],['architect','архитектор'],['engineer','инженер'],['designer','дизайнер'],['driver','водитель'],['pilot','пилот']]){
-   const j=(/^[aeiou]/.test(job)?'an ':'a ')+job,tags=['architect','engineer','designer'].includes(job)?'034':'03'
-   add(tags,'Знакомство',`Who is ${subject}?|${p} is my ${who}.|Is ${subject} ${j}?|Yes, ${subject} is.`,`Кто ${fem?'она':'он'}?|${r} ${person.toLowerCase()}.|${r} ${prof}?|Да.`)
-   add(tags,'Рабочий день',`My ${who} is ${j}.|${p} is busy today.|Is ${subject} free now?|No, ${subject} is not.`,`${person} — ${prof}.|${r} сегодня ${busy}.|${r} сейчас ${free}?|Нет.`)
-   add(tags,'Рабочий день',`My ${who} is ${j}.|${p} is busy today.|${p} is tired now.`,`${person} — ${prof}.|${r} сегодня ${busy}.|Сейчас ${r.toLowerCase()} ${tired}.`)
-   add(tags,'Кем работает '+person.toLowerCase()+'?',`Is your ${who} ${j}?|Yes, ${subject} is.|Are you ${j}?|No, I am a student.`,`${other} — ${prof}?|Да.|Ты ${prof}?|Нет, я студент.`)
-   add(tags,'Знакомство',`Who is ${subject}?|${p} is my ${who}.|${p} is ${j}.`,`Кто ${fem?'она':'он'}?|${r} ${person.toLowerCase()}.|${r} ${prof}.`)
-   add(tags,'Семейная профессия',`My ${who} is ${j}.|I am ${j}.|We are colleagues.`,`${person} — ${prof}.|Я ${job==='teacher'?'учитель':prof}.|Мы коллеги.`)
-   if(job!=='teacher')add(tags,'На семейном фото',`Is ${subject} your teacher?|No, ${subject} is my ${who}.|Is ${subject} a teacher?|No, ${subject} is ${j}.`,`${r} твой учитель?|Нет, это ${person.toLowerCase()}.|${r} учитель?|Нет, ${r.toLowerCase()} ${prof}.`)
-
-  }
- }
- for(const [en,ru] of [['room','комната'],['flat','квартира'],['house','дом'],['office','офис'],['school','школа']]){
-  const f=ru.endsWith('а'),tr=(f?'Наша ':'Наш ')+ru,it=f?'Она':'Он'
-  const tags=en==='office'?'134':'014'
-  add(tags,tr,`Is your ${en} big?|No, it is small.|Is it dark?|No, it is bright.`,`Ваша ${ru} большая?|Нет, она маленькая.|${it} ${f?'тёмная':'тёмный'}?|Нет, ${it.toLowerCase()} ${f?'светлая':'светлый'}.`.replace('Ваша','Ваш'+(f?'а':'')).replace('большая',f?'большая':'большой').replace('она маленькая',f?'она маленькая':'он маленький'))
-  add(tags,tr,`Our ${en} is small.|It is warm.|It is bright.`,`${tr} ${f?'маленькая':'маленький'}.|${it} ${f?'тёплая':'тёплый'}.|${it} ${f?'светлая':'светлый'}.`)
-  add(tags,tr,`Our ${en} is new.|It is small.|It is bright.`,`${tr} ${f?'новая':'новый'}.|${it} ${f?'маленькая':'маленький'}.|${it} ${f?'светлая':'светлый'}.`)
- }
- return scenes
-}
-function pair311(story,k,size,topic,pool){
- const min=[30,70,120][size]
- const previous=(data.trans31||[]).filter(t=>t.topic===topic).map(t=>t.en)
- const unused=pool.filter(o=>!previous.includes(o.en))
- const choices=unused.length?unused:pool.filter(o=>pool.length===1||o.en!==previous[0])
- const hint=new Set(tokens(story.en||''))
- const rank=o=>(o.en===story.en?1000:0)+new Set(tokens(o.en).filter(w=>hint.has(w))).size+Math.min(min,tokens(o.en).length)/5
- const match=shuffleArray(choices).sort((a,b)=>rank(b)-rank(a))[0]
- return {...match,adapted:tokens(match.en).length<min,scene:true}
-}
 function reviewed311(t,r,k){
  const edits=normalizeEdits(t,r)
  if(t.dir||!edits.length)return edits
  let answer=t.answer
  for(const e of [...edits].reverse())answer=answer.slice(0,e.pos)+e.to+answer.slice(e.pos+e.from.length)
- if(profile311(k).guard&&t.scene){
+ if(profile311(k).guard&&(t.scene||t.newWords)){
   const familiar=new Set([...k.words,...tokens(expand311(t.en+' '+t.answer))])
   if(tokens(expand311(answer)).some(w=>!familiar.has(w))||outside311(answer,k).length)throw Error('Предложенная правка выходит за рамки задания. Черновик сохранён без оценки. Вариант по заданию — '+t.en)
  }
@@ -241,18 +161,59 @@ function audit312(t,k){
  if(!k.units.includes(66)&&/\b(?:parents|brothers|sisters|friends|cats|dogs|books|teachers|doctors|students|rooms|houses|children|twins|colleagues)\b/.test(en))throw Error('Упрости множественное число.')
  if(profile311(k).guard){
   const basic=/^(?:(?:yes|no)[, ]+)?(?:(?:who |what |where |how )?(?:am|is|are) .+|.+ (?:am|is|are)(?: .*)?)$/
-  if(!t.units.map(Number).includes(1)||lines.some(l=>!basic.test(l)||l.split(/\s+/).length>9||(l.match(/\b(?:am|is|are)\b/g)||[]).length!==1)||/\b(?:in|at|on|to|of|for|by|from|into|about|as|very much|like|likes|works|live|go|goes|have|has|do|does|did|get|want|want[s]|need|play|love|read|eat|drink|there|\w+ing)\b/.test(en))throw Error('Только простые фразы с am/is/are, по одной конструкции в каждом предложении.')
+  if(!Array.isArray(t.units)||!t.units.map(Number).includes(1)||lines.some(l=>!basic.test(l)||l.split(/\s+/).length>9||(l.match(/\b(?:am|is|are)\b/g)||[]).length!==1)||/\b(?:in|at|on|to|of|for|by|from|into|about|as|very much|like|likes|works|live|go|goes|have|has|do|does|did|get|want|want[s]|need|play|love|read|eat|drink|there|\w+ing)\b/.test(en))throw Error('Только простые фразы с am/is/are, по одной конструкции в каждом предложении.')
   if(!k.units.includes(2)&&(/[?]/.test(t.en+t.ru)||lines.some(l=>/^(?:who |what |where |how )?(am|is|are) /.test(l))))throw Error('Вопросы ещё не пройдены.')
  }
 }
-function checkStory(t,k){
- if(!t||!['title','en','ru'].every(p=>typeof t[p]==='string'&&t[p].trim()&&t[p].length<=2400)||!/[а-я]/i.test(t.ru)||!tokens(t.en).length||/[а-я]/i.test(t.en))throw Error('Лекс не вернул оба текста. Попробуй другую тему.')
- const unknown=tokens(expand311(t.en)).filter(w=>!k.words.has(w))
- if(unknown.length)throw Error('Замени незнакомые слова — '+[...new Set(unknown)].slice(0,12).join(', '))
- audit312(t,k)
+const ranges313=[[30,50],[70,100],[120,150]]
+function checkStory(t,k,size){
+ if(!t||!['title','en','ru'].every(p=>typeof t[p]==='string'&&t[p].trim()&&t[p].length<=2400)||!/[а-яё]/i.test(t.ru)||/[а-яё]/i.test(t.en))throw Error('Нужны русская и английская версии рассказа.')
+ const count=tokens(t.en).length,[min,max]=ranges313[size]
+ if(count<min||count>max)throw Error('В английском тексте '+count+' слов. Нужно от '+min+' до '+max+'.')
+ if(/[?]/.test(t.en+t.ru)||/(^|\n)\s*[-–—]/.test(t.ru+'\n'+t.en))throw Error('Убери вопросы и диалоги. Нужен рассказ.')
  if(!Array.isArray(t.units)||!t.units.length)throw Error('Укажи применённые юниты.')
  const blocked=[...new Set([...t.units.map(Number).filter(n=>!k.units.includes(n)),...outside311(t.en,k)])]
  if(blocked.length)throw Error('Убери конструкции из юнитов '+blocked.join(', ')+'.')
+ audit312(t,k)
+ const unknown=[...new Set(tokens(expand311(t.en)).filter(w=>!k.words.has(w)))]
+ if(unknown.length>3)throw Error('Оставь максимум три новые формы из списка '+unknown.slice(0,20).join(', ')+'. Остальные замени знакомыми.')
+ const glossary=Array.isArray(t.newWords)?t.newWords:[]
+ return unknown.map(en=>{
+  const entry=glossary.find(x=>typeof x?.en==='string'&&x.en.trim().toLowerCase().replace(/’/g,"'")===en)
+  const ru=typeof entry?.ru==='string'?entry.ru.trim():''
+  if(!/[а-яё]/i.test(ru)||ru.length>100||/[<>]/.test(ru))throw Error('В newWords нужны переводы для '+unknown.join(', ')+'.')
+  return {en,ru}
+ })
+}
+function showWords313(t){
+ if(!Array.isArray(t?.newWords)||!t.newWords.length)return
+ const box=document.createElement('details')
+ box.className='words313'
+ const title=document.createElement('summary')
+ title.textContent='Новые слова · '+t.newWords.length
+ box.append(title)
+ for(const {en,ru} of t.newWords){
+  const row=document.createElement('div'),word=document.createElement('b'),meaning=document.createElement('span'),add=document.createElement('button')
+  word.textContent=en;meaning.textContent=ru;add.type='button'
+  function sync(){
+   const exists=data.words.some(w=>w.en.toLowerCase().trim().replace(/’/g,"'")===en)
+   add.disabled=exists;add.textContent=exists?'✓':'+'
+   add.title=exists?'В словаре':'Добавить в словарь'
+   add.setAttribute('aria-label',add.title+' — '+en)
+   return exists
+  }
+  sync()
+  add.onclick=()=>{
+   if(sync())return
+   let id=Date.now()
+   while(data.words.some(w=>w.id===id))id++
+   data.words.push({id,en,ru,custom:true,added31:Date.now(),added:Date.now(),due:0,interval:0,seen:0})
+   if(!persist()){data.words.pop();return}
+   sync();renderStats();renderHome();window.refreshVocabulary?.()
+  }
+  row.append(word,meaning,add);box.append(row)
+ }
+ $('src31').after(box)
 }
 function store(t){(data.trans31??=[]).unshift(t);persist();translation(t)}
 function repeat(t){store({...t,date:Date.now(),edits:null,answer:'',summary:'',fav:false})}
@@ -292,13 +253,14 @@ function translation(t){
  root.querySelector('.filters31').after(help311)
  $('trBack').onclick=home
  $('story31').textContent=t?.title||'Текст с Лексом'
- $('src31').textContent=t?source(t):'Выбери направление, тему и длину. Лекс использует пройденную грамматику и знакомые слова.'
+ $('src31').textContent=t?source(t):'Выбери направление, тему и длину. Лекс использует пройденную грамматику. Под рассказом появится перевод новых слов.'
+ showWords313(t)
  const note=msg=>{status.innerHTML=lexArt('pen','cat31')+'<section>'+esc(msg)+'</section>'}
  note(t?'Черновик сохраняется автоматически.':'Лекс составит связный текст по пройденным темам.')
  if(!t){
  const k=knowledge()
  const help=document.createElement('details')
- help.innerHTML='<summary>Словарь Лекса · '+k.words.size+' слов и форм</summary><p>Лекс использует слова из верных ответов, знакомые формы из пройденных юнитов и отметки «Знаю» в словаре. Чтобы исключить слово, сними отметку в словаре.</p><p>'+esc([...k.words].sort().join(', '))+'</p>'+btn('toWords31','Открыть словарь →')
+ help.innerHTML='<summary>Словарь Лекса · '+k.words.size+' слов и форм</summary><p>Лекс использует слова из верных ответов, знакомые формы из пройденных юнитов и отметки «Знаю» в словаре. До трёх новых слов могут появиться с переводом.</p><p>'+esc([...k.words].sort().join(', '))+'</p>'+btn('toWords31','Открыть словарь →')
  $('src31').after(help);$('toWords31').onclick=()=>goto('vocab')
  a.disabled=true;$('generate31').hidden=true;save.textContent='Доступно тем — '+data.units.length}
  if(t&&!checked){a.value=t.answer;send.disabled=!a.value.trim();a.oninput=()=>{t.answer=a.value;send.disabled=!a.value.trim();persist();save.textContent='✓ Черновик сохранён'}}
@@ -323,7 +285,7 @@ function translation(t){
   $('toggleEdits').onchange=mark;mark()
  }
  let pending=false
- async function run(generate,confirmed=[]){
+ async function run(generate){
   if(pending)return
   const dir=+$('dir31').value,topic=+$('topic31').value,size=+$('length31').value
   if(!generate&&t&&(dir!==t.dir||topic!==t.topic||size!==t.size)){note('Параметры изменены. Нажми «Новый текст» или верни исходные настройки.');return}
@@ -337,32 +299,10 @@ function translation(t){
   try{
    if(generate){
     const k=knowledge()
-    confirmed.forEach(w=>k.words.add(w))
     if(!k.units.length||k.words.size<4)throw Error('Пока мало материала. Заверши юнит и повтори слова в словаре.')
-    const plan=profile311(k),pool=starter311(k,topic).filter(o=>{
-     try{checkStory(o,k);return true}catch{return false}
-    })
-    const base312=new Set(tokens(expand311("I am is are he she you it we they not my your his her its our their yes no what who where how here there that a an I'm they're he's aren't isn't what's where's here's that's there's nina")))
-    if(plan.guard&&!pool.length&&k.units.includes(1)&&!confirmed.length&&![...k.words].some(w=>!tokens(expand311(w)).every(x=>base312.has(x)))){
-     const glossary={sister:'сестра',mother:'мама',brother:'брат',father:'папа',ready:'готов',late:'опоздавший',early:'рано',busy:'занят',free:'свободен',today:'сегодня',now:'сейчас',doctor:'врач',teacher:'учитель',student:'студент',architect:'архитектор',room:'комната',new:'новый',small:'маленький',bright:'светлый',here:'здесь',tired:'уставший',hungry:'голодный',train:'поезд',ticket:'билет',bag:'сумка'}
-     const possible=new Set([...k.words,...Object.keys(glossary)])
-     for(const w of data.words)if(w.known===false)tokens(w.en).forEach(x=>possible.delete(x))
-     const missing=starter311({...k,words:possible},topic).map(o=>[...new Set(tokens(o.en).filter(w=>!k.words.has(w)))]).sort((a,b)=>a.length-b.length)[0]
-     if(missing?.length){
-      if(!k.units.includes(2))for(const word of ['ready','tired','now'])if(possible.has(word)&&!k.words.has(word)&&!missing.includes(word))missing.push(word)
-      note('Для короткого текста пригодятся слова '+missing.map(w=>w+' — '+glossary[w]).join(', ')+'. Разрешить их только для этого задания?')
-      status.querySelector('section').insertAdjacentHTML('beforeend','<br>'+btn('allow311','Знаю, создать текст'))
-      $('allow311').onclick=()=>run(true,+$('topic31').value===topic?missing:[])
-      return
-     }
-     throw Error('Отметь знакомые слова в словаре или выбери свободную тему.')
-    }
-    const scenes=['разговор об одном родственнике или семейном деле','одна бытовая ситуация','один этап поездки','один рабочий эпизод','один проект или комната','одна простая ситуация']
-    const request={topic:topics[topic]+' — '+scenes[topic]+'. Один герой или два собеседника. Завязка, развитие и завершение. Каждая реплика продолжает предыдущую. Допустим короткий диалог. Без перечня фактов, смены темы и фраз ради длины. Заголовок точно отражает содержание.',size:sizes[size],grammar:plan.grammar,scope:plan.scope,words:shuffleArray([...k.words]).slice(0,500)}
-    request.topic+=' Придумай новую связную сцену. Используй минимум два разных предложения. Сначала проверь смысл, эквивалентность обеих версий и все слова. Не смешивай профессии, квартиру и еду. Не повторяй прошлые сюжеты.'
-    request.recent=(data.trans31||[]).filter(o=>o.topic===topic).slice(0,4).map(o=>String(o.en).slice(0,160))
-    request.size+=' — ориентир. При нехватке слов достаточно 2–4 связанных коротких фраз.'
-    if(plan.guard)request.scope+=k.units.includes(2)?' Короткий диалог или рассказ.':' Только утверждения или отрицания. Без вопросов даже в русском тексте.'
+    const plan=profile311(k),[min,max]=ranges313[size]
+    const request={topic:topics[topic],size:min+'–'+max+' английских слов',grammar:plan.grammar,scope:plan.scope,words:[...k.words].sort((a,b)=>a.length-b.length).slice(0,850),recent:(data.trans31||[]).filter(o=>o.topic===topic).slice(0,4).map(o=>String(o.en).slice(0,160))}
+    while(request.words.length&&JSON.stringify(request).length>13000)request.words.splice(-50)
     let story,reason=''
     for(let i=0;i<2;i++){
      if(controller.signal.aborted)return
@@ -379,9 +319,9 @@ function translation(t){
       continue
      }
      try{
-      checkStory(candidate,k)
+      const newWords=checkStory(candidate,k,size)
       if(request.recent.includes(candidate.en)||data.trans31?.some(o=>o.en===candidate.en))throw Error('Такой текст уже был.')
-      story={...candidate,scene:plan.guard,adapted:tokens(candidate.en).length<[30,70,120][size]}
+      story={...candidate,newWords}
       break
      }catch(e){
       reason=e.message
@@ -389,13 +329,8 @@ function translation(t){
      }
     }
     if(controller.signal.aborted)return
-    if(!story){
-     if(!pool.length)throw Error(/лимит/i.test(reason)?reason:'Не получилось составить текст по изученному материалу. Попробуй свободную тему или отметь знакомые слова в словаре.')
-     story=pair311({en:''},k,size,topic,pool)
-     checkStory(story,k)
-     story.reserve=true
-    }
-    const next={date:Date.now(),dir,topic,size,reserve:!!story.reserve,scene:!!story.scene,scope311:k.units,adapted:story.adapted,ru:story.ru,en:story.en,title:story.title,answer:''}
+    if(!story)throw Error(/лимит/i.test(reason)?reason:'Не получилось составить связный рассказ по изученным темам. '+(size?'Выбери более короткий текст.':'Попробуй другую тему или отметь знакомые слова в словаре.'))
+    const next={date:Date.now(),dir,topic,size,scope311:k.units,newWords:story.newWords,ru:story.ru,en:story.en,title:story.title,answer:''}
     if(status.isConnected)store(next);else{(data.trans31??=[]).unshift(next);persist()}
    }else{
     const k=knowledge()
