@@ -48,7 +48,7 @@ $('mark313').onclick=()=>{
  if(!n)return
  const message=data.manual313?.[n]?'Отменить ручную отметку Unit '+n+'? Ответы и черновики сохранятся.':'Засчитать Unit '+n+' как изученный? Он войдёт в статистику, повторение и темы Лекса.'
  if(!confirm(message)||!manual313(n))return
- renderUnits();renderRoute();renderHome();renderStats()
+ window.importWords32?.();renderUnits();renderRoute();renderHome();renderStats()
 }
 function renderRoute(focus=false){
  const n=selectedUnit(),root=$('routePanel'),scroll=$('blockSide').scrollTop

@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('node:assert')
-const script=fs.readFileSync(__dirname+'/../cloudflare/Lex_Worker_3.1.3.txt','utf8')
+const script=fs.readFileSync(__dirname+'/../cloudflare/Lex_Worker_3.2.0.txt','utf8')
 let seen313=false
 const main=new Function('fetch',script.replace('export default','return'))(async(url,params)=>{
  if(url.includes('siteverify'))return Response.json({success:true,hostname:'cxddff99-dot.github.io',action:'lex_chat'})

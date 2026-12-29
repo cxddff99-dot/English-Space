@@ -80,6 +80,31 @@ function history(){
 const directions=['Русский → Английский','Английский → Русский'],topics=['Семья','Повседневная жизнь','Путешествия','Работа','Архитектура и дизайн','Свободная тема'],sizes=['Короткий · 30–50 слов','Средний · 70–100 слов','Длинный · 120–150 слов']
 const source=t=>t.dir?t.en:t.ru
 const tokens=s=>s.toLowerCase().replace(/’/g,"'").match(/[a-z]+(?:'[a-z]+)*/g)||[]
+// Keep the 3.2.0 Worker contract. Rank the entire eligible pool before sampling.
+const storyThemes321=[
+ ['Семья','birthday dinner breakfast home house room kitchen garden photo love friend happy together visit help cook gift present party dog cat weekend school'],
+ ['Дом Еда Одежда','morning evening night day week weekend breakfast lunch dinner shower bed walk read wash shop cook clean coffee tea buy sleep wake bus school park'],
+ ['Путешествия','city street country beach river mountain park museum suitcase money price sea island camp beach town bridge market restaurant room summer winter walk'],
+ ['Работа','computer laptop email phone desk meeting report message call write plan design customer order shop printer school hospital busy late morning lunch finish start'],
+ ['Архитектура','architect designer room house home door window light garden drawing draw sketch art picture paint color colour furniture chair table sofa kitchen bedroom balcony park street']
+].map(([categories,extra])=>({categories:categories.split(' '),extra:new Set(extra.split(' '))}))
+function storySupport321(k,topic,recent){
+ const personal=vocabulary32.makeMap()
+ const available=k.support.map(en=>vocabulary32.dict.get(en)).filter(Boolean)
+ const used=new Set(tokens(recent.join(' ')).map(vocabulary32.lemma))
+ const likely=w=>!!personal.get(w.en)?.likely32
+ function rank(theme){
+  return available.filter(w=>theme.categories.includes(w.topic)||theme.extra.has(w.en))
+   .map(w=>({en:w.en,score:(likely(w)?100:0)+(used.has(w.en)?0:35)+
+     (theme.categories.includes(w.topic)?15:0)+(w.level==='A1'?6:w.level==='A2'?4:0)+Math.random()*12}))
+   .sort((a,b)=>b.score-a.score)
+ }
+ if(storyThemes321[topic])return rank(storyThemes321[topic]).slice(0,36).map(w=>w.en)
+ // A free topic may use several clusters. Alternate them to avoid frequency bias.
+ const groups=shuffleArray(storyThemes321.map(rank)),out=new Set()
+ for(let i=0;i<36&&out.size<36;i++)for(const g of groups)if(g[i]&&out.size<36)out.add(g[i].en)
+ return [...out].sort((a,b)=>Number(personal.get(b)?.likely32===true)-Number(personal.get(a)?.likely32===true))
+}
 function knowledge(){
  const units=[...new Set(data.units.filter(n=>Number.isInteger(n)&&n>=1&&n<=115))]
  const words=new Set(data.words.filter(w=>w.known??(w.interval>0)).flatMap(w=>tokens(w.en)))
@@ -102,7 +127,15 @@ function knowledge(){
  if(units.includes(60))tokens('my your our their his her its').forEach(w=>words.add(w))
  if(units.includes(65))tokens('a an').forEach(w=>words.add(w))
  for(const w of data.words)if(w.known===false)tokens(w.en).forEach(s=>words.delete(s))
- return {units,words}
+ const support=[]
+ if(typeof vocabulary32!=='undefined'){
+  const personal=vocabulary32.makeMap()
+  for(const w of vocabulary32.list){
+   const personalWord=personal.get(w.en)
+   if(!words.has(w.en)&&personalWord?.known!==false&&(personalWord?.likely32||w.level==='A1'))support.push(w.en)
+  }
+ }
+ return {units,words,support}
 }
 // The completed unit IDs are the only source of grammar permissions.
 function profile311(k){
@@ -176,11 +209,11 @@ function checkStory(t,k,size){
  if(blocked.length)throw Error('Убери конструкции из юнитов '+blocked.join(', ')+'.')
  audit312(t,k)
  const unknown=[...new Set(tokens(expand311(t.en)).filter(w=>!k.words.has(w)))]
- if(unknown.length>3)throw Error('Оставь максимум три новые формы из списка '+unknown.slice(0,20).join(', ')+'. Остальные замени знакомыми.')
+ if(unknown.length>[5,8,12][size])throw Error('Лимит новых форм — '+[5,8,12][size]+'. Сократи список '+unknown.slice(0,20).join(', ')+'. Остальные замени знакомыми.')
  const glossary=Array.isArray(t.newWords)?t.newWords:[]
  return unknown.map(en=>{
   const entry=glossary.find(x=>typeof x?.en==='string'&&x.en.trim().toLowerCase().replace(/’/g,"'")===en)
-  const ru=typeof entry?.ru==='string'?entry.ru.trim():''
+  const ru=typeof entry?.ru==='string'?entry.ru.trim():(k.support?.includes(en)?vocabulary32.dict.get(en)?.ru||'':'')
   if(!/[а-яё]/i.test(ru)||ru.length>100||/[<>]/.test(ru))throw Error('В newWords нужны переводы для '+unknown.join(', ')+'.')
   return {en,ru}
  })
@@ -196,7 +229,7 @@ function showWords313(t){
   const row=document.createElement('div'),word=document.createElement('b'),meaning=document.createElement('span'),add=document.createElement('button')
   word.textContent=en;meaning.textContent=ru;add.type='button'
   function sync(){
-   const exists=data.words.some(w=>w.en.toLowerCase().trim().replace(/’/g,"'")===en)
+   const exists=data.words.some(w=>!w.likely32&&w.en.toLowerCase().trim().replace(/’/g,"'")===en)
    add.disabled=exists;add.textContent=exists?'✓':'+'
    add.title=exists?'В словаре':'Добавить в словарь'
    add.setAttribute('aria-label',add.title+' — '+en)
@@ -205,6 +238,8 @@ function showWords313(t){
   sync()
   add.onclick=()=>{
    if(sync())return
+   const probable=data.words.find(w=>w.likely32&&vocabulary32.key(w)===en)
+   if(probable){vocabulary32.put(probable,'','study');persist();sync();renderHome();renderStats();return}
    let id=Date.now()
    while(data.words.some(w=>w.id===id))id++
    data.words.push({id,en,ru,custom:true,added31:Date.now(),added:Date.now(),due:0,interval:0,seen:0})
@@ -260,7 +295,7 @@ function translation(t){
  if(!t){
  const k=knowledge()
  const help=document.createElement('details')
- help.innerHTML='<summary>Словарь Лекса · '+k.words.size+' слов и форм</summary><p>Лекс использует слова из верных ответов, знакомые формы из пройденных юнитов и отметки «Знаю» в словаре. До трёх новых слов могут появиться с переводом.</p><p>'+esc([...k.words].sort().join(', '))+'</p>'+btn('toWords31','Открыть словарь →')
+ help.innerHTML='<summary>Словарь Лекса · '+k.words.size+' слов и форм</summary><p>Лекс использует слова из верных ответов, знакомые формы из пройденных юнитов и отметки «Знаю» в словаре. Лекс может добавить до 5, 8 или 12 новых слов с переводом в зависимости от длины текста. Среди них могут быть слова A1 и слова со статусом «Вероятно знаю».</p><p>'+esc([...k.words].sort().join(', '))+'</p>'+btn('toWords31','Открыть словарь →')
  $('src31').after(help);$('toWords31').onclick=()=>goto('vocab')
  a.disabled=true;$('generate31').hidden=true;save.textContent='Доступно тем — '+data.units.length}
  if(t&&!checked){a.value=t.answer;send.disabled=!a.value.trim();a.oninput=()=>{t.answer=a.value;send.disabled=!a.value.trim();persist();save.textContent='✓ Черновик сохранён'}}
@@ -301,7 +336,8 @@ function translation(t){
     const k=knowledge()
     if(!k.units.length||k.words.size<4)throw Error('Пока мало материала. Заверши юнит и повтори слова в словаре.')
     const plan=profile311(k),[min,max]=ranges313[size]
-    const request={topic:topics[topic],size:min+'–'+max+' английских слов',grammar:plan.grammar,scope:plan.scope,words:[...k.words].sort((a,b)=>a.length-b.length).slice(0,850),recent:(data.trans31||[]).filter(o=>o.topic===topic).slice(0,4).map(o=>String(o.en).slice(0,160))}
+    const request={newLimit:[5,8,12][size],topic:topics[topic],size:min+'–'+max+' английских слов',grammar:plan.grammar,scope:plan.scope,words:[...k.words].sort((a,b)=>a.length-b.length).slice(0,850),recent:(data.trans31||[]).filter(o=>o.topic===topic).slice(0,4).map(o=>String(o.en).slice(0,160))}
+    request.support=storySupport321(k,topic,request.recent)
     while(request.words.length&&JSON.stringify(request).length>13000)request.words.splice(-50)
     let story,reason=''
     for(let i=0;i<2;i++){
@@ -339,7 +375,18 @@ function translation(t){
     const r=await lexUI.task('correct',{grammar:plan.grammar,scope:plan.scope,direction:directions[t.dir],original:source(t),reference:t.dir?t.ru:t.en,answer:t.answer},controller.signal)
     if(controller.signal.aborted)return
     if(t.answer!==a.value)throw Error('Текст изменился. Проверь обновлённый перевод.')
-    t.edits=reviewed311(t,r,k);t.summary=String(r.summary||'');t.date=Date.now();persist()
+    t.edits=reviewed311(t,r,k);t.summary=String(r.summary||'');t.date=Date.now()
+    if(!t.dir&&!t.edits.length&&typeof vocabulary32!=='undefined'){
+     const idx=vocabulary32.makeMap()
+     for(const en of new Set(tokens(expand311(t.answer)))){
+      const w=idx.get(en)
+      if(!w?.likely32)continue
+      const examples=w.evidence32??=[]
+      if(!examples.includes(t.en))examples.push(t.en)
+      if(examples.length>=2){vocabulary32.put(w,'','yes',idx);delete w.evidence32}
+     }
+    }
+    persist()
     if(status.isConnected)translation(t)
    }
   }catch(e){if(!controller.signal.aborted&&status.isConnected)note(e.message)}

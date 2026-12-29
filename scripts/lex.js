@@ -160,8 +160,8 @@ async function ask(body,receive){
   sitekey=init.sitekey;taskSupport=init.tasks31;stories313=init.stories313;
  }
  try{
-  if(body.task==='generate'&&!stories313){sitekey='';return {error:'Для новых рассказов обнови Lex Worker до версии 3.1.3.'}}
-  if(body.task&&!taskSupport)return {error:'Для перевода и проверки обнови Lex Worker до версии 3.1.3.'}
+  if(body.task==='generate'&&!stories313){sitekey='';return {error:'Для новых рассказов обнови Lex Worker до версии 3.2.0.'}}
+  if(body.task&&!taskSupport)return {error:'Для перевода и проверки обнови Lex Worker до версии 3.2.0.'}
   const token=await verify();
   if(body.task&&signal31?.aborted)return {error:'Отменено'};
   const result=await request({...body,token},receive);
@@ -231,7 +231,7 @@ function screen(){
    }
   }
  }else if(page==='page-vocab'){
-  const word=text(document.querySelector('.vopen .vrow b, .vflip b'));
+  const word=text(document.querySelector('.voc32 .detail32 .target32, .vopen .vrow b, .vflip b'));
   topic=word?'Словарь · '+word:'Словарь';
   detail=word?'Текущее слово: '+word+' — '+(data.words.find(w=>w.en===word)?.ru||''):'Слово не выбрано. Для повторения: '+data.words.slice(-6).map(w=>w.en).join(', ');
   actions=word?['Примеры употребления','Синонимы','Как запомнить?']:['Проверь слова','Как запоминать?','Дай новые слова'];

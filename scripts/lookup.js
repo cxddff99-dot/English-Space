@@ -61,10 +61,11 @@ document.addEventListener('click',e=>{
  pop.innerHTML='<div><b>'+esc(word)+'</b> '+(ph?'<small>/'+esc(ph)+'/</small>':'')+'<div>'+(ru?esc(ru):'<input class="field" placeholder="Введи перевод" maxlength="160" aria-label="Свой перевод">')+'</div>'+(base!==k?'<small>→ '+esc(base)+'</small>':'')+'</div><button type="button" aria-label="Добавить в словарь"><span>+</span></button>'
  const add=pop.querySelector('button')
  function checked(){add.disabled=true;add.setAttribute('aria-label','В словаре');add.firstChild.textContent='✓'}
- if(stored)checked()
+ if(stored&&!stored.likely32)checked()
  add.onclick=()=>{
   const translation=ru||pop.querySelector('input').value.trim()
   if(!translation){pop.querySelector('input').focus();return}
+  if(stored?.likely32){vocabulary32.put(stored,"","study");if(persist())checked();return}
   if(!lookup(base)&&!lookup(k)){
    const item={id:Date.now(),en:base==='i'?'I':base,ru:entry(base)?.[0]||translation,ipa:entry(base)?.[1]||'',custom:true,added31:Date.now(),due:0,interval:0,seen:0,sourceUnit:unit,added:Date.now(),example:context,exampleRu:pair||''}
    data.words.push(item)

@@ -69,7 +69,7 @@ function render(root){
   const passed=len?data.units.filter(n=>data.unitReviews?.[n]?.completed&&inRange(localDay(new Date(data.unitReviews[n].completed)))).length:data.units.length
   out+=metric([['Время занятий',fmt(total),delta(Math.round((total-secs(prevA,prevB))/60),' мин')],['Ответы',q.total,delta(q.total-old.total)],['Точность',percent(q.right,q.total),change],['Пройдено юнитов',passed,'Всего '+data.units.length+' из 115'],['Дней занятий',times.length,len?'из '+len:'']])
   out+=pair(title('Время занятий')+plot(labels,buckets.map(g=>Math.round(secs(g.k,g.last)/60)),'В минутах · выбери столбец'),title('Результаты')+'<section class="row31">'+donut(percent(q.right,q.total),q.total?100*q.right/q.total:0,'точность')+'<section>'+row('Верно',q.right)+row('С ошибками',q.total-q.right,'tab:3')+row('Всего',q.total)+'</section></section>')
-  out+='<div id="day31"></div>'+row('Добавлено слов',data.words.filter(w=>w.added31&&inRange(localDay(new Date(w.added31)))).length,'tab:2')
+  out+='<div id="day31"></div>'+row('Добавлено слов',data.words.filter(w=>!w.likely32&&w.added31&&inRange(localDay(new Date(w.added31)))).length,'tab:2')
   if(topics.length)out+=row('Больше всего ошибок',name(weak)+' →','tab:3')
   const msg=q.total?'Верно '+q.right+' из '+q.total+'. '+(change?'Изменение точности за период — '+change+'. ':'')+(topics.length?'Стоит повторить '+name(weak)+'.':'Можно закрепить пройденное.'):'Начни с короткой тренировки. Результаты появятся после проверки.'
   out+=tip('<strong>Лекс · итоги периода</strong><p>'+msg+'</p>'+btn('Обсудить с Лексом →','chat'),btn('Повторить Unit '+weak,'train:'+weak,'primary'))
@@ -84,7 +84,8 @@ function render(root){
   const next=review&&review.step<reviewIntervals.length?label(new Date(review.completed+reviewIntervals[review.step]*864e5)):'—'
   out+=pair(list('Курс за выбранный период',units.filter(k=>by(k).length).map(k=>row(name(k),by(k).filter(r=>r.state===1).length+' / '+by(k).length+'　'+ratio(by(k)),'unit:'+k))),title(name(n))+row('Статус в курсе',states[color(n)]+(passed.has(n)&&data.manual313?.[n]?' · вручную':''))+row('Последний результат за всё время',data.lessonResults?.[n]?.pct!=null?data.lessonResults[n].pct+'%':'—')+row('Первый результат за период',scores31.at(-1)||'—')+row('Последний за период',scores31[0]||'—')+row('Время занятий',fmt(sum(times.map(day=>data.time31?.[day]?.unit?.[n]||0))))+row('Следующее повторение',next)+btn('Потренироваться →','train:'+n,'primary'))
  }else if(tab===2){
-  const words=data.words,known=words.filter(w=>w.known??(w.interval>0)).length,log=(data.wordLog31||[]).filter(a=>inRange(localDay(new Date(a[0])))),right=log.filter(a=>a[2]).length
+  const words=data.words.filter(w=>!w.likely32),known=words.filter(w=>w.known??(w.interval>0)).length,log=(data.wordLog31||[]).filter(a=>inRange(localDay(new Date(a[0])))),right=log.filter(a=>a[2]).length
+  out+=row('Вероятно знаю · вне зачёта',data.words.filter(w=>w.likely32).length+' →','likely32')
   const hard=[...new Set(log.filter(a=>!a[2]).map(a=>a[1]))].map(w=>[w,log.filter(a=>a[1]===w&&!a[2]).length]).sort((a,b)=>b[1]-a[1])
   out+=metric([['Слов сейчас',words.length,'+'+words.filter(w=>w.added31&&inRange(localDay(new Date(w.added31)))).length+' за период'],['Вспомнил',known,percent(known,words.length)+' словаря'],['В процессе',words.length-known,'Повторить '+dueWords().length],['Запоминание',percent(right,log.length),right+' из '+log.length]])
   const week=Array.from({length:7},(_,i)=>date(now,i))
@@ -125,6 +126,7 @@ function render(root){
   if(cmd==='next')tab===4?year=Math.min(now.getFullYear(),year+1):offset=Math.max(0,offset-1)
   if(cmd==='train'){goto('practice');return practice26.launch('units',name(v),[v])}
   if(cmd==='retry'){goto('practice');return practice26.fix((focus?by(focus,mistakes):mistakes))}
+  if(cmd==='likely32'){goto('vocab');return window.openLikely32()}
   if(cmd==='vocab'){goto('vocab');return openVocabulary(3)}
   if(cmd==='chat'){
    const r=(focus?by(focus,mistakes):mistakes)[ix]
@@ -132,12 +134,12 @@ function render(root){
   }
   if(cmd==='words'){
    const day=localDay(date(now,v))
-   $('day31').textContent=label(date(now,v))+' · '+(data.words.filter(w=>v?localDay(new Date(w.due||0))===day:!w.due||localDay(new Date(w.due))<=day).map(w=>w.en).join(', ')||'Нет повторений');return
+   $('day31').textContent=label(date(now,v))+' · '+(data.words.filter(w=>!w.likely32).filter(w=>v?localDay(new Date(w.due||0))===day:!w.due||localDay(new Date(w.due))<=day).map(w=>w.en).join(', ')||'Нет повторений');return
   }
   if(cmd==='day'){
    const k=tab===4?localDay(selectedDay[v]):buckets[v].k,last=tab===4?k:buckets[v].last
    const c=calc(k,last),us=[...new Set(all.filter(r=>r.day>=k&&r.day<=last).map(r=>r.n))]
-   $('day31').textContent=label(new Date(k+'T12:00'))+(last===k?'':' – '+label(new Date(last+'T12:00')))+' · '+fmt(secs(k,last))+' · Верно '+c.right+' из '+c.total+(us.length?' · Юниты '+us.join(', '):'')+(tab===2?' · Добавлено слов '+data.words.filter(w=>w.added31&&localDay(new Date(w.added31))>=k&&localDay(new Date(w.added31))<=last).length:'')+(tab===4?' '+Object.entries(data.time31?.[k]?.sections||{}).map(([s,t])=>s+' '+fmt(t)).join(' · '):'');return
+   $('day31').textContent=label(new Date(k+'T12:00'))+(last===k?'':' – '+label(new Date(last+'T12:00')))+' · '+fmt(secs(k,last))+' · Верно '+c.right+' из '+c.total+(us.length?' · Юниты '+us.join(', '):'')+(tab===2?' · Добавлено слов '+data.words.filter(w=>!w.likely32&&w.added31&&localDay(new Date(w.added31))>=k&&localDay(new Date(w.added31))<=last).length:'')+(tab===4?' '+Object.entries(data.time31?.[k]?.sections||{}).map(([s,t])=>s+' '+fmt(t)).join(' · '):'');return
   }
   render(root)
  }
