@@ -137,14 +137,18 @@ function knowledge(){
  }
  return {units,words,support}
 }
-// The completed unit IDs are the only source of grammar permissions.
+// This allowance belongs only to translation practice. Never merge it into data.units.
+const helper323='a an the and but or because so in on at with for then also first finally'.split(' ')
+const helperIds323=new Set([65,66,69,97,106,111])
+const helperScope323='Вспомогательная грамматика разрешена с первого урока: артикли a, an, the; простые связки and, but, or, because, so (поэтому); предлоги in, on, at, with, for; слова then, also, first, finally; простое множественное число существительных. Это не разрешает другие времена, модальные глаголы, условные конструкции или сложные обороты.'
 function profile311(k){
  const ids=k.units
  const guard=ids.every(n=>[1,2,60,65,66,74,85,64].includes(n))
  const allowed=ids.map(n=>[n,allUnits[n-1].title])
- const scope=guard?'Только короткие самостоятельные предложения с am, is, are для профессии, описания и состояния. Вопросы только при наличии 2. Притяжательные формы только с 60. A/an только с 65. Другие глаголы, союзы и предлоги исключены.':'Используй только указанные пройденные конструкции. Не усложняй верный перевод.'
+ const scope=helperScope323+' '+(guard?'Основной глагол только be в настоящем времени. Можно соединять описания и состояния. Притяжательные формы только с 60.':'Основные конструкции только из пройденных юнитов. Не усложняй верный перевод.')
  return {grammar:allowed,scope,guard}
 }
+const grammar323=plan=>({completed:plan.grammar,auxiliary:helper323.concat('simple noun plurals')})
 function expand311(s){
  return s.toLowerCase().replace(/[’‘]/g,"'").replace(/\bi'm\b/g,'i am').replace(/\b(we|you|they)'re\b/g,'$1 are').replace(/\b(he|she|it|who|where|how|what|here|that|there)'s\b/g,'$1 is').replace(/\b(are|is|was|were|do|does|did|have|has)n't\b/g,'$1 not').replace(/\s+/g,' ').trim()
 }
@@ -166,7 +170,7 @@ const rules311=[
 ]
 function outside311(s,k){
  const t=expand311(s)
- const denied=rules311.filter(([n,re])=>!k.units.includes(n)&&re.test(t)).map(([n])=>n)
+ const denied=rules311.filter(([n,re])=>!helperIds323.has(n)&&!k.units.includes(n)&&re.test(t)).map(([n])=>n)
  if(!k.units.includes(2)&&/(?:^|[.!?] )(?:where |who |how |what )?(?:am|is|are) [^.!?]*\?/.test(t))denied.push(2)
  if(!k.units.includes(5)&&/\b(?:i|you|we|they|she|he) (?:stand|stands|like|likes|work|works|live|lives|know|knows|want|wants)\b/.test(t))denied.push(5)
  return denied
@@ -177,7 +181,7 @@ function reviewed311(t,r,k){
  let answer=t.answer
  for(const e of [...edits].reverse())answer=answer.slice(0,e.pos)+e.to+answer.slice(e.pos+e.from.length)
  if(profile311(k).guard&&(t.scene||t.newWords)){
-  const familiar=new Set([...k.words,...tokens(expand311(t.en+' '+t.answer))])
+  const familiar=new Set([...helper323,...k.words,...tokens(expand311(t.en+' '+t.answer))])
   if(tokens(expand311(answer)).some(w=>!familiar.has(w))||outside311(answer,k).length)throw Error('Предложенная правка выходит за рамки задания. Черновик сохранён без оценки. Вариант по заданию — '+t.en)
  }
  const original=new Set(outside311(t.answer,k))
@@ -191,10 +195,9 @@ function reviewed311(t,r,k){
 function audit312(t,k){
  const en=expand311(t.en),lines=en.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean)
  if(lines.length<2||new Set(lines).size!==lines.length||t.ru.split(/[.!?]+/).filter(x=>x.trim()).length<2)throw Error('Нужны разные связанные предложения в обеих версиях.')
- if(!k.units.includes(66)&&/\b(?:parents|brothers|sisters|friends|cats|dogs|books|teachers|doctors|students|rooms|houses|children|twins|colleagues)\b/.test(en))throw Error('Упрости множественное число.')
  if(profile311(k).guard){
-  const basic=/^(?:(?:yes|no)[, ]+)?(?:(?:who |what |where |how )?(?:am|is|are) .+|.+ (?:am|is|are)(?: .*)?)$/
-  if(!Array.isArray(t.units)||!t.units.map(Number).includes(1)||lines.some(l=>!basic.test(l)||l.split(/\s+/).length>9||(l.match(/\b(?:am|is|are)\b/g)||[]).length!==1)||/\b(?:in|at|on|to|of|for|by|from|into|about|as|very much|like|likes|works|live|go|goes|have|has|do|does|did|get|want|want[s]|need|play|love|read|eat|drink|there|\w+ing)\b/.test(en))throw Error('Только простые фразы с am/is/are, по одной конструкции в каждом предложении.')
+  const basic=/\b(?:am|is|are)\b/
+  if(!t.units.map(Number).includes(1)||lines.some(l=>!basic.test(l))||/\b(?:like|likes|works|live|go|goes|have|has|do|does|did|get|want|wants|need|play|love|read|eat|drink|there)\b/.test(en))throw Error('Для этой темы подходят только описания и состояния с am/is/are. Объединяй их простыми связками.')
   if(!k.units.includes(2)&&(/[?]/.test(t.en+t.ru)||lines.some(l=>/^(?:who |what |where |how )?(am|is|are) /.test(l))))throw Error('Вопросы ещё не пройдены.')
  }
 }
@@ -208,29 +211,31 @@ const restricted322=[
 ]
 function storyPlan322(k,plan,min,max){
  const has=n=>k.units.includes(n)
- const forbidden=new Set(restricted322.filter(([n])=>!has(n)).flatMap(([,s])=>s.split(' ')))
+ const forbidden=new Set(restricted322.filter(([n])=>!helperIds323.has(n)&&!has(n)).flatMap(([,s])=>s.split(' ')))
  const avoid=[]
- if(!has(106))avoid.push('in/at/on + the/my/our/your/a/an')
  if(!has(37))avoid.push('there is/are')
  if(!has(9))avoid.push('have/has для обладания')
  if(!has(26))avoid.push('going to')
- if(!has(66))avoid.push('множественное число существительных')
- const scope=[plan.scope,'Цель — '+Math.round((min+max)/2)+' английских слов. Придумай одну маленькую сцену. Пиши короткими фразами. Повторяй ключевые слова, меняй действия или состояния. Не перечисляй факты.',
+ const scope=[plan.scope,'Цель — '+Math.round((min+max)/2)+' английских слов. Сначала молча придумай одну жизненную ситуацию: чего хочет герой, что неожиданно меняется, как герой реагирует и чем всё заканчивается. Концовка должна отвечать на начало. Затем вырази этот сюжет доступной грамматикой. Выбирай только детали, влияющие на происходящее. Не описывай каждое движение, не вводи случайные предметы в финале. Чередуй длину предложений и их начало, соединяй связанные мысли, не повторяй подряд Я / I. Вместо цепочки «я беру… я открываю… я ем…» покажи мотив или реакцию. Перечитай обе версии отдельно. Отредактируй русский как естественный рассказ без кальки, оставь одинаковый смысл и возможность перевода изученными средствами.',
  has(60)?'Для уже названных предметов можно использовать my, his, her, our.':'',
  has(3)?'Для действий сейчас подходит am/is/are + глагол с -ing.':'',
  has(5)?'Для привычек подходит Present Simple.':'',
  forbidden.size?'Не используй даже как связки: '+[...forbidden].join(', ')+'.':'',
  avoid.length?'Исключи: '+avoid.join('; ')+'.':'',
- 'Выбери только необходимые юниты из grammar. Поле units — массив их числовых номеров, без выдуманных номеров. В newWords дай перевод каждой формы вне words.'].filter(Boolean).join(' ')
+ 'В units только номера из grammar.completed, не включай вспомогательную грамматику. Формы множественного числа знакомых существительных допустимы. В newWords дай перевод каждой формы вне words.'].filter(Boolean).join(' ')
  return {scope,allow:s=>!forbidden.has(s)&&!outside311(s,k).length}
 }
-// Only regular present-tense forms of dictionary verbs from completed grammar.
+// Regular noun plurals and verb forms for completed tenses.
 function inflections322(k){
  const forms=new Map()
  if(typeof vocabulary32==='undefined')return forms
  const continuous=k.units.includes(3),simple=k.units.includes(5)
  for(const w of vocabulary32.list){
   const v=w.en
+  if(w.tags.includes('n')&&/^[a-z]{2,}$/.test(v)&&!/(?:man|child|person|foot|tooth|mouse|sheep|fish|goose|deer|fe|lf|sis|ium|news|rice|water|milk|bread|advice|furniture|information|money|equipment|homework|music|traffic)$/.test(v)){
+   const plural=/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(s|x|z|ch|sh)$/.test(v)?'es':'s')
+   if(!forms.has(plural))forms.set(plural,v)
+  }
   if(!w.tags.includes('v')||/^(be|can|must|may|shall|will|should|would|could|might|ought)$/.test(v))continue
   if(simple)forms.set(v==='have'?'has':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(s|x|z|ch|sh|go|do)$/.test(v)?'es':'s'),v)
   if(continuous){
@@ -253,12 +258,13 @@ function checkStory(t,k,size){
  if(count<min||count>max)throw Error('В английском тексте '+count+' слов. Нужно от '+min+' до '+max+'.')
  if(/[?]/.test(t.en+t.ru)||/(^|\n)\s*[-–—]/.test(t.ru+'\n'+t.en))throw Error('Убери вопросы и диалоги. Нужен рассказ.')
  if(!Array.isArray(t.units)||!t.units.length)throw Error('Укажи применённые юниты.')
- const blocked=[...new Set([...t.units.map(Number).filter(n=>!k.units.includes(n)),...outside311(t.en,k)])]
+ if(!t.units.some(n=>k.units.includes(Number(n))))throw Error('В рассказе должна быть хотя бы одна пройденная основная тема.')
+ const blocked=[...new Set([...t.units.map(Number).filter(n=>!k.units.includes(n)&&!helperIds323.has(n)),...outside311(t.en,k)])]
  if(blocked.length)throw Error('Убери конструкции из юнитов '+blocked.join(', ')+'.')
  audit312(t,k)
  const forms=inflections322(k)
  const excluded=new Set(data.words.filter(w=>w.known===false).map(w=>w.en.toLowerCase()))
- const unknown=[...new Set(tokens(expand311(t.en)).filter(w=>!k.words.has(w)&&(excluded.has(w)||!k.words.has(forms.get(w)))))]
+ const unknown=[...new Set(tokens(expand311(t.en)).filter(w=>!helper323.includes(w)&&!k.words.has(w)&&(excluded.has(w)||!k.words.has(forms.get(w)))))]
  if(unknown.length>[5,8,12][size])throw Error('Лимит новых форм — '+[5,8,12][size]+'. Сократи список '+unknown.slice(0,20).join(', ')+'. Остальные замени знакомыми.')
  const glossary=Array.isArray(t.newWords)?t.newWords:[]
  return unknown.map(en=>{
@@ -347,7 +353,7 @@ function translation(t){
  if(!t){
  const k=knowledge()
  const help=document.createElement('details')
- help.innerHTML='<summary>Словарь Лекса · '+k.words.size+' слов и форм</summary><p>Лекс использует слова из верных ответов, знакомые формы из пройденных юнитов и отметки «Знаю» в словаре. Лекс может добавить до 5, 8 или 12 новых слов с переводом в зависимости от длины текста. Среди них могут быть слова A1 и слова со статусом «Вероятно знаю».</p><p>'+esc([...k.words].sort().join(', '))+'</p>'+btn('toWords31','Открыть словарь →')
+ help.innerHTML='<summary>Словарь Лекса · '+k.words.size+' слов и форм</summary><p>Артикли, простые связки, базовые предлоги и множественное число доступны с первого урока. Это не меняет прогресс курса. Лекс использует слова из верных ответов, знакомые формы из пройденных юнитов и отметки «Знаю» в словаре. Лекс может добавить до 5, 8 или 12 новых слов с переводом в зависимости от длины текста. Среди них могут быть слова A1 и слова со статусом «Вероятно знаю».</p><p>'+esc([...k.words].sort().join(', '))+'</p>'+btn('toWords31','Открыть словарь →')
  $('src31').after(help);$('toWords31').onclick=()=>goto('vocab')
  a.disabled=true;$('generate31').hidden=true;save.textContent='Доступно тем — '+data.units.length}
  if(t&&!checked){a.value=t.answer;send.disabled=!a.value.trim();a.oninput=()=>{t.answer=a.value;send.disabled=!a.value.trim();persist();save.textContent='✓ Черновик сохранён'}}
@@ -389,11 +395,11 @@ function translation(t){
     if(!k.units.length||k.words.size<4)throw Error('Пока мало материала. Заверши юнит и повтори слова в словаре.')
     const plan=profile311(k),[min,max]=ranges313[size]
     const style=storyPlan322(k,plan,min,max)
-    const request={newLimit:[5,8,12][size],topic:topics[topic],size:min+'–'+max+' английских слов',grammar:plan.grammar,scope:style.scope,words:[...k.words].filter(style.allow).sort((a,b)=>a.length-b.length).slice(0,850),recent:(data.trans31||[]).filter(o=>o.topic===topic).slice(0,4).map(o=>String(o.en).slice(0,160))}
+    const request={newLimit:[5,8,12][size],topic:topics[topic],size:min+'–'+max+' английских слов',grammar:grammar323(plan),scope:style.scope,words:[...new Set([...helper323,...[...k.words].filter(style.allow).sort((a,b)=>a.length-b.length).slice(0,850)])],recent:(data.trans31||[]).filter(o=>o.topic===topic).slice(0,4).map(o=>String(o.en).slice(0,160))}
     // The existing Worker counts exact forms. Include licensed inflections explicitly.
     const extraForms=[...inflections322(k)].filter(([s,v])=>k.words.has(v)&&!k.words.has(s)&&style.allow(s)).map(([s])=>s)
     const excluded=new Set(data.words.filter(w=>w.known===false).map(w=>w.en.toLowerCase()))
-    request.words.push(...extraForms.filter(s=>!excluded.has(s)).slice(0,200))
+    request.words.push(...extraForms.filter(s=>!excluded.has(s)&&Object.hasOwn(lex28,s)).slice(0,200))
     request.support=storySupport321(k,topic,request.recent).filter(s=>style.allow(s)&&!request.words.includes(s))
     while(request.words.length&&JSON.stringify(request).length>13000)request.words.splice(-50)
     let story,reason=''
@@ -401,7 +407,7 @@ function translation(t){
      if(controller.signal.aborted)return
      if(i){
       request.rewrite='Сохрани тему и объём. Исправь обе версии. '+reason
-      if(!request.draft)request.rewrite='Выбери более простую сцену на ту же тему. Используй знакомые слова несколько раз в разных предложениях. Сохрани объём.'
+      if(!request.draft)request.rewrite='Выбери более простую сцену на ту же тему. Свяжи причину и результат, используя простые союзы. Сохрани объём.'
       else request.rewrite+=' По возможности меняй только проблемные предложения.'
       while(request.words.length&&JSON.stringify(request).length>14800)request.words.splice(-40)
      }
@@ -435,7 +441,7 @@ function translation(t){
     const k=knowledge()
     if(t.scope311)k.units=k.units.filter(n=>t.scope311.includes(n))
     const plan=profile311(k)
-    const r=await lexUI.task('correct',{grammar:plan.grammar,scope:plan.scope,direction:directions[t.dir],original:source(t),reference:t.dir?t.ru:t.en,answer:t.answer},controller.signal)
+    const r=await lexUI.task('correct',{grammar:grammar323(plan),scope:plan.scope,direction:directions[t.dir],original:source(t),reference:t.dir?t.ru:t.en,answer:t.answer},controller.signal)
     if(controller.signal.aborted)return
     if(t.answer!==a.value)throw Error('Текст изменился. Проверь обновлённый перевод.')
     t.edits=reviewed311(t,r,k);t.summary=String(r.summary||'');t.date=Date.now()
