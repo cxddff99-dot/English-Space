@@ -21,8 +21,8 @@
 #lex .sample b{display:block;color:var(--ink);font-size:17px}
 #lex .sample strong{color:var(--green)}
 #lex .sample b:not(:first-child){margin-top:10px}
-#lex .lexActions{display:flex;gap:7px;padding:9px 16px;overflow:auto;scrollbar-width:none;flex-shrink:0}
-#lex .lexActions button{padding:6px 13px;border:1px solid var(--green);color:var(--green);font-size:14px;white-space:nowrap}
+:is(#lex,#answer31,#writing31) .lexActions{display:flex;gap:7px;padding:9px 16px;overflow:auto;scrollbar-width:none;flex-shrink:0}
+:is(#lex,#answer31,#writing31) .lexActions button{padding:6px 13px;border:1px solid var(--green);color:var(--green);font-size:14px;white-space:nowrap}
 #lex form{margin:4px 16px 21px;display:flex;align-items:center;background:var(--soft);border-radius:25px;padding:5px 6px 5px 16px}
 #lex input{background:none;color:inherit;min-width:0;flex:1;border:none;outline:none;font-size:16px}
 #lex form:focus-within{box-shadow:0 0 0 1px var(--green)}
@@ -31,7 +31,7 @@
 #lex svg{width:21px;height:21px;display:block}
 body.dark #lex .head img{background:white;border-radius:50%}
 @media(max-width:600px){#lex .head img{width:40px}#lex .head{gap:2px}}
-@media(max-height:500px){#lex .head{padding:5px 9px}#lex .head img{width:34px}#lex .lexActions{padding:3px 12px}#lex form{margin:2px 12px 8px}#lex .title b{font-size:16px}}
+@media(max-height:500px){#lex .head{padding:5px 9px}#lex .head img{width:34px}:is(#lex,#answer31,#writing31) .lexActions{padding:3px 12px}#lex form{margin:2px 12px 8px}#lex .title b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#lex .appear{animation:none}}
 #lex .send:disabled{opacity:.5}
 #lex .verify{position:absolute;left:0;bottom:0;width:0;height:0}
@@ -40,41 +40,41 @@ body.dark #lex .head img{background:white;border-radius:50%}
 #lex .head button{flex:none}
 #lex .head button[aria-pressed=true]{color:var(--green);background:var(--green2)}
 #lex .head button:disabled{opacity:.42}
-#lex .lexDivider{display:flex;align-items:center;gap:12px;margin:20px auto 10px;text-align:center;color:var(--muted);font-size:12px}
-#lex .lexDivider:before,#lex .lexDivider:after{content:'';flex:1;height:1px;background:var(--line)}
-#lex .lexEntry{width:100%;display:block;padding:13px;border-radius:14px;text-align:left;margin-bottom:6px}
-#lex .lexEntry[aria-current]{background:var(--green2)}
-#lex .lexEntry>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lex .lexEntry span{font-size:14px;color:var(--muted)}
-#lex .lexError{margin:12px 0;color:var(--muted)}
-#lex .lexThink{display:flex;align-items:center;gap:5px;height:53px;margin-top:8px}
-#lex .lexThink img{width:38px;transform-origin:50% 85%;animation:lexTilt 2.8s ease-in-out infinite}
-#lex .lexThink i{width:6px;height:6px;border-radius:50%;background:var(--green);animation:lexPulse 1.15s ease-in-out infinite}
-#lex .lexThink i:nth-of-type(2){animation-delay:.15s}
-#lex .lexThink i:nth-of-type(3){animation-delay:.3s}
-#lex .lexChunk{animation:lexInk .22s ease-out}
-#lex .lexActions{flex-wrap:nowrap}
-#lex .lexActions button{font-weight:500;text-decoration:none}
+:is(#lex,#answer31,#writing31) .lexDivider{display:flex;align-items:center;gap:12px;margin:20px auto 10px;text-align:center;color:var(--muted);font-size:12px}
+:is(#lex,#answer31,#writing31) .lexDivider:before,:is(#lex,#answer31,#writing31) .lexDivider:after{content:'';flex:1;height:1px;background:var(--line)}
+:is(#lex,#answer31,#writing31) .lexEntry{width:100%;display:block;padding:13px;border-radius:14px;text-align:left;margin-bottom:6px}
+:is(#lex,#answer31,#writing31) .lexEntry[aria-current]{background:var(--green2)}
+:is(#lex,#answer31,#writing31) .lexEntry>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#lex,#answer31,#writing31) .lexEntry span{font-size:14px;color:var(--muted)}
+:is(#lex,#answer31,#writing31) .lexError{margin:12px 0;color:var(--muted)}
+:is(#lex,#answer31,#writing31) .lexThink{display:flex;align-items:center;gap:5px;height:53px;margin-top:8px}
+:is(#lex,#answer31,#writing31) .lexThink img{width:38px;transform-origin:50% 85%;animation:lexTilt 2.8s ease-in-out infinite}
+:is(#lex,#answer31,#writing31) .lexThink i{width:6px;height:6px;border-radius:50%;background:var(--green);animation:lexPulse 1.15s ease-in-out infinite}
+:is(#lex,#answer31,#writing31) .lexThink i:nth-of-type(2){animation-delay:.15s}
+:is(#lex,#answer31,#writing31) .lexThink i:nth-of-type(3){animation-delay:.3s}
+:is(#lex,#answer31,#writing31) .lexChunk{animation:lexInk .22s ease-out}
+:is(#lex,#answer31,#writing31) .lexActions{flex-wrap:nowrap}
+:is(#lex,#answer31,#writing31) .lexActions button{font-weight:500;text-decoration:none}
 #lexSettings summary{cursor:pointer;color:var(--green);margin-top:16px}
 #lexSettings a{color:var(--green)}
 @keyframes lexTilt{0%,100%{transform:rotate(0)}27%{transform:rotate(-9deg) translateY(-2px)}63%{transform:rotate(7deg)}}
 @keyframes lexPulse{0%,70%,100%{opacity:.35}35%{opacity:1;transform:translateY(-4px)}}
 @keyframes lexInk{from{opacity:.15}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){#lex .lexThink img,#lex .lexThink i,#lex .lexChunk{animation:none}}
+@media(prefers-reduced-motion:reduce){:is(#lex,#answer31,#writing31) .lexThink img,:is(#lex,#answer31,#writing31) .lexThink i,:is(#lex,#answer31,#writing31) .lexChunk{animation:none}}
 @media(max-width:470px){#lex .head{padding-inline:7px}#lex .topic{font-size:12px}#lex .head .title{margin-left:3px}#lex .head button{min-width:32px}}
-#lex .lexActions button{flex:none}
-#lex .lexActions{overscroll-behavior-x:contain}
+:is(#lex,#answer31,#writing31) .lexActions button{flex:none}
+:is(#lex,#answer31,#writing31) .lexActions{overscroll-behavior-x:contain}
 #lex .topic{line-height:1.28;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-@media(max-width:470px){#lex .lexActions button{font-size:13px;padding:4px 10px}#lex .lexActions{flex-wrap:wrap;max-height:96px}}
-#lex .lexThink .lexFace{width:44px;height:44px;transform-origin:50% 85%;animation:lexTilt 2.8s ease-in-out infinite}
-body.dark #lex .lexFace{background:white;border-radius:50%}
-#lex .lexEyes{transform-origin:50% 61%;animation:lexBlink 3.2s ease-in-out infinite}
-#lex .lexPupils{animation:lexLook 2.8s ease-in-out infinite}
-#lex .lexFrames{animation:lexAdjust 2.8s ease-in-out infinite}
+@media(max-width:470px){:is(#lex,#answer31,#writing31) .lexActions button{font-size:13px;padding:4px 10px}:is(#lex,#answer31,#writing31) .lexActions{flex-wrap:wrap;max-height:96px}}
+:is(#lex,#answer31,#writing31) .lexThink .lexFace{width:44px;height:44px;transform-origin:50% 85%;animation:lexTilt 2.8s ease-in-out infinite}
+body.dark :is(#lex,#answer31,#writing31) .lexFace{background:white;border-radius:50%}
+:is(#lex,#answer31,#writing31) .lexEyes{transform-origin:50% 61%;animation:lexBlink 3.2s ease-in-out infinite}
+:is(#lex,#answer31,#writing31) .lexPupils{animation:lexLook 2.8s ease-in-out infinite}
+:is(#lex,#answer31,#writing31) .lexFrames{animation:lexAdjust 2.8s ease-in-out infinite}
 @keyframes lexBlink{0%,32%,38%,100%{transform:scaleY(1)}35%{transform:scaleY(.04)}}
 @keyframes lexLook{0%,100%{transform:translate(0,0)}30%,62%{transform:translate(-9px,3px)}}
 @keyframes lexAdjust{0%,55%,75%,100%{transform:translateY(0)}65%{transform:translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){#lex .lexThink .lexFace,#lex .lexFace *{animation:none}}
+@media(prefers-reduced-motion:reduce){:is(#lex,#answer31,#writing31) .lexThink .lexFace,:is(#lex,#answer31,#writing31) .lexFace *{animation:none}}
 #lexNav{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #lexNav svg{width:24px;height:24px;flex-shrink:0}
 #navigation #lexNav[aria-expanded=true]{color:var(--green);background:var(--green2)}
@@ -105,21 +105,21 @@ html:not(.phone) #lex .head:before{display:none}
 .phone #lex .topic{font-size:12px}
 .phone #lex form{margin-bottom:10px}
 #lex .mine{background:var(--green2);color:var(--ink)}
-#lex .lexWelcome{margin:clamp(16px,7vh,90px) auto;text-align:center;max-width:760px}
-#lex .lexWelcome h2{font-size:clamp(27px,4vw,46px);margin:18px 0 0;letter-spacing:-1px}
-#lex .lexWelcome p{margin:0 0 28px;font-size:clamp(19px,3vw,30px)}
+:is(#lex,#answer31,#writing31) .lexWelcome{margin:clamp(16px,7vh,90px) auto;text-align:center;max-width:760px}
+:is(#lex,#answer31,#writing31) .lexWelcome h2{font-size:clamp(27px,4vw,46px);margin:18px 0 0;letter-spacing:-1px}
+:is(#lex,#answer31,#writing31) .lexWelcome p{margin:0 0 28px;font-size:clamp(19px,3vw,30px)}
 #lex .mascot{position:relative;width:115px;margin:auto;height:81px;overflow:hidden}
 #lex .mascot img{width:98px}
 #lex .mascot i{position:absolute;bottom:0;left:1px;width:110px;height:10px;background:white;border:3px solid #154cff;border-radius:8px}
 #lex .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #lex .modes button{border:1px solid var(--line);border-radius:16px;padding:22px 10px;gap:14px;font-weight:600}
 #lex .modes svg{width:34px;color:var(--green)}
-#lex .lexWelcome h3{text-align:left;margin:30px 0 5px}
+:is(#lex,#answer31,#writing31) .lexWelcome h3{text-align:left;margin:30px 0 5px}
 #lex .recent{display:block;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:14px 0;border-radius:0;border-bottom:1px solid var(--line)}
 .phone #lex .modes{grid-template-columns:1fr}
 .phone #lex .modes button{display:flex;padding:13px}
 .phone #lex .modes svg{width:24px}
-@media(max-height:520px){#lex .lexActions{display:none}}
+@media(max-height:520px){:is(#lex,#answer31,#writing31) .lexActions{display:none}}
 @media(prefers-reduced-motion:reduce){#lex .panel{animation:none;transition:none}}
 html:not(.phone) body.lexDock .app:has(.section.active){grid-template-columns:74px minmax(0,1fr)}
 @media(max-width:1100px){

@@ -38,7 +38,7 @@ function list(){
   out+='<div class="ventry '+(show?'vopen':'')+'"><div class="vbar">'+speak(w.en)+btn('expand:'+n,'<b>'+esc(w.en)+'</b><span>'+esc(w.ru)+'</span>'+(w.favorite?'★ ':'')+(show?'⌃':'⌄'),'vrow')+'</div>'
   if(show){
    const ex=example(w)
-   out+='<div class="vextra">'+phon(w)+'<small>'+(w.due>Date.now()?'Повторение '+new Date(w.due).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Пора повторить')+'</small>'+(ex?'<p>'+esc(ex[0])+'<small>'+esc(ex[1]||'')+'</small></p>':'')+'<div class="vtools">'+btn('edit:'+n,'＋ В набор / Изменить')+btn('fav:'+n,w.favorite?'★ Убрать из избранного':'☆ В избранное')+(w.custom?btn('del:'+n,'Удалить'):'')+'</div></div>'
+   out+='<div class="vextra">'+phon(w)+'<small>'+(w.due>Date.now()?'Повторение '+new Date(w.due).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Пора повторить')+'</small>'+(ex?'<p>'+esc(ex[0])+'<small>'+esc(ex[1]||'')+'</small></p>':'')+'<div class="vtools">'+btn('familiar:'+n,(w.known??(w.interval>0))?'✓ Знаю':'Знаю это слово')+btn('edit:'+n,'＋ В набор / Изменить')+btn('fav:'+n,w.favorite?'★ Убрать из избранного':'☆ В избранное')+(w.custom?btn('del:'+n,'Удалить'):'')+'</div></div>'
   }
   out+='</div>'
  }
@@ -93,7 +93,7 @@ function edit(n=-1,phrase=null,create=false){
    const en=get('en'),ru=get('ru')
    if(!en||!ru)return alert('Укажи слово и перевод')
    if(find(en)>=0&&find(en)!==n)return alert('Такое слово уже есть в словаре')
-   const item=w||{id:Date.now(),custom:true,seen:0,due:0,interval:0}
+   const item=w||{id:Date.now(),custom:true,added31:Date.now(),seen:0,due:0,interval:0}
    Object.assign(item,{en,ru,example:get('example'),exampleRu:get('exampleRu'),vGroups:f.getAll('group').map(i=>sets()[+i])})
    if(!w)data.words.push(item)
    if(tab<2){query='';fav=false;expanded=data.words.indexOf(item)}
@@ -125,6 +125,7 @@ $('page-vocab').addEventListener('click',e=>{
  case 'expand':expanded=expanded===n?-1:n;return list()
  case 'edit':return edit(n)
  case 'new':return edit(-1,null,true)
+ case 'familiar':w.known=!(w.known??(w.interval>0));saved();return list()
  case 'fav':w.favorite=!w.favorite;saved();return list()
  case 'del':if(confirm('Удалить «'+w.en+'» из словаря?')){data.words.splice(n,1);expanded=-1;saved();list()}return
  case 'phrase':{const pair=examples[n-1][+y];unit=n;return edit(find(pair[0]),pair)}
@@ -137,7 +138,8 @@ $('page-vocab').addEventListener('click',e=>{
  case 'again':case 'know':{
   if(!back||!queue[pos])return
   const word=queue[pos++]
-  word.interval=k==='again'?0:Math.min(30,(word.interval||.5)*2)
+  ;(data.wordLog31??=[]).push([Date.now(),word.en,k!=='again'])
+  word.known=k==='know';word.interval=k==='again'?0:Math.min(30,(word.interval||.5)*2)
   word.due=Date.now()+(word.interval?word.interval*86400000:600000)
   ;((data.repeats??={})[localDay()]??={})[word.en]=true;word.seen=(word.seen||0)+1;back=false;saved();return cards()
  }

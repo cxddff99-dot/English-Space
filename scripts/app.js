@@ -4,7 +4,7 @@ const starterWords=[
 ['about','о; около'],['afraid','испуганный'],['again','снова'],['always','всегда'],['answer','ответ; отвечать'],['beautiful','красивый'],['because','потому что'],['before','до; перед'],['begin','начинать'],['between','между'],['breakfast','завтрак'],['busy','занятый'],['careful','осторожный'],['change','менять; изменение'],['choose','выбирать'],['city','город'],['clean','чистый; убирать'],['clothes','одежда'],['different','разный'],['early','рано'],['enough','достаточно'],['everywhere','повсюду'],['expensive','дорогой'],['family','семья'],['friendly','дружелюбный'],['important','важный'],['learn','учить; узнавать'],['leave','уходить; оставлять'],['usually','обычно'],['sometimes','иногда'],['never','никогда'],['often','часто'],['quiet','тихий'],['remember','помнить'],['improve','улучшать'],['journey','путешествие'],['although','хотя'],['through','через'],['thought','мысль; думал'],['together','вместе'],['weather','погода'],['enjoy','наслаждаться'],['perhaps','возможно'],['already','уже'],['still','всё ещё'],['almost','почти'],['borrow','брать взаймы'],['lend','одалживать'],['decide','решать']
 ];
 const allUnits=courseUnits;
-let data;
+let data,readFailed31=false;
 function restoreData(source){
   if(!source || typeof source!=='object')source={};
   if(!Array.isArray(source.units))source.units=[];
@@ -20,6 +20,7 @@ const previousKey=KEY+'_before_251'
 try{
  const original=localStorage.getItem(KEY)
  data=JSON.parse(original)
+ if(original&&(!data||typeof data!=='object'||Array.isArray(data)))throw Error('Формат данных')
  if(original&&Array.isArray(data?.units)&&!localStorage.getItem(previousKey)){
    try{localStorage.setItem(previousKey,original)}catch{console.warn('Недостаточно места для копии')}
  }
@@ -34,11 +35,11 @@ try{
    }
    $('export').after(backup)
  }
-}catch{}
+}catch{readFailed31=true;alert('Не удалось прочитать старый прогресс. Запись отключена, чтобы сохранить прежние данные. Проверь доступ к памяти браузера или восстанови копию.')}
 data=restoreData(data);
 if(!data.awards301 && achievementRules(data).some(a=>a.current>=a.target))persist();
 
-function persist(){updateAwards(data);try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Не удалось сохранить данные. Возможно, хранилище браузера заполнено. Экспортируй резервную копию.')}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){if(readFailed31)return;updateAwards(data);try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Не удалось сохранить данные. Возможно, хранилище браузера заполнено. Экспортируй резервную копию.')}}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function goto(p){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'instant'});if(typeof updateShell==='function')updateShell(p);if(p==='vocab')window.openVocabulary?.()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.goto)));
 let filter='all';
@@ -69,13 +70,22 @@ function openUnit(n){
   }else theory+='<div class="theory-block"><h3>Типичные ошибки</h3>'+theoryMistakes(u).map(([bad,good,why])=>'<div class="mistake"><p><span class="error-text">'+esc(bad)+'</span></p><p><b>'+esc(good)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
   $('unitTheory').innerHTML=(n===103?timeGuide:'')+theory;
   $('unitExamples').innerHTML='<h3>Примеры с переводом</h3>'+theoryExamples(u).map(([en,ru])=>'<div class="example"><b>'+esc(en)+'</b><br><span class="muted">'+esc(ru)+'</span></div>').join('');
-  unitSession={questions:questionsForUnit(u),counted:0,right:0};
-  $('unitExercises').innerHTML='<h3>Практика по теме юнита</h3><p class="muted">'+unitSession.questions.length+' заданий · Для зачёта ответь на все вопросы и набери минимум 80%.</p>'+
-    unitSession.questions.map((q,i)=>renderQuestion(q,i,'uq')).join('')+
-    '<button class="primary" id="submitUnitExercises">Проверить все задания</button><div class="lesson" id="unitAssessment" hidden aria-live="polite"></div>';
+  unitSession={waiting:n};
+  $('unitExercises').replaceChildren()
   $('unitLesson').dataset.unit=n;$('unitFeedback').textContent='';
   $('completeUnit').textContent=data.units.includes(n)?'✓ Юнит пройден':'Отметить юнит пройденным';
-  restoreDraft(n);$('completeUnit').hidden=true;lessonTab('theory');showLesson(n);
+  $('completeUnit').hidden=true;lessonTab('theory');showLesson(n);
+}
+function startLesson31(n){
+  const u=allUnits[n-1]
+  if(data.finished31?.[n]){
+   delete data.drafts?.[n];delete data.choiceTexts?.[n];delete data.sets31?.[n];delete data.finished31[n]
+  }
+  unitSession={questions:unit31(u),counted:0,right:0};
+  $('unitExercises').innerHTML='<button class="esLink" id="another31">Новый набор ↻</button><h3>Практика по теме юнита</h3><p class="muted">'+unitSession.questions.length+' заданий · Для зачёта ответь на все вопросы и набери минимум 80%.</p>'+
+    unitSession.questions.map((q,i)=>renderQuestion(q,i,'uq')).join('')+
+    '<button class="primary" id="submitUnitExercises">Проверить все задания</button><div class="lesson" id="unitAssessment" hidden aria-live="polite"></div>';
+  restoreDraft(n);$('completeUnit').hidden=true;$('unitFeedback').textContent=''
 }
 $('unitGrid').addEventListener('click',e=>{
   const tile=e.target.closest('[data-open-unit]');
@@ -85,6 +95,11 @@ $('unitExercises').addEventListener('input',()=>{
  $('completeUnit').hidden=true;$('unitAssessment').hidden=true;$('unitFeedback').textContent='Проверь ответы после изменений.'
 });
 $('unitExercises').addEventListener('click',e=>{
+ if(e.target.id==='another31'){
+  const n=+$('unitLesson').dataset.unit
+  if(!unitSession.day&&Object.keys(data.drafts?.[n]||{}).length&&!confirm('Начать заново? Ответы в текущем черновике будут заменены.'))return
+  delete data.drafts?.[n];delete data.choiceTexts?.[n];delete data.sets31?.[n];$('unitLesson').hidden=true;openUnit(n);lessonTab('exercises');return
+ }
  if(e.target.id!=='submitUnitExercises')return
  evaluateSet(unitSession,'uq','unitAssessment')
  const n=Number($('unitLesson').dataset.unit),total=unitSession.questions.length
@@ -92,7 +107,7 @@ $('unitExercises').addEventListener('click',e=>{
  const missing=total-unitSession.counted
  const pass=!missing&&right*5>=total*4
  data.lessonResults??={}
- data.lessonResults[n]={right,total,pct,missing};if(right===total)(data.perfect??={})[n]=true
+ ;(data.finished31??={})[n]=!missing;data.lessonResults[n]={right,total,pct,missing};if(right===total)(data.perfect??={})[n]=true
  if(pass&&!data.units.includes(n)){
   data.units.push(n);data.unitReviews??={};data.unitReviews[n]={completed:Date.now(),step:0}
  }

@@ -96,28 +96,6 @@ $('mapView').onclick=()=>{
  trail.onclick=e=>{const b=e.target.closest('button');if(b){modal.close();lesson(+b.dataset.stop)}}
  trail.querySelector('[aria-current]')?.scrollIntoView({block:'center'})
 }
-let duration=15
-window.practiceIntro=()=>{
- $('page-practice').classList.add('intro')
- $('practiceReturn').hidden=true
- const root=$('practiceIntro')
- const choices=[['units','По юнитам','units'],['done','Все пройденные юниты','folder'],['themes','Тесты по темам','test'],['words','Повторение слов','cards'],['more','Все направления','more']]
- root.innerHTML='<div><h2>Выбери тренировку</h2>'+choices.map(([k,label,path])=>'<button class="esChoice" data-kind30="'+k+'">'+icon(path)+label+'<span>›</span></button>').join('')+'</div><div>'+art('writing')+'<h2>Сколько есть времени?</h2><div class="esPills">'+[5,15,30].map(m=>'<button aria-pressed="'+(duration===m)+'" data-min="'+m+'">'+m+' мин</button>').join('')+'</div><p class="muted">Лекс подберёт задания на '+duration+' минут.</p><button class="primary" id="pick30">Подобрать занятие →</button></div>'
- root.querySelectorAll('[data-kind30]').forEach(b=>b.onclick=()=>{
-  const key=b.dataset.kind30
-  if(key==='words')reviewWords()
-  else if(key==='more')window.practice26.home()
-  else window.practice26.select(key)
- })
- root.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{duration=+b.dataset.min;window.practiceIntro()})
- $('pick30').onclick=()=>{
-  const weak=data.units.filter(n=>data.skills24?.[n]?.includes(0))
-  const pool=[...new Set([...dueReviewUnits(),...weak,selectedUnit(),...data.units.slice().reverse()])]
-  quick(pool.slice(0,Math.ceil(duration/5)),duration)
- }
-}
-$('practiceReturn').onclick=window.practiceIntro
-window.practiceIntro()
 const root=$('profileBody'),tabs=['Обзор','Статистика','Достижения','Настройки']
 let tab=0,period=0,filterBadges=0
 function streak(){
@@ -154,40 +132,8 @@ function overview(){
  }
 }
 function pills(labels,selected){return '<div class="esPills">'+labels.map((l,i)=>'<button aria-pressed="'+(i===selected)+'">'+l+'</button>').join('')+'</div>'}
-function stats(){
- const ranges=['Последние 7 дней','Последние 30 дней','Последние 12 месяцев','За всё время']
- const now=new Date(),start=period===2?new Date(now.getFullYear(),now.getMonth()-11,1):dayAt(period? -29:-6)
- const from=period===3?'':localDay(start)
- const activity=Object.entries(data.activity||{}).filter(([d])=>d>=from)
- const series=new Map()
- if(period===1)for(let i=0;i<5;i++)series.set(i,0)
- if(period===2)for(let i=0;i<12;i++)series.set(localDay(new Date(start.getFullYear(),start.getMonth()+i,1)).slice(0,7),0)
- for(const [d,s] of activity){
-  const k=period===3?d.slice(0,4):period===2?d.slice(0,7):Math.floor((Date.parse(d)-Date.parse(from))/518400000)
-  series.set(k,(series.get(k)||0)+Number(s))
- }
- const bars=[...series].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,value])=>({label:period===1?dayAt(k*6,start).toLocaleDateString('ru',{day:'numeric',month:'numeric'}):period===2?k.slice(5):k,value}))
- const q=period===3?data.quiz:{total:0,right:0}
- if(period!==3){
-  for(const [key,r] of Object.entries(data.scoresByDate||{}))if(key>=from){q.total+=r.total;q.right+=r.right}
-  for(const a of data.attempts26||[])if(!a.tracked30&&localDay(new Date(a.date))>=from){q.total+=a.rows.filter(r=>r.state!==-1).length;q.right+=a.right}
- }
- const topics=routeUnits.filter(n=>data.units.includes(n)||data.lessonResults?.[n]||n===selectedUnit())
- root.innerHTML='<div class="esRow ranges"><h2>'+ranges[period]+'</h2>'+pills(['Неделя','Месяц','Год','Всё время'],period)+'</div>'+
- metrics([[fmt(total(activity.map(a=>Number(a[1])))),'Время занятий'],[q.total,'Ответов'],[pct(q),'Точность'],[streak(),'Дней подряд сейчас']])+
- '<div class="esSplit"><div><h2>Время занятий</h2>'+(period?chart(bars)+(period===1?'<small>По 6 дней с указанной даты</small>':''):weekChart())+'</div><div><h2>Результаты</h2><div class="esRow"><div class="esDonut" style="--pct:'+ (q.total?pct(q):'0%')+'"><b>'+pct(q)+'</b></div><div>Верно　'+q.right+'<br>С ошибками　'+(q.total-q.right)+'</div></div></div></div>'+
- (period!==3&&!data.scoresStarted?'<p class="muted">Старые проверки без даты учтены в разделе «Всё время».</p>':'')+
- '<h2>Знание тем</h2>'+topics.map(n=>'<button class="esChoice" data-lesson="'+n+'">Unit '+n+' · '+esc(shortTitle[n-1])+'<span>'+(data.units.includes(n)?'Пройден':'В процессе')+' ›</span></button>').join('')+
- '<button class="esLink" id="esMistakes">Разобрать ошибки с Лексом →</button>'
- root.querySelectorAll('.esPills button').forEach((b,i)=>b.onclick=()=>{period=i;stats()})
- root.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>lesson(+b.dataset.lesson))
- $('esMistakes').onclick=()=>{
-  const mistakes=data.attempts26?.flatMap(a=>a.rows.filter(r=>r.state===0)).slice(0,3)||[]
-  const details=mistakes.map(r=>{const task=questionsForUnit(allUnits[r.n-1]).find(q=>q.id===r.id);return 'Unit '+r.n+', мой ответ: '+r.answer+(task?', верно: '+task.sentence:'')}).join('; ')
-  const weak=topics.filter(n=>data.lessonResults?.[n]?.pct<100||data.skills24?.[n]?.includes(0))
-  window.lexUI.errors(('Помоги разобрать ошибки. '+(details||'Повторим темы: '+(weak.join(', ')||shortTitle[selectedUnit()-1]))).slice(0,420))
- }
-}
+function sizeAllowed31(){return prefs.count>=15&&prefs.count<=20?prefs.count:'Случайно'}
+function stats(){window.stats31(root)}
 function achievements(){
  const list=awards(),count=list.filter(a=>a.ok).length
  root.innerHTML='<div class="esRow ranges"><div><h2>Мои достижения　'+count+' из '+list.length+'</h2><progress max="'+list.length+'" value="'+count+'"></progress></div>'+pills(['Все','Получены','Впереди'],filterBadges)+'</div><div class="esBadges">'+(list.filter(a=>!filterBadges||a.ok===(filterBadges===1)).map(a=>badge(a)).join('')||'Здесь пока пусто')+'</div>'
@@ -208,11 +154,11 @@ function settings(){
  choice('Дневной лимит','limit',['Без лимита',5,10,20,30,50,100],prefs.limit||'Без лимита')+
  '<small>Личный лимит на этом устройстве. Ответов сегодня — '+Number(data.lexUsage?.[localDay()]||0)+'.</small>'+link('esHistory','История диалогов')+'</section><section><h2>Обучение</h2>'+
  choice('Цель на день, мин','goal',[5,10,15,20,30,45,60,90],prefs.goal||60)+
- choice('Заданий в тренировке','count',[5,10,15,20,24,30],prefs.count||24)+
+ choice('Заданий в тренировке','count',['Случайно',15,16,17,18,19,20],sizeAllowed31())+
  toggle('Перевод по нажатию','translate',prefs.translate!==false)+toggle('Напоминания','remind',prefs.remind)+
  '<small>В открытом приложении напомним о дневной цели в 19:00. Сегодня — '+fmt(seconds(new Date()))+' из '+(Number(prefs.goal)||60)+' мин.</small></section><section><h2>Данные</h2>'+
  link('fullExport','Создать резервную копию')+link('fullImport','Восстановить из копии')+'<input id="restore30" type="file" accept=".json" hidden>'+link('vocExport','Экспортировать словарь')+
- '<small>В общую копию входят прогресс, настройки, словарь и переписка. Храни её в надёжном месте.</small><details id="extras"><summary>Диалоги и конфиденциальность</summary></details><small>English Space 3.0.1</small></section></div>'
+ '<small>В общую копию входят прогресс, настройки, словарь и переписка. Храни её в надёжном месте.</small><details id="extras"><summary>Диалоги и конфиденциальность</summary></details><small>English Space 3.1.0</small></section></div>'
  $('extras').append($('lexSettings'),$('export').closest('.card'))
  root.querySelectorAll('.esPills button').forEach((b,i)=>b.onclick=()=>{data.theme=['light','dark','system'][i];apply();persist();profile(3)})
  root.querySelectorAll('[data-pref]').forEach(el=>el.onchange=()=>{
@@ -243,7 +189,7 @@ function saveFile(name,obj){
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function profile(i){
- tab=i
+ tab=i;root.onclick=null
  if($('extras'))$('legacy').append($('lexSettings'),$('export').closest('.card'))
  $('profileTabs').innerHTML=tabs.map((s,j)=>'<button aria-pressed="'+(i===j)+'">'+s+'</button>').join('')
  $('profileTabs').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>profile(j))
@@ -252,7 +198,7 @@ function profile(i){
 window.pageChanged=page=>{
 
  if(page==='progress')profile(tab)
- if(page==='practice'&&!$('pHome').hidden&&!$('pHome').classList.contains('picked'))window.practiceIntro()
+ if(page==='practice'&&$('page-practice').classList.contains('intro')&&!$('trAnswer'))window.practiceIntro()
 }
 function reminder(){
  if(!prefs.remind||document.hidden||new Date().getHours()<19||data.reminded===localDay()||seconds(new Date())>=(Number(prefs.goal)||60)*60)return

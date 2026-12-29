@@ -24,7 +24,7 @@
  function studio(m){
   tab('pHome');$('pHome').classList.add('picked');picker.hidden=true;mark('s'+m)
   $('studio').scrollTop=0
-  requestAnimationFrame(()=>{if(!$('studio').hidden&&!$('studioBack')){$('studio').insertAdjacentHTML('afterbegin',link('‹ Направления','studioBack'));$('studioBack').onclick=home}})
+
  }
  function home(){
   tab('pHome');$('pHome').classList.remove('picked');$('studio').hidden=true;picker.hidden=false
@@ -36,7 +36,27 @@
   const plan=plans.find(x=>x[0]===key)
   launch(key,plan?.[1]||'Повторение пройденного',routePracticeNumbers(key))
  }
- window.practice26={route,studio,select,home,quick(minutes,units){
+ window.practice26={route,studio,select,home,launch,report,
+ fix(rows){
+  const pool=shuffleArray([...new Map(rows.map(r=>[r.id,r])).values()].map(question).filter(Boolean))
+  const ns=[...new Set(pool.map(q=>q.unit))]
+  const count=size31()
+  const qs=pool.slice(0,count)
+  if(qs.length<count){
+   const used=new Set(qs.map(q=>q.id))
+   const others=shuffleArray(ns.flatMap(n=>questionsForUnit(allUnits[n-1])).filter(q=>!used.has(q.id)))
+   qs.push(...others.slice(0,count-qs.length))
+  }
+  start('retry','Работа над ошибками',[...new Set(qs.map(q=>q.unit))],shuffleArray(qs))
+ },
+ resume(d){
+  const qs=d.ids.map(([n,id],i)=>{const q=question31(n,id);if(d.words?.[i])q.words=d.words[i];return q})
+  start(d.key,d.name,d.ns,qs);session.uid=d.uid
+  qs.forEach((q,i)=>fields(i).forEach((el,j)=>{
+   if(el.type==='radio')el.checked=q.options[j]===d.values[i][0]
+   else el.value=d.values[i][j]||''
+  }));progress();saveDraft()
+ },quick(minutes,units){
   launch('quick','Занятие с Лексом · '+minutes+' мин',units,[],minutes)
  }}
  menu.innerHTML='<h2>Направления</h2>'+groups.map(([h,...rows])=>'<section><h3>'+h+'</h3>'+rows.map(([k,v])=>'<button data-kind="'+k+'">'+v+'</button>').join('')+'</section>').join('')
@@ -45,7 +65,7 @@
   current=key;tab('pHome');mark(key);$('studio').hidden=true;picker.hidden=false
   $('pHome').classList.toggle('picked',picked)
   picker.innerHTML=link('‹ Направления','dirBack')+'<h2>'+(key==='units'?'Практика по юнитам':labels[key])+'</h2><div id="pList"></div><div id="pBottom"></div>'
-  $('dirBack').onclick=home
+  $('dirBack').onclick=()=>window.practiceIntro()
   const list=$('pList'),bottom=$('pBottom')
   if(key==='log'){
    list.innerHTML=log().map((h,i)=>'<button class="pRow" data-log="'+i+'"><span>'+esc(h.name)+'<small>'+esc(new Date(h.date).toLocaleString('ru-RU'))+'</small></span><b>'+h.right+' / '+h.rows.length+' · '+h.pct+'% ›</b></button>').join('')||'<p>Здесь появятся проверки, выполненные в версии 2.6.</p>'
@@ -90,23 +110,18 @@
  function launch(key,name,ns,avoid=[],minutes=0){
   if(!ns.length)return select('units')
   const exam=key==='stage:2'||key==='stage:5'
-  const buckets=ns.map(n=>{
-   const pool=shuffleArray(questionsForUnit(allUnits[n-1]))
-   const fresh=pool.filter(q=>!avoid.includes(q.id))
-   return fresh.length?fresh:pool
-  })
-  const qs=[],max=minutes|| (exam?ns.length:key==='fix'?3*ns.length:key==='review'?Infinity:Math.max((key==="units"||key==="done")?(Number(data.prefs?.count)||24):24,ns.length))
-  for(let i=0;i<Math.max(...buckets.map(b=>b.length))&&qs.length<max;i++){
-   for(const b of buckets)if(b[i]&&qs.length<max)qs.push(b[i])
-  }
-  start(key,name,minutes?[...new Set(qs.map(q=>q.unit))]:ns,qs)
+  ns=[...new Set(ns)]
+  const count=exam?ns.length:minutes>=15&&minutes<=20?minutes:size31()
+  const fresh31=choose31(ns,count)
+  return start(key,name,[...new Set(fresh31.map(q=>q.unit))],fresh31)
+
  }
  function start(key,name,ns,qs){
   session={key,name,ns,questions:qs,counted:0,right:0}
   document.getElementById("session26").dataset.exam=String(key==='stage:2'||key==='stage:5')
   tab('session26')
   $('trainingHead').innerHTML='<div class="pFlex">'+link('‹ К выбору тем','back26')+'<span id="num26"></span></div><div class="progress"><span id="answered26"></span></div><h2>'+esc(name)+'</h2><p class="muted">'+(ns.length<=3?ns.map(title).join(' / '):units(ns.length)+' · '+qs.length+' заданий')+'</p><div id="jumps">'+qs.map((_,i)=>'<button data-jump="'+i+'">'+(i+1)+'</button>').join('')+'</div>'
-  $('back26').onclick=()=>{home();if(key==='quick')window.practiceIntro()}
+  $('back26').onclick=()=>window.practiceIntro()
   $('bulkPractice').innerHTML=qs.map((q,i)=>renderQuestion(q,i,'bq')).join('')
   $('bulkPracticeResult').hidden=true
   $('jumps').onclick=e=>{if(e.target.dataset.jump!=null)jump(+e.target.dataset.jump)}
@@ -128,7 +143,15 @@
   $('answered26').style.width=count/session.questions.length*100+'%'
   $('nextBlank').textContent=count===session.questions.length?'К началу ↑':'К пропуску ↑'
  }
- $('bulkPractice').oninput=progress
+ function saveDraft(){
+  if(!session||session.checked)return
+  const {key,name,questions,ns}=session
+  session.uid??=Date.now()
+  const d={uid:session.uid,key,name,ns,date:Date.now(),ids:questions.map(q=>[q.unit,q.id]),words:questions.map(q=>q.type==='order'||q.type==='translate'?q.words:null),values:questions.map((q,i)=>q.type==='choice'?[supplied(q,i)]:fields(i).map(f=>f.value)),done:questions.filter((_,i)=>filled(i)).length}
+  data.pending31=[d,...(data.pending31||[]).filter(x=>x.uid!==d.uid)]
+  persist()
+ }
+ $('bulkPractice').oninput=()=>{progress();saveDraft()}
  $('nextBlank').onclick=()=>jump(Math.max(0,session.questions.findIndex((q,i)=>!filled(i))))
  function supplied(q,i){
   const inputs=fields(i)
@@ -141,11 +164,11 @@
   if(!session||session.checked)return
   const missing=session.questions.filter((q,i)=>!filled(i)).length
   if(missing&&!confirm('Без ответа осталось '+missing+'. Завершить проверку с пропусками?'))return
-  session.checked=true
+  session.checked=true;data.pending31=(data.pending31||[]).filter(x=>x.uid!==session.uid)
   const {key,name,questions,ns}=session
   const rows=questions.map((q,i)=>{
    const r=evaluateQuestion(q,i,'bq')
-   return {id:q.id,n:q.unit,...(q.type==='order'?{words:q.words}:{}),state:r.ok?1:r.answered?0:-1,answer:r.answered?supplied(q,i):''}
+   return {id:q.id,type:q.type,n:q.unit,...(q.type==='order'?{words:q.words}:{}),state:r.ok?1:r.answered?0:-1,answer:r.answered?supplied(q,i):''}
   })
   evaluateSet(session,'bq','bulkPracticeResult')
   const raw=100*session.right/rows.length
@@ -187,12 +210,12 @@
   timer=requestAnimationFrame(frame)
  }
  function question(r){
-  const q=questionsForUnit(allUnits[r.n-1]).find(x=>x.id===r.id)
+  const q=question31(r.n,r.id)
   if(q&&r.words)q.words=r.words
   return q
  }
  function review(q,r,num){
-  const prompt={fix:q.incorrect,translate:q.ru,choice:q.options?.join(' / '),order:r.words?.join(' / ')||'Порядок слов не сохранён',fill:q.pre+'___'+q.post,multi:q.segments?.join('___')}[q.type]
+  const prompt={rewrite:q.incorrect,fix:q.incorrect,translate:q.ru,choice:q.options?.join(' / '),order:r.words?.join(' / ')||'Порядок слов не сохранён',fill:q.pre+'___'+q.post,multi:q.segments?.join('___')}[q.type]
   const accepted=r.state===0&&q.type==='fix'&&shortCorrection(q,r.answer)
   const cell=(label,v)=>'<div><small>'+label+'</small>'+v+'</div>'
   return '<article class="reviewItem"><b><span>№ '+num+'</span>'+esc(exerciseTypes[q.type])+'</b><div class="compare261">'+cell('Задание',esc(prompt))+cell('Твой ответ',r.state===-1?'Пропущено':accepted?'<ins>'+esc(r.answer)+'</ins>':'<del>'+esc(r.answer)+'</del>')+cell('Правильный ответ','<ins>'+esc(q.sentence)+'</ins>')+'</div><small>'+(accepted?'Теперь такой короткий ответ засчитывается. Результат прошлой попытки сохранён. ': '')+esc(q.why)+'</small></article>'
@@ -205,8 +228,8 @@
   const target=Math.ceil(rows.length*.85)-right
   const test=/^(stage|block|theme):/.test(key)
   root.innerHTML='<div class="pFlex">'+link('‹ Практика','exit26')+link('История попыток','history26')+'</div><div class="pFlex scoreLine"><h2>'+esc(name)+'</h2><b id="score26"></b></div><p class="muted">'+right+' из '+rows.length+' верно · '+errors(misses.length-skip)+(skip?' · Пропущено '+skip:'')+(test?(target>0?' · До зачёта ещё '+target+' '+plural(target,'верный ответ','верных ответа','верных ответов'):' · Зачёт ✓'):'')+'</p><div class="progress"><span id="scoreBar"></span></div><div class="pFlex heading26"><h3 id="focusTitle"></h3>'+link('','toggle26')+'</div><div id="analysis26"></div><div class="pActions">'+(repeat.length?'<button class="primary" id="fix26">Повторить '+(skip===misses.length?'пропущенные':skip?'ошибки и пропуски':'ошибки')+' →</button>':'')+link('Пройти заново','again26')+'</div>'
-  $('exit26').onclick=()=>{home();window.practiceIntro()};$('history26').onclick=()=>select('log')
-  const retry=items=>start('retry', 'Работа над ошибками',[...new Set(items.map(r=>r.n))],items.map(question).filter(Boolean))
+  $('exit26').onclick=()=>{home();window.practiceIntro()};$('history26').onclick=()=>window.history31()
+  const retry=items=>window.practice26.fix(items)
   $('again26').onclick=()=>key==='retry'?retry(rows):launch(key,name,ns,[],key==='quick'?rows.length:0)
   if(repeat.length)$('fix26').onclick=()=>retry(misses)
   let showAll=!misses.length
@@ -263,7 +286,7 @@
   animateScore(pct,play)
  }
  document.querySelector('[data-page="practice"]').addEventListener('click',()=>{
-  if(!$('pHome').hidden&&['weak','done','review'].includes(current))select(current,$('pHome').classList.contains('picked'))
+  if(!page.classList.contains('intro')&&!$('pHome').hidden&&['weak','done','review'].includes(current))select(current,$('pHome').classList.contains('picked'))
  })
  home()
 })()

@@ -31,6 +31,7 @@ const lesson=document.getElementById('unitLesson'),course=document.getElementByI
 const read=k=>{try{return JSON.parse(localStorage.getItem('lex29.'+k))}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem('lex29.'+k,JSON.stringify(v))}catch{q('small').textContent='В памяти вкладки'}};
 const byId=id=>document.getElementById(id);
+let taskBusy=false,taskSupport=false,signal31;
 let full=false,u=null,busy=false,sitekey='',current=read('active293')||'general',historyOpen=false;
 const chats=new Map(),drafts=new Map(),errors=new Map();
 const uuid=()=>crypto.randomUUID();
@@ -96,6 +97,7 @@ try{sessionStorage.removeItem('lex29.connection')}catch{}
 async function request(body,receive){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),body.check?12000:110000);
  try{
+  if(body.task)signal31?.addEventListener('abort',()=>ctrl.abort(),{once:true});
   const res=await fetch(endpoint,{method:'POST',redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(res.ok&&res.body&&res.headers.get('content-type')?.includes('ndjson')){
    const reader=res.body.getReader(),decoder=new TextDecoder();let rest='';
@@ -155,10 +157,12 @@ async function ask(body,receive){
  if(!sitekey){
   const init=await request({check:true});
   if(!init.sitekey)return {error:init.error||'Подключение Лекса обновляется. Попробуй позже.'};
-  sitekey=init.sitekey;
+  sitekey=init.sitekey;taskSupport=init.tasks31;
  }
  try{
+  if(body.task&&!taskSupport)return {error:'Для перевода и проверки обнови Lex Worker до версии 3.1.0.'}
   const token=await verify();
+  if(body.task&&signal31?.aborted)return {error:'Отменено'};
   const result=await request({...body,token},receive);
   if(result.error)sitekey='';
   return result;
@@ -195,7 +199,11 @@ function screen(){
   }
   if(!study){
    actions=['Что повторить?','Дай задание','Составь план'];
-   if(shown(byId('report'))){
+   if(shown(byId('trAnswer'))){
+    topic='Практика · Перевод текстов'
+    detail='Оригинал: '+text(byId('src31')).slice(0,1250)+'\nПеревод ученика: '+(byId('trAnswer').value||text(byId('trAnswer'))).slice(0,1250)+'\nРазбор: '+text(byId('answer31')).slice(0,450)
+    actions=['Объясни фразу','Подскажи правило','Дай похожий пример']
+   }else if(shown(byId('report'))){
     topic='Результаты практики';detail=text(byId('report')).slice(0,2000);
     actions=['Разбери ошибки','Что повторить?','Дай похожее задание'];
    }else if(shown(byId('studio'))){
@@ -308,8 +316,8 @@ function render(){
  if(errors.has(current))el(thread,'div','lexError',errors.get(current));
  thread.scrollTop=thread.scrollHeight;
 }
-function typing(){
- const wait=el(thread,'div','lexThink','');
+function typing(place=thread){
+ const wait=el(place,'div','lexThink','');
  wait.setAttribute('aria-label','Лекс думает');
  wait.innerHTML=`<svg class="lexFace" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
 <path fill="#06070a" d="M47 95Q-8 95 11 43Q24 -1 30 9L46 37Q64 -3 68 9Q73 17 84 54Q94 95 47 95"/>
@@ -322,7 +330,7 @@ function typing(){
  return wait;
 }
 async function send(raw){
- const s=raw.trim();if(busy||!s)return;
+ const s=raw.trim();if(taskBusy){errors.set(current,'Дождись завершения проверки.');render();return}if(busy||!s)return;
  if(!navigator.onLine){errors.set(current,'Для ответа Лекса нужен интернет.');render();return}
  const limit=Number(data.prefs?.limit)||0;
  const day=localDay();
@@ -432,6 +440,24 @@ function openPanel(landing){
 }
 q('.history').insertAdjacentHTML('beforeend','<span>История</span>');
  window.lexUI={
+ typing,
+ async task(task,params,signal){
+  if(taskBusy||busy)throw Error('Лекс ещё отвечает. Подожди немного.')
+  const day=localDay(),limit=+data.prefs?.limit
+  if(limit&&(data.lexUsage?.[day]||0)>=limit)throw Error('Достигнут дневной лимит Лекса.')
+  if(!navigator.onLine)throw Error('Для связи с Лексом нужен интернет.')
+  taskBusy=true;signal31=signal
+  try{
+   let raw=''
+   const r=await ask({task,question:'Практика английского',lesson:JSON.stringify(params),stream:true},s=>raw+=s)
+   if(r.error)throw Error(r.error)
+   if(raw){const usage=data.lexUsage??={};usage[day]=(usage[day]||0)+1;persist()}
+   let parsed
+   try{parsed=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}catch{throw Error('Неполный ответ Лекса. Повтори попытку.')}
+   if(parsed.error)throw Error(String(parsed.error))
+   return parsed
+  }finally{taskBusy=false;signal31=null}
+ },
  open(){openPanel(true)},
  history(){openPanel(true);if(!busy){historyOpen=true;render()}},
  errors(text){if(busy)return;openPanel(true);input.value=text;input.focus()},

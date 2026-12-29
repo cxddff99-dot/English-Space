@@ -1,5 +1,5 @@
 // Common assessment for course and mixed practice. No server or AI is required.
-const exerciseTypes={fill:'Вставь пропущенную форму',choice:'Выбери правильный вариант',fix:'Исправь предложение',order:'Составь предложение из слов',translate:'Переведи на английский',multi:'Заполни все пропуски'};
+const exerciseTypes={rewrite:'Преобразуй предложение',fill:'Вставь пропущенную форму',choice:'Выбери правильный вариант',fix:'Исправь предложение',order:'Составь предложение из слов',translate:'Переведи на английский',multi:'Заполни все пропуски'};
 const apostrophes=s=>String(s??'').replace(/[’‘`]/g,"'");
 function normalizeAnswer(s){
   return apostrophes(s).toLowerCase().replace(/[.,!?;:—–"“”]/g,' ').replace(/\s+/g,' ').trim();
@@ -54,7 +54,7 @@ function unitQuestion(u,item,i){
 function questionsForUnit(u){
   const questions=u.items.map((item,i)=>unitQuestion(u,item,i));
   if(u.n===1)questions.push({id:'1-multi',unit:1,type:'multi',segments:['I ',' not hungry, but my friends ',' hungry.'],targets:['am','are'],sentence:'I am not hungry, but my friends are hungry.',why:'I требует am; my friends = they (множественное число), поэтому are.'});
-  return questions;
+  return questions.concat(extras31(u));
 }
 function fieldHtml(id,label){
   return '<input class="field" maxlength="300" id="'+id+'" aria-label="'+esc(label)+'" placeholder="Твой ответ" autocomplete="off" autocapitalize="off" spellcheck="false">';
@@ -72,6 +72,7 @@ function renderQuestion(q,i,prefix){
     control='<div class="choice-options">'+q.options.map((o,j)=>'<label class="choice-option"><input type="radio" name="'+key+'" value="'+j+'"> <span>'+esc(o)+'</span></label>').join('')+'</div>';
   }else if(q.type==='fix'){
     prompt=esc(q.incorrect);control='<p class="note">Можно написать исправленное слово, фразу или предложение целиком.</p>'+fieldHtml(key,kind);
+  }else if(q.type==='rewrite'){prompt=esc(q.pre)+'<u>'+esc(q.wrong)+'</u>'+esc(q.post);control=fieldHtml(key,kind);
   }else if(q.type==='translate'){
     prompt=esc(q.ru);control=q.alts.length?fieldHtml(key,kind):'<p class="note">Составь перевод из данных слов (можно использовать сокращения): '+q.words.map(esc).join(' / ')+'</p>'+fieldHtml(key,kind);
   }else{
@@ -158,7 +159,7 @@ function evaluateSet(session,prefix,summaryId){
     session.after24[n]=data.skills24[n]=session.before24[n].concat(marks).slice(-24)
   }
   if(typeof renderRoute==='function')renderRoute()
-  session.counted=answered;session.right=right;persist();renderStats();
+  session.counted=answered;session.right=right;record31(session,prefix);persist();renderStats();
 }
 
 for(const [id,prefix,result] of [['unitExercises','uq','unitAssessment'],['bulkPractice','bq','bulkPracticeResult']]){

@@ -441,10 +441,10 @@ function draw(){
  const [en,ru]=pair.split('='),b=document.createElement('button')
  b.className='secondary';b.textContent=en+' — '+ru
  const sync=()=>{b.disabled=data.words.some(x=>x.en.toLowerCase()===en.toLowerCase());b.textContent=en+' — '+ru+(b.disabled?' ✓':' ＋')}
- b.onclick=()=>{data.words.push({id:Date.now(),en,ru,custom:true,due:0,interval:0,seen:0});persist();render();sync()}
+ b.onclick=()=>{data.words.push({id:Date.now(),en,ru,custom:true,added31:Date.now(),due:0,interval:0,seen:0});persist();render();sync()}
  b.sync28=sync;sync();$('gloss').append(b)
  })
- shuffleArray(list).forEach(a=>{const b=document.createElement('button');b.className='secondary';b.textContent=a;b.onclick=()=>{if(a===correct){(data.readTexts??={})[index]=true;persist()}$('answers').dataset.choice=a;$('checkRead').textContent=a===correct?'Правильно':'Прочитай ещё раз и попробуй другой ответ.'};$('answers').append(b)})
+ shuffleArray(list).forEach(a=>{const b=document.createElement('button');b.className='secondary';b.textContent=a;b.onclick=()=>{(data.read31??=[]).unshift({date:Date.now(),title,answer:a,correct,q});persist();if(a===correct){(data.readTexts??={})[index]=true;persist()}$('answers').dataset.choice=a;$('checkRead').textContent=a===correct?'Правильно':'Прочитай ещё раз и попробуй другой ответ.'};$('answers').append(b)})
  $('toWrite').onclick=()=>choose(3)
  return
  }
@@ -498,6 +498,27 @@ function draw(){
  $('askGPT').onclick=$('copyGPT').onclick=copy
  $('shareGPT').hidden=!navigator.share
  $('shareGPT').onclick=async()=>{if(valid())try{await navigator.share({text:p.value})}catch(e){if(e.name!=='AbortError')manual()}}
+ const action=document.createElement('section')
+ action.id='writing31'
+ action.innerHTML='<button class="primary">Проверить с Лексом →</button><small>　1 запрос</small><article></article>'
+ a.parentElement.after(action)
+ const send31=action.querySelector('button'),res31=action.querySelector('article')
+ send31.onclick=async()=>{
+  if(!valid())return
+  const answer=a.value
+  send31.disabled=a.readOnly=true
+  res31.replaceChildren();lexUI.typing(res31)
+  try{
+   const r=await lexUI.task('writing',{task:instruction,answer})
+   if(typeof r.summary!=='string')throw Error('Не получен разбор')
+   draft.reply=r.summary;f.value=r.summary
+   db.history.unshift({date:Date.now(),title:modes[mode]+' · '+title,task:instruction,answer,reply:r.summary})
+   persist();res31.textContent=r.summary
+  }catch(e){res31.textContent=e.message}
+  finally{send31.disabled=a.readOnly=false}
+ }
+ const old=w.querySelector('h3')
+ if(old){const extra=document.createElement('details');extra.innerHTML='<summary>Другие способы проверки</summary>';old.before(extra);while(extra.nextSibling)extra.append(extra.nextSibling)}
  $('archive').onclick=()=>{
  const item={date:Date.now(),title:modes[mode]+' · '+level+' · '+title,task:instruction,answer:a.value,reply:f.value}
  db.history.unshift(item);persist();$('saved').textContent='Работа добавлена в историю.';$('archive').disabled=true

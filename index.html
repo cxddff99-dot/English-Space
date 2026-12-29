@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="English Space"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-180.png"><title>English Space — личный кабинет английского</title>
 <link rel="stylesheet" href="./styles/main.css">
-<link rel="stylesheet" href="./styles/app-shell.css"><link rel="stylesheet" href="./styles/phone.css"><script defer src="./scripts/phone.js"></script><link rel="stylesheet" href="./styles/course.css"><link rel="stylesheet" href="./styles/practice.css"><link rel="stylesheet" href="./styles/vocab.css"><link rel="stylesheet" href="./styles/lookup.css"><link rel="stylesheet" href="./styles/lex.css"><link rel="stylesheet" href="./styles/space.css"></head>
+<link rel="stylesheet" href="./styles/app-shell.css"><link rel="stylesheet" href="./styles/phone.css"><script defer src="./scripts/phone.js"></script><link rel="stylesheet" href="./styles/course.css"><link rel="stylesheet" href="./styles/practice.css"><link rel="stylesheet" href="./styles/vocab.css"><link rel="stylesheet" href="./styles/lookup.css"><link rel="stylesheet" href="./styles/lex.css"><link rel="stylesheet" href="./styles/space.css"><link rel="stylesheet" href="./styles/new.css"></head>
 <body><div class="app">
 <aside class="sidebar"><div class="logo" role="img" aria-label="English Space"><div class="brandName" aria-hidden="true">e<div class="brandTail"><i>nglish</i></div>s<div class="brandTail"><i>pace</i></div><span>.</span></div></div><nav id="navigation" aria-label="Разделы"><button data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">Главная</span></button><button data-page="course"><span class="nav-icon">▤</span><span class="nav-label">Курс</span></button><button data-page="practice"><span class="nav-icon">✎</span><span class="nav-label">Практика</span></button><button data-page="vocab"><span class="nav-icon">▣</span><span class="nav-label">Словарь</span></button><button data-page="progress"><span class="nav-icon">♙</span><span class="nav-label">Профиль</span></button><span id="navDot" aria-hidden="true"></span></nav><button class="identity" data-goto="progress"><span id="sideAvatar"></span><span id="sideName"></span></button></aside><main>
 <section class="section" id="page-home"><div id="dashboard"></div><div hidden><header class="page-head"><h1>Главная</h1><time id="clock"></time></header><h2 id="greeting"></h2>
@@ -26,7 +26,7 @@
 
 <script src="./data/lessons/units.js" defer></script>
 <script src="./data/route.js" defer></script>
-<script src="./scripts/assessment.js" defer></script>
+<script defer src="./data/bank.js"></script><script defer src="./scripts/bank.js"></script><script src="./scripts/assessment.js" defer></script>
 <script defer src="./scripts/illustrations.js"></script><script defer src="./scripts/awards.js"></script><script src="./scripts/app.js" defer></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname))) {
@@ -36,4 +36,4 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localho
 }
 </script>
 
-<script src="./data/practice-blocks.js" defer></script><script src="./scripts/app-shell.js" defer></script><script src="./scripts/route.js" defer></script><script src="./scripts/studio.js" defer></script><script src="./scripts/practice.js" defer></script><script defer src="./scripts/vocab.js"></script><script defer src="./data/vocabulary/lexicon.js"></script><script defer src="./scripts/lookup.js"></script><script defer src="./scripts/lex.js"></script><script defer src="./scripts/space.js"></script></body></html>
+<script src="./data/practice-blocks.js" defer></script><script src="./scripts/app-shell.js" defer></script><script src="./scripts/route.js" defer></script><script src="./scripts/studio.js" defer></script><script src="./scripts/practice.js" defer></script><script defer src="./scripts/vocab.js"></script><script defer src="./data/vocabulary/lexicon.js"></script><script defer src="./scripts/lookup.js"></script><script defer src="./scripts/lex.js"></script><script defer src="./scripts/space.js"></script><script defer src="./scripts/stats.js"></script><script defer src="./scripts/new.js"></script></body></html>

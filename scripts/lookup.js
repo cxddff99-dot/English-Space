@@ -66,9 +66,9 @@ document.addEventListener('click',e=>{
   const translation=ru||pop.querySelector('input').value.trim()
   if(!translation){pop.querySelector('input').focus();return}
   if(!lookup(base)&&!lookup(k)){
-   const item={id:Date.now(),en:base==='i'?'I':base,ru:entry(base)?.[0]||translation,ipa:entry(base)?.[1]||'',custom:true,due:0,interval:0,seen:0,sourceUnit:unit,added:Date.now(),example:context,exampleRu:pair||''}
+   const item={id:Date.now(),en:base==='i'?'I':base,ru:entry(base)?.[0]||translation,ipa:entry(base)?.[1]||'',custom:true,added31:Date.now(),due:0,interval:0,seen:0,sourceUnit:unit,added:Date.now(),example:context,exampleRu:pair||''}
    data.words.push(item)
-   updateAwards(data);try{localStorage.setItem(KEY,JSON.stringify(data))}catch(err){data.words.pop();alert('Не удалось сохранить слово. Проверь свободное место.');return}
+   updateAwards(data);try{if(readFailed31)throw Error();localStorage.setItem(KEY,JSON.stringify(data))}catch(err){data.words.pop();alert('Не удалось сохранить слово. Проверь свободное место.');return}
    renderStats();renderHome()
    document.querySelectorAll('#gloss button').forEach(b=>b.sync28?.())
   }

@@ -1,19 +1,22 @@
-const CACHE_NAME = 'english-space-v301';
-const APP_SHELL = ['./styles/space.css','./scripts/space.js','./scripts/illustrations.js','./scripts/awards.js',
+const CACHE_NAME = 'english-space-v310';
+const APP_SHELL = ['./data/bank.js','./scripts/bank.js','./scripts/stats.js','./scripts/new.js','./styles/new.css','./styles/space.css','./scripts/space.js','./scripts/illustrations.js','./scripts/awards.js',
   "./scripts/lex.js","./styles/lex.css",
   './', './index.html','./data/vocabulary/lexicon.js','./scripts/lookup.js','./styles/lookup.css','./scripts/vocab.js','./styles/vocab.css','./scripts/practice.js','./styles/practice.css','./styles/course.css','./styles/phone.css','./scripts/phone.js', './manifest.webmanifest',
   './art/paper.png','./art/study.png','./styles/app-shell.css','./scripts/app-shell.js','./data/practice-blocks.js','./data/route.js','./scripts/route.js','./scripts/studio.js','./styles/main.css', './scripts/app.js', './scripts/assessment.js', './data/lessons/units.js',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL.map(url=>new Request(url,{cache:'reload'})))));
-  self.skipWaiting();
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE_NAME);
+    await cache.addAll(APP_SHELL.map(url=>new Request(url,{cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith('english-space-') && key !== CACHE_NAME).map(key => caches.delete(key))
-  )));
-  self.clients.claim();
+  event.waitUntil((async()=>{
+    await self.clients.claim();
+    for(const key of await caches.keys())if(key.startsWith('english-space-')&&key!==CACHE_NAME)await caches.delete(key);
+  })());
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;

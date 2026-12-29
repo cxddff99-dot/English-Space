@@ -45,6 +45,8 @@ function renderHome() {
 }
 function lessonTab(tab) {
   const theory = tab === 'theory';
+  if(!theory&&unitSession?.waiting)startLesson31(unitSession.waiting)
+  else if(!theory&&$('unitExercises').hidden&&data.finished31?.[data.lastUnit])startLesson31(data.lastUnit)
   $('unitTheory').hidden = !theory;
   $('unitExamples').hidden = !theory; $('toExercises').hidden=!theory; $('unitFeedback').parentElement.hidden=theory;
   $('unitExercises').hidden = theory;
@@ -79,9 +81,14 @@ let lastInteraction = Date.now(), lastTick = Date.now();
 ['pointerdown','keydown','scroll'].forEach(event => document.addEventListener(event,()=>{lastInteraction=Date.now()}, {passive:true}));
 function trackTime() {
   const now=Date.now(), elapsed=Math.min(15,Math.max(0,(now-lastTick)/1000));
-  if(!document.hidden && now-lastInteraction<120000 && ['course','practice','vocab'].includes(activePage)) {
+  if(!document.hidden && now-lastInteraction<120000 && (['course','practice','vocab'].includes(activePage)||document.querySelector('#lexPanel:not([hidden])'))) {
     data.activity ||= {};
     const day=localDay();
+    if(!data.time31) data.time31={};const area=document.querySelector('#lexPanel:not([hidden])')?'Лекс':activePage==='course'?($('unitExercises').hidden?'Теория':'Упражнения'):activePage==='vocab'?'Словарь':document.querySelector('#trAnswer')?.getClientRects().length?'Перевод':$('composition')?.getClientRects().length?'Письмо':document.querySelector('#studio .story')?.getClientRects().length?'Чтение':'Упражнения'
+    const rec=(data.time31??={})[day]??={sections:{},hours:{}},hour=new Date().getHours()
+    const ids=activePage==='course'&&data.lastUnit?[data.lastUnit]:activePage==='practice'&&!$('session26').hidden?[...new Set([...document.querySelectorAll('#bulkPractice [data-source-unit]')].filter(el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}).map(el=>el.dataset.sourceUnit))]:[]
+    if(area!=='Лекс')for(const id of ids){const u=rec.unit??={};u[id]=(u[id]||0)+elapsed/ids.length}
+    rec.sections[area]=(rec.sections[area]||0)+elapsed;rec.hours[hour]=(rec.hours[hour]||0)+elapsed
     data.activity[day]=(Number(data.activity[day])||0)+elapsed;
     persist();window.goalCheck?.();
   }
@@ -109,8 +116,9 @@ function restoreDraft(n) {
   });
 }
 $('unitExercises').addEventListener('input',e=>{
-  if(e.target.tagName!=='INPUT')return;
-  data.drafts ||= {};
+  if(e.target.tagName!=="INPUT")return;
+  if(data.finished31)delete data.finished31[data.lastUnit];
+  ;(data.sets31??={})[data.lastUnit]=unitSession.questions.map(q=>q.id);data.drafts ||= {};
   const draft=data.drafts[data.lastUnit] ||= {};
   draft[e.target.name||e.target.id]=e.target.value;
   if(e.target.type==='radio'){
