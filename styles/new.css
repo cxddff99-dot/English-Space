@@ -145,3 +145,11 @@ body.still :is(#answer31,#writing31) *{animation:none!important}
 #practiceIntro #detail31 article{background:var(--paper)}
 #practiceIntro .hub31 #rows31 button>b:last-child{white-space:nowrap;font-size:.9em}
 @media(max-width:700px){.stats31 .banner31 svg,.stats31 .cols31 .banner31 svg{max-width:27%}}
+:is(#lex,#answer31,#writing31) svg.lexFace{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+body.dark .lexSilhouette{stroke:#bbc9e2;stroke-width:1.55;stroke-linejoin:round}
+#answer31 #face31 svg{width:60px;height:60px}
+#answer31 .lexThink .lexFace{width:58px;height:58px}
+#practiceIntro .hub31 details.scope311{margin:0;color:var(--muted);font-size:.92em}
+#practiceIntro .scope311 summary{background:none;color:var(--green);padding:4px 0;text-align:left;cursor:pointer}
+.scope311 ul{padding-left:22px;columns:2;max-height:210px;overflow:auto;column-fill:balance}
+@media(max-width:700px){.scope311 ul{columns:1}}

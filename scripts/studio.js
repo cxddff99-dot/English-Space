@@ -500,7 +500,7 @@ function draw(){
  $('shareGPT').onclick=async()=>{if(valid())try{await navigator.share({text:p.value})}catch(e){if(e.name!=='AbortError')manual()}}
  const action=document.createElement('section')
  action.id='writing31'
- action.innerHTML='<button class="primary">Проверить с Лексом →</button><small>　1 запрос</small><article></article>'
+ action.innerHTML='<button class="primary">Проверить с Лексом →</button><article></article>'
  a.parentElement.after(action)
  const send31=action.querySelector('button'),res31=action.querySelector('article')
  send31.onclick=async()=>{

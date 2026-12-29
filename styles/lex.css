@@ -67,7 +67,7 @@ body.dark #lex .head img{background:white;border-radius:50%}
 #lex .topic{line-height:1.28;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media(max-width:470px){:is(#lex,#answer31,#writing31) .lexActions button{font-size:13px;padding:4px 10px}:is(#lex,#answer31,#writing31) .lexActions{flex-wrap:wrap;max-height:96px}}
 :is(#lex,#answer31,#writing31) .lexThink .lexFace{width:44px;height:44px;transform-origin:50% 85%;animation:lexTilt 2.8s ease-in-out infinite}
-body.dark :is(#lex,#answer31,#writing31) .lexFace{background:white;border-radius:50%}
+body.dark :is(#lex,#answer31,#writing31) .lexFace{background:transparent;border-radius:0;overflow:visible}
 :is(#lex,#answer31,#writing31) .lexEyes{transform-origin:50% 61%;animation:lexBlink 3.2s ease-in-out infinite}
 :is(#lex,#answer31,#writing31) .lexPupils{animation:lexLook 2.8s ease-in-out infinite}
 :is(#lex,#answer31,#writing31) .lexFrames{animation:lexAdjust 2.8s ease-in-out infinite}

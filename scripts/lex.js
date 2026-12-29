@@ -320,7 +320,7 @@ function typing(place=thread){
  const wait=el(place,'div','lexThink','');
  wait.setAttribute('aria-label','Лекс думает');
  wait.innerHTML=`<svg class="lexFace" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<path fill="#06070a" d="M47 95Q-8 95 11 43Q24 -1 30 9L46 37Q64 -3 68 9Q73 17 84 54Q94 95 47 95"/>
+<path class="lexSilhouette" fill="#06070a" d="M47 95Q-8 95 11 43Q24 -1 30 9L46 37Q64 -3 68 9Q73 17 84 54Q94 95 47 95"/>
 <g class="lexEyes" fill="white"><ellipse cx="29" cy="61" rx="11" ry="12"/><ellipse cx="64" cy="61" rx="11" ry="12"/></g><g fill="white"><path d="M43 75Q46 73 50 75L47 79Z"/></g>
 <g class="lexPupils"><circle cx="34" cy="56" r="6"/><circle cx="69" cy="56" r="6"/>
 </g><path class="lexFrames" stroke="#1556ff" stroke-width="4" fill="none" d="M14 46h29v24h-4v5H18v-5h-4zM51 46h29v24h-4v5H55v-5h-4zM43 55h8M8 53h6m66 0h6"/>
@@ -453,7 +453,7 @@ q('.history').insertAdjacentHTML('beforeend','<span>История</span>');
    if(r.error)throw Error(r.error)
    if(raw){const usage=data.lexUsage??={};usage[day]=(usage[day]||0)+1;persist()}
    let parsed
-   try{parsed=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}catch{throw Error('Неполный ответ Лекса. Повтори попытку.')}
+   try{parsed=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))}catch{throw Error('Неполный ответ Лекса. Попробуй снова.')}
    if(parsed.error)throw Error(String(parsed.error))
    return parsed
   }finally{taskBusy=false;signal31=null}

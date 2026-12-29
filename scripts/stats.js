@@ -29,14 +29,14 @@ function plot(arr,vals,t,units=' мин'){
  const max=Math.max(1,...vals)
  return '<div class="plot31">'+arr.map((l,i)=>'<button data-op="day:'+i+'" title="'+esc(l+' · '+vals[i]+units)+'"><b>'+vals[i]+'</b><i style="height:'+Math.max(2,118*vals[i]/max)+'px"></i><small>'+l+'</small></button>').join('')+'</div><small>'+t+'</small>'
 }
-function history(){
- const h=[...(data.attempts26||[]),...(data.course31||[])].sort((a,b)=>b.date-a.date)
+function history(courseOnly=false){
+ const h=[...(courseOnly?[]:data.attempts26||[]),...(data.course31||[])].sort((a,b)=>b.date-a.date)
  return h.flatMap(a=>a.rows.map(r=>({...r,day:localDay(new Date(a.date)),date:a.date}))).filter(r=>r.state!==-1)
 }
 function render(root){
  const now=new Date(),len=[7,30,365,0][period],end=date(now,-offset*len),start=date(end,1-len),from=len?localDay(start):'',to=localDay(end)
  const inRange=d=>d>=from&&d<=to
- const all=history(),rows=all.filter(r=>inRange(r.day)),daily=data.activity||{},scores=data.scoresByDate||{}
+ const all=history(tab===1),rows=all.filter(r=>inRange(r.day)),daily=data.activity||{},scores=data.scoresByDate||{}
  const secs=(a,b)=>sum(Object.entries(daily).filter(([k])=>k>=a&&k<=b).map(x=>Number(x[1])))
  const times=Object.keys(daily).filter(k=>inRange(k)&&daily[k]>0),total=secs(from,to)
  function calc(a,b){
@@ -49,7 +49,7 @@ function render(root){
  const q=len?calc(from,to):data.quiz,prevA=localDay(date(start,-len)),prevB=localDay(date(start,-1)),old=calc(prevA,prevB)
  const units=Array.from({length:115},(_,i)=>i+1),by=(n,ls=rows)=>ls.filter(r=>r.n===n)
  const mistakes=rows.filter(r=>r.state===0),topics=units.filter(n=>by(n,mistakes).length).sort((a,b)=>by(b,mistakes).length-by(a,mistakes).length)
- const n=chosen||topics[0]||data.lastUnit||1,weak=topics[0]||dueReviewUnits()[0]||selectedUnit()
+ const n=chosen||(tab===1?(data.units.at(-1)||1):topics[0]||data.lastUnit||1),weak=topics[0]||dueReviewUnits()[0]||selectedUnit()
  const days=len?Array.from({length:len},(_,i)=>date(start,i)):Array.from(new Set([...Object.keys(daily),...Object.keys(scores)])).sort().map(k=>new Date(k+'T12:00'))
  const buckets=[]
  for(let i=0;i<days.length;i++){
@@ -74,13 +74,15 @@ function render(root){
   const msg=q.total?'Верно '+q.right+' из '+q.total+'. '+(change?'Изменение точности за период — '+change+'. ':'')+(topics.length?'Стоит повторить '+name(weak)+'.':'Можно закрепить пройденное.'):'Начни с короткой тренировки. Результаты появятся после проверки.'
   out+=tip('<strong>Лекс · итоги периода</strong><p>'+msg+'</p>'+btn('Обсудить с Лексом →','chat'),btn('Повторить Unit '+weak,'train:'+weak,'primary'))
  }else if(tab===1){
-  const color=id=>{const marks=data.skills24?.[id]||[];const p=marks.length?sum(marks)/marks.length:data.lessonResults?.[id]?.pct/100
-   return Number.isFinite(p)?p<.8?2:p<.9?3:4:data.units.includes(id)||data.drafts?.[id]?1:0}
-  out+=row('<strong>Карта знаний</strong>',data.units.length+' из 115 юнитов пройдено')+'<section class="matrix31">'+units.map(id=>btn(id,'unit:'+id,'level'+color(id)+(id===n?' picked31':''))).join('')+'</section><div class="legend31">'+['Нет данных','Начат','До 80%','80–89%','90–100%'].map((l,i)=>'<span><i class="level'+i+'"></i>'+l+'</span>').join('')+'</div>'
-  const attempts=[...new Set(by(n).map(r=>r.date))],scores31=attempts.map(t=>ratio(by(n).filter(r=>r.date===t)))
+  const passed=new Set(data.units)
+  const color=id=>passed.has(id)?4:data.lessonResults?.[id]||Object.values(data.drafts?.[id]||{}).some(v=>String(v??'').trim())||by(id,all).length?1:0
+  const states={0:'Не начат',1:'В работе',4:'Пройден'}
+  out+=row('<strong>Карта знаний</strong>',passed.size+' из 115 юнитов пройдено')+'<section class="matrix31">'+units.map(id=>btn(id,'unit:'+id,'level'+color(id)+(id===n?' picked31':''))).join('')+'</section><div class="legend31">'+[0,1,4].map(i=>'<span><i class="level'+i+'"></i>'+states[i]+'</span>').join('')+'</div><small>Карта за всё время. Практика и экзамены учитываются отдельно в истории.</small>'
+  const attempts=(data.course31||[]).filter(a=>a.rows.some(r=>r.n===n)&&inRange(localDay(new Date(a.date)))).sort((a,b)=>b.date-a.date)
+  const scores31=attempts.map(a=>a.pct+'%')
   const review=data.unitReviews?.[n]
   const next=review&&review.step<reviewIntervals.length?label(new Date(review.completed+reviewIntervals[review.step]*864e5)):'—'
-  out+=pair(list('Результаты за период',units.filter(k=>by(k).length).map(k=>row(name(k),by(k).filter(r=>r.state===1).length+' / '+by(k).length+'　'+ratio(by(k)),'unit:'+k))),title(name(n))+row('Первая попытка',scores31.at(-1)||'—')+row('Последняя попытка',scores31[0]||'—')+row('Время занятий',fmt(sum(times.map(day=>data.time31?.[day]?.unit?.[n]||0))))+row('Следующее повторение',next)+btn('Потренироваться →','train:'+n,'primary'))
+  out+=pair(list('Курс за выбранный период',units.filter(k=>by(k).length).map(k=>row(name(k),by(k).filter(r=>r.state===1).length+' / '+by(k).length+'　'+ratio(by(k)),'unit:'+k))),title(name(n))+row('Статус в курсе',states[color(n)])+row('Последний результат за всё время',data.lessonResults?.[n]?.pct!=null?data.lessonResults[n].pct+'%':'—')+row('Первый результат за период',scores31.at(-1)||'—')+row('Последний за период',scores31[0]||'—')+row('Время занятий',fmt(sum(times.map(day=>data.time31?.[day]?.unit?.[n]||0))))+row('Следующее повторение',next)+btn('Потренироваться →','train:'+n,'primary'))
  }else if(tab===2){
   const words=data.words,known=words.filter(w=>w.known??(w.interval>0)).length,log=(data.wordLog31||[]).filter(a=>inRange(localDay(new Date(a[0])))),right=log.filter(a=>a[2]).length
   const hard=[...new Set(log.filter(a=>!a[2]).map(a=>a[1]))].map(w=>[w,log.filter(a=>a[1]===w&&!a[2]).length]).sort((a,b)=>b[1]-a[1])

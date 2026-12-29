@@ -152,13 +152,13 @@ function settings(){
  choice('Стиль общения','tone',['Дружеский','Нейтральный','Строгий'],prefs.tone||'Дружеский')+
  choice('Объяснения','detail',['Краткие','Подробные'],prefs.detail||'Краткие')+
  choice('Дневной лимит','limit',['Без лимита',5,10,20,30,50,100],prefs.limit||'Без лимита')+
- '<small>Личный лимит на этом устройстве. Ответов сегодня — '+Number(data.lexUsage?.[localDay()]||0)+'.</small>'+link('esHistory','История диалогов')+'</section><section><h2>Обучение</h2>'+
+ link('esHistory','История диалогов')+'</section><section><h2>Обучение</h2>'+
  choice('Цель на день, мин','goal',[5,10,15,20,30,45,60,90],prefs.goal||60)+
  choice('Заданий в тренировке','count',['Случайно',15,16,17,18,19,20],sizeAllowed31())+
  toggle('Перевод по нажатию','translate',prefs.translate!==false)+toggle('Напоминания','remind',prefs.remind)+
  '<small>В открытом приложении напомним о дневной цели в 19:00. Сегодня — '+fmt(seconds(new Date()))+' из '+(Number(prefs.goal)||60)+' мин.</small></section><section><h2>Данные</h2>'+
  link('fullExport','Создать резервную копию')+link('fullImport','Восстановить из копии')+'<input id="restore30" type="file" accept=".json" hidden>'+link('vocExport','Экспортировать словарь')+
- '<small>В общую копию входят прогресс, настройки, словарь и переписка. Храни её в надёжном месте.</small><details id="extras"><summary>Диалоги и конфиденциальность</summary></details><small>English Space 3.1.0</small></section></div>'
+ '<small>В общую копию входят прогресс, настройки, словарь и переписка. Храни её в надёжном месте.</small><details id="extras"><summary>Диалоги и конфиденциальность</summary></details><small>English Space 3.1.2</small></section></div>'
  $('extras').append($('lexSettings'),$('export').closest('.card'))
  root.querySelectorAll('.esPills button').forEach((b,i)=>b.onclick=()=>{data.theme=['light','dark','system'][i];apply();persist();profile(3)})
  root.querySelectorAll('[data-pref]').forEach(el=>el.onchange=()=>{
