@@ -18,8 +18,14 @@ body.dark :is(input.field,textarea.field,select.field):focus,.field:focus-visibl
 .word-help34 p{margin:0 0 8px}
 #routePanel .block332-complete>summary .block332-name{color:var(--green)}
 #routePanel summary .block332-name{min-width:0;flex:1}
-#routePanel summary .block332-check{flex:none;color:var(--green);font-weight:700;font-size:19px;margin-left:auto;line-height:1.2}
-#routePanel summary .block332-check+span{flex:none}
+/* Course 3.3.3 — primary block indicators and smaller, indented unit markers. */
+#routePanel summary .block333-dot{flex:0 0 18px;width:18px;height:18px;border:1px solid var(--muted);border-radius:50%;background:transparent;display:block}
+#routePanel summary .block333-dot.complete{background:var(--green);border-color:var(--green)}
+#routePanel summary .block333-dot.partial{border-color:var(--green);background:conic-gradient(var(--green) 0 var(--block-progress),transparent var(--block-progress) 100%)}
+#routePanel .lessonRow{padding-inline-start:15px}
+#routePanel .lessonRow i{width:12px;height:12px;flex:0 0 12px}
+#routePanel .lessonRow.done i{background:var(--green)}
+#routePanel .lessonRow[aria-current]:not(.done) i{border:2px solid var(--green2)}
 /* Practice: one composer, one primary action. */
 #practiceIntro .practice332-nav{display:flex;justify-content:flex-end;align-items:center;min-height:44px;margin:-52px 0 16px}
 #practiceIntro .practice332-nav button{background:none;border:0;color:var(--green);font:inherit;font-weight:600;min-height:44px;padding:5px 0}

@@ -69,8 +69,12 @@ function renderRoute(focus=false){
  const level=si===0?'A1':si===3?'A2':si===6?'A2+':''
  return (level?'<h3>'+level+'</h3>':'')+s.blocks.map(([title,ids],bi)=>{
  const k=j++,open=opened.has(String(k))||((focus||first)&&ids.includes(n))
- const complete=ids.length>0&&ids.every(id=>data.units.includes(id))
- return '<details data-key="'+k+'" class="'+(complete?'block332-complete':'')+'" '+(open?'open':'')+'><summary><span class="block332-name">'+esc(title)+'</span>'+(complete?'<span class="block332-check" role="img" aria-label="Блок пройден">✓</span>':'')+'</summary>'+ids.map(id=>{
+ const doneCount=ids.filter(id=>data.units.includes(id)).length
+ const complete=ids.length>0&&doneCount===ids.length
+ const state=complete?'complete':doneCount?'partial':'empty'
+ const progress=ids.length?100*doneCount/ids.length:0
+ const label=(complete?'Блок пройден':doneCount?'Блок в процессе':'Блок не начат')+' · '+doneCount+' из '+ids.length+' юнитов'
+ return '<details data-key="'+k+'" class="'+(complete?'block332-complete':'')+'" '+(open?'open':'')+'><summary><span class="block333-dot '+state+'" style="--block-progress:'+progress+'%" role="img" aria-label="'+esc(label)+'" title="'+esc(label)+'"></span><span class="block332-name">'+esc(title)+'</span></summary>'+ids.map(id=>{
  const done=data.units.includes(id)
  return '<button class="lessonRow '+(done?'done':'')+'" data-route-unit="'+id+'" '+(id===n?'aria-current="true"':'')+'><i aria-hidden="true"></i><span>Unit '+id+' · '+shortTitle[id-1]+(status(id)&&!done?'<small>'+status(id)+'</small>':'')+'</span>'+(done?'<span class="doneLabel262">Пройден</span>':'')+'</button>'
  }).join('')+'</details>'
