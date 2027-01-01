@@ -58,7 +58,9 @@ function openUnit(n){
   $('unitLesson').hidden=false;
   $('unitLabel').textContent='Unit '+n;
   $('unitTitle').textContent=u.title;
-  let theory='<div class="theory-block"><h3>Главное правило</h3><p>'+esc(u.rule)+'</p></div>';
+  const revised=typeof revision34!=="undefined"?revision34[n-1]:{focus:u.rule,examples:u.items.filter(x=>x.ru).slice(0,4)};
+  let theory='<div class="theory-block"><h3>Главное правило</h3><p>'+esc(revised.focus)+'</p></div>'+
+    '<div class="theory-block"><h3>Как это работает</h3><p>'+esc(u.rule)+'</p></div>';
   if(u.n===1){
     theory+='<div class="theory-block"><h3>Формы глагола be</h3><div class="theory-table"><table><thead><tr><th>Подлежащее</th><th>Утверждение</th><th>Отрицание</th></tr></thead><tbody><tr><td>I</td><td>am / I’m</td><td>am not / I’m not</td></tr><tr><td>he / she / it</td><td>is / ’s</td><td>is not / isn’t</td></tr><tr><td>you / we / they</td><td>are / ’re</td><td>are not / aren’t</td></tr></tbody></table></div></div>';
   }
@@ -66,10 +68,15 @@ function openUnit(n){
     theory+='<div class="theory-block"><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></div>';
   }
   if(u.context25){
-    theory+='<div class="theory-block"><h3>Почему здесь выбрана эта форма</h3>'+u.context25.map(([ru,en,why])=>'<div class="mistake"><p>'+esc(ru)+'</p><p><b>'+esc(en)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
-  }else theory+='<div class="theory-block"><h3>Типичные ошибки</h3>'+theoryMistakes(u).map(([bad,good,why])=>'<div class="mistake"><p><span class="error-text">'+esc(bad)+'</span></p><p><b>'+esc(good)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
+    theory+='<div class="theory-block"><h3>Правило в контексте</h3>'+u.context25.map(([ru,en,why])=>'<div class="mistake"><p>'+esc(ru)+'</p><p><b>'+esc(en)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
+  }
+  theory+='<div class="theory-block"><h3>Типичные ошибки</h3>'+theoryMistakes(u).map(([bad,good,why])=>'<div class="mistake"><p><span class="error-text">'+esc(bad)+'</span></p><p><b>'+esc(good)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
+  const example=revised.examples[0];
+  if(example)theory+='<div class="theory-block"><h3>Проверь себя</h3><p>'+esc(example.ru)+'</p><p>'+esc(example.pre)+'<b>___</b>'+esc(example.post)+'</p><details class="word-help34"><summary>Посмотреть ответ и объяснение</summary><p><b>'+esc(sentenceFor(example))+'</b></p><p class="note">'+esc(revised.focus)+'</p></details></div>';
   $('unitTheory').innerHTML=(n===103?timeGuide:'')+theory;
-  $('unitExamples').innerHTML='<h3>Примеры с переводом</h3>'+theoryExamples(u).map(([en,ru])=>'<div class="example"><b>'+esc(en)+'</b><br><span class="muted">'+esc(ru)+'</span></div>').join('');
+  const fresh=revised.examples.slice(1).map(x=>[sentenceFor(x),x.ru]);
+  const examples=[...new Map([...fresh,...theoryExamples(u)].map(x=>[x[0],x])).values()];
+  $('unitExamples').innerHTML='<h3>Примеры с переводом</h3>'+examples.map(([en,ru])=>'<div class="example"><b>'+esc(en)+'</b><br><span class="muted">'+esc(ru)+'</span></div>').join('');
   unitSession={waiting:n};
   $('unitExercises').replaceChildren()
   $('unitLesson').dataset.unit=n;$('unitFeedback').textContent='';

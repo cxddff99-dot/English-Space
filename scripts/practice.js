@@ -168,7 +168,7 @@
   const {key,name,questions,ns}=session
   const rows=questions.map((q,i)=>{
    const r=evaluateQuestion(q,i,'bq')
-   return {id:q.id,type:q.type,n:q.unit,...(q.type==='order'?{words:q.words}:{}),state:r.ok?1:r.answered?0:-1,answer:r.answered?supplied(q,i):''}
+   return {id:q.id,type:q.type,n:q.unit,...(q.type==='order'?{words:q.words}:{}),state:r.ok?1:r.answered?0:-1,answer:(r.answered||r.partial)?supplied(q,i):''}
   })
   evaluateSet(session,'bq','bulkPracticeResult')
   const raw=100*session.right/rows.length
@@ -215,10 +215,10 @@
   return q
  }
  function review(q,r,num){
-  const prompt={rewrite:q.incorrect,fix:q.incorrect,translate:q.ru,choice:q.options?.join(' / '),order:r.words?.join(' / ')||'Порядок слов не сохранён',fill:q.pre+'___'+q.post,multi:q.segments?.join('___')}[q.type]
+  const prompt={rewrite:q.transform?q.incorrect+' · '+q.instruction:q.incorrect,fix:q.incorrect,translate:q.ru,choice:q.options?.join(' / '),order:r.words?.join(' / ')||'Порядок слов не сохранён',fill:q.pre+'___'+q.post,multi:q.revision===34?q.parts.map((p,i)=>String.fromCharCode(65+i)+'. '+p.pre+'___'+p.post).join(' · '):q.segments?.join('___')}[q.type]
   const accepted=r.state===0&&q.type==='fix'&&shortCorrection(q,r.answer)
   const cell=(label,v)=>'<div><small>'+label+'</small>'+v+'</div>'
-  return '<article class="reviewItem"><b><span>№ '+num+'</span>'+esc(exerciseTypes[q.type])+'</b><div class="compare261">'+cell('Задание',esc(prompt))+cell('Твой ответ',r.state===-1?'Пропущено':accepted?'<ins>'+esc(r.answer)+'</ins>':'<del>'+esc(r.answer)+'</del>')+cell('Правильный ответ','<ins>'+esc(q.sentence)+'</ins>')+'</div><small>'+(accepted?'Теперь такой короткий ответ засчитывается. Результат прошлой попытки сохранён. ': '')+esc(q.why)+'</small></article>'
+  return '<article class="reviewItem"><b><span>№ '+num+'</span>'+esc(exerciseTypes[q.type])+'</b><div class="compare261">'+cell('Задание',esc(prompt))+cell('Твой ответ',r.state===-1?(r.answer?esc(r.answer)+' (не все поля)':'Пропущено'):accepted?'<ins>'+esc(r.answer)+'</ins>':'<del>'+esc(r.answer)+'</del>')+cell('Правильный ответ','<ins>'+esc(q.sentence)+'</ins>')+'</div><small>'+(accepted?'Теперь такой короткий ответ засчитывается. Результат прошлой попытки сохранён. ': '')+esc(q.why)+'</small></article>'
  }
  function report(h,play){
   lastReport=h;tab('report')
@@ -254,9 +254,8 @@
     function open(n){
      Array.from(tabs.children).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)))
      const matches=part.filter(r=>r.n===n)
-     const pool=questionsForUnit(allUnits[n-1])
      box.innerHTML='<h4>'+title(n)+'</h4>'+matches.map(r=>{
-      const q=pool.find(q=>q.id===r.id)
+      const q=question(r)
       if(!q)return '<p>'+esc(r.answer)+'</p>'
       if(r.state===1)return '<p>№ '+(rows.indexOf(r)+1)+' ✓ '+esc(r.answer)+'</p>'
       return review(q,r,rows.indexOf(r)+1)

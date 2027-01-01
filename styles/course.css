@@ -84,3 +84,13 @@ html:not(.phone) .app:has(#page-course.active) .nav-label{font-size:14px}
 #page-course #routePanel .lessonRow[aria-current]{background:var(--green2)}
 #page-course #routeView{font-size:13px}
 @media(min-width:641px) and (max-width:950px){#page-course #routeView{font-size:0}#page-course #routeView:after{content:'К блокам';font-size:13px}}
+
+/* Clear, independent target fields and optional help in course and practice. */
+.grammar-gap34{padding:10px 0 14px;border-bottom:1px solid var(--line,#ddd)}
+.grammar-gap34:last-child{border-bottom:0}
+.grammar-gap34 .question-prompt{margin-top:0}
+.grammar-gap34 .field{margin-top:6px}
+.word-help34{padding:9px 0;margin:6px 0}
+.word-help34 summary{cursor:pointer;font-size:.92em;color:var(--blue,#3569d8)}
+.question-context34{margin:.35em 0 .7em;}
+.item-feedback .correction>div+div{margin-top:10px}

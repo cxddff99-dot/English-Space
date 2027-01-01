@@ -158,7 +158,7 @@ function settings(){
  toggle('Перевод по нажатию','translate',prefs.translate!==false)+toggle('Напоминания','remind',prefs.remind)+
  '<small>В открытом приложении напомним о дневной цели в 19:00. Сегодня — '+fmt(seconds(new Date()))+' из '+(Number(prefs.goal)||60)+' мин.</small></section><section><h2>Данные</h2>'+
  link('fullExport','Создать резервную копию')+link('fullImport','Восстановить из копии')+'<input id="restore30" type="file" accept=".json" hidden>'+link('vocExport','Экспортировать словарь')+
- '<small>В общую копию входят прогресс, настройки, словарь и переписка. Храни её в надёжном месте.</small><details id="extras"><summary>Диалоги и конфиденциальность</summary></details><small>English Space 3.2.3</small></section></div>'
+ '<small>В общую копию входят прогресс, настройки, словарь и переписка. Храни её в надёжном месте.</small><details id="extras"><summary>Диалоги и конфиденциальность</summary></details><small>English Space 3.3.0</small></section></div>'
  $('extras').append($('lexSettings'),$('export').closest('.card'))
  root.querySelectorAll('.esPills button').forEach((b,i)=>b.onclick=()=>{data.theme=['light','dark','system'][i];apply();persist();profile(3)})
  root.querySelectorAll('[data-pref]').forEach(el=>el.onchange=()=>{
