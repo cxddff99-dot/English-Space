@@ -59,6 +59,13 @@ function openUnit(n){
   $('unitLabel').textContent='Unit '+n;
   $('unitTitle').textContent=u.title;
   const revised=typeof revision34!=="undefined"?revision34[n-1]:{focus:u.rule,examples:u.items.filter(x=>x.ru).slice(0,4)};
+  if(typeof renderTheory331==='function'&&typeof theory331!=='undefined'&&theory331[n-1]){
+    const content=renderTheory331(u,revised);
+    $('unitTheory').classList.add('theory331');
+    $('unitTheory').innerHTML=content.theory;
+    $('unitExamples').innerHTML=content.examples;
+  }else{
+    $('unitTheory').classList.remove('theory331');
   let theory='<div class="theory-block"><h3>Главное правило</h3><p>'+esc(revised.focus)+'</p></div>'+
     '<div class="theory-block"><h3>Как это работает</h3><p>'+esc(u.rule)+'</p></div>';
   if(u.n===1){
@@ -77,6 +84,7 @@ function openUnit(n){
   const fresh=revised.examples.slice(1).map(x=>[sentenceFor(x),x.ru]);
   const examples=[...new Map([...fresh,...theoryExamples(u)].map(x=>[x[0],x])).values()];
   $('unitExamples').innerHTML='<h3>Примеры с переводом</h3>'+examples.map(([en,ru])=>'<div class="example"><b>'+esc(en)+'</b><br><span class="muted">'+esc(ru)+'</span></div>').join('');
+  }
   unitSession={waiting:n};
   $('unitExercises').replaceChildren()
   $('unitLesson').dataset.unit=n;$('unitFeedback').textContent='';
