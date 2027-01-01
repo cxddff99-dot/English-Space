@@ -166,3 +166,8 @@ html:not(.phone) .sidebar .logo{display:flex;justify-content:center;min-width:0;
  html:not(.phone) .sidebar #navigation button svg{flex:none}
  html:not(.phone) .sidebar #navigation button{overflow:hidden}
 }
+
+/* Only the tablet chat focus guard sets --lexPan338. */
+html:not(.phone) .lexDock .app.lexPan338{translate:0 var(--lexPan338,0px)}
+html:not(.phone) .lexDock .app.lexPinned338{position:fixed;inset:0 0 auto;min-height:100%;margin-left:0}
+html:not(.phone) .lexDock:has(.app.lexPan338) #lex .panel{transition-property:width,left}

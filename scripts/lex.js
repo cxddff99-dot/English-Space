@@ -397,6 +397,9 @@ function layout(){
  else if(!dockSize337||dockSize337.width!==baseWidth||(!editingLesson&&active!==input)||baseHeight>dockSize337.height)
    dockSize337={width:baseWidth,height:baseHeight};
  const docked=!modal&&(active!==input||!vv||dockSize337.height-vv.height<120);
+ // The keyboard accessory bar can pan the visual viewport without opening
+ // a full keyboard. Keep the panel header aligned with the lesson.
+ const pan=!modal&&active===input&&docked&&vv?.scale===1?(vv.offsetTop||0):0;
  const viewport=docked?null:vv;
  const w=viewport?.width||baseWidth;
  const h=docked?dockSize337.height:(viewport?.height||baseHeight);
@@ -412,9 +415,10 @@ function layout(){
  input.placeholder=full?'Написать Лексу…':'Задать вопрос…';
  panel.setAttribute('aria-modal',String(phone));
  q('.shade').hidden=!phone||full;
- Object.assign(panel.style,{width:width+'px',height:height+'px',top:((viewport?.offsetTop||0)+h-height)+'px',left:((viewport?.offsetLeft||0)+w-width)+'px'});
+ Object.assign(panel.style,{width:width+'px',height:height+'px',top:((viewport?.offsetTop||pan)+h-height)+'px',left:((viewport?.offsetLeft||0)+w-width)+'px'});
 }
 function maximize(on){
+ if(on)endAnchor338();
  full=on;panel.classList.toggle('expanded',full);
  zoom.setAttribute('aria-label',on?'Вернуться к панели':'Развернуть');
  zoom.innerHTML=icon(on?'M13 4v7h7m-9 9v-7H4m9-2 7-7M4 20l7-7':'M13 4h7v7M4 13v7h7M20 4l-7 7m-2 2-7 7');
@@ -424,7 +428,7 @@ function maximize(on){
 let closing=null;
 function closePanel(){
  if(panel.hidden||closing)return;
- input.blur();q('.shade').hidden=true;
+ input.blur();endAnchor338();q('.shade').hidden=true;
  if(document.body.classList.contains('lexDock')&&!data.prefs?.still&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&panel.animate){
   const from=getComputedStyle(panel).transform;
   panel.classList.remove('appear');
@@ -474,7 +478,7 @@ q('.history').insertAdjacentHTML('beforeend','<span>История</span>');
  },
  open(){openPanel(true)},
  history(){openPanel(true);if(!busy){historyOpen=true;render()}},
- errors(text){if(busy)return;openPanel(true);input.value=text;input.focus()},
+ errors(text){if(busy)return;openPanel(true);input.value=text;input.focus({preventScroll:true})},
  async backup(){await ready;if(busy)throw Error('Дождись ответа Лекса.');return allRows()},
  async restore(rows){await ready;if(busy||!Array.isArray(rows)||!rows.every(validMessage))throw Error('Проверь файл диалогов.');const ids=new Set(allRows().map(r=>r.key));const fresh=rows.filter(m=>!ids.has(m.key));if(fresh.length){await storeRows(fresh);merge(fresh)}}
  };
@@ -509,6 +513,65 @@ observer.observe(document.querySelector("main"),{childList:true,subtree:true,att
 observer.observe(course,{attributes:true,attributeFilter:['class']});
 observer.observe(lesson,{attributes:true,attributeFilter:['hidden','data-unit']});
 new ResizeObserver(layout).observe(document.getElementById('blockSide'));
+// iPadOS can pan the whole page to reveal a focused field in a fixed panel.
+// Keep the lesson's own scroller and the chat thread independent of that pan.
+const tablet338=/iPad/.test(navigator.userAgent)||
+ (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let anchor338=null,release338=0;
+function endAnchor338(){
+ clearTimeout(release338);
+ if(!anchor338)return;
+ const {x,y,pinned}=anchor338;
+ anchor338=null;
+ app.classList.remove('lexPinned338','lexPan338');
+ app.style.removeProperty('--lexPan338');
+ if(pinned&&(window.scrollY!==y||window.scrollX!==x))
+   window.scrollTo({left:x,top:y,behavior:'instant'});
+}
+function followPan338(){
+ if(!anchor338)return;
+ if(full||mobile()||panel.hidden||closing||anchor338.width!==document.documentElement.clientWidth||
+    Math.abs((vv?.scale||1)-1)>.01){endAnchor338();return}
+ const {x,y,pinned}=anchor338;
+ const offset=Math.max(0,vv?.offsetTop||0);
+ if(pinned&&(window.scrollY!==y||window.scrollX!==x))
+   window.scrollTo({left:x,top:y,behavior:'instant'});
+ app.style.setProperty('--lexPan338',offset+'px');
+}
+function beginAnchor338(){
+ if(!tablet338||mobile()||full||panel.hidden||closing||Math.abs((vv?.scale||1)-1)>.01)return;
+ clearTimeout(release338);
+ if(!anchor338){
+   const x=window.scrollX,y=window.scrollY;
+   const pinned=course.classList.contains('active')&&x===0&&y===0;
+   anchor338={x,y,pinned,width:document.documentElement.clientWidth};
+   app.classList.add('lexPan338');
+   if(pinned)app.classList.add('lexPinned338');
+ }
+ followPan338();
+}
+if(tablet338){
+ // Keep the native tap and selection. Suppress WebKit's automatic centering
+ // for the focus frame only. The pan guard also handles keyboard navigation.
+ input.addEventListener('focus',()=>{
+   beginAnchor338();
+   if(!anchor338)return;
+   input.style.opacity='0';
+   requestAnimationFrame(()=>input.style.removeProperty('opacity'));
+ });
+ input.addEventListener('blur',()=>{
+   if(!anchor338)return;
+   clearTimeout(release338);
+   release338=setTimeout(endAnchor338,400);
+ });
+ document.addEventListener('focusin',e=>{
+   if(anchor338&&app.contains(e.target))endAnchor338();
+ },true);
+ window.addEventListener('scroll',followPan338,{passive:true});
+ window.addEventListener('resize',followPan338);
+ vv?.addEventListener('resize',followPan338);
+ vv?.addEventListener('scroll',followPan338);
+}
 input.addEventListener('focus',layout);
 input.addEventListener('blur',()=>requestAnimationFrame(layout));
 window.addEventListener('resize',layout);vv?.addEventListener('resize',layout);vv?.addEventListener('scroll',layout);

@@ -38,5 +38,5 @@ assert(css.includes('linear-gradient(to top,var(--green) 0%,var(--green) var(--b
 assert(css.includes('.route334-units::before'));assert(css.includes('[data-route-state="empty"]{background:var(--line)}'));
 assert(!css.includes('block332-check'));assert(!css.includes('block333-dot'));assert(!css.includes('block332-complete>summary'));
 assert(/\.empty\s*\{[^}]*padding:22px/.test(read('styles/main.css')), 'original collision regression is covered');
-assert(read('scripts/app.js').includes("const KEY='english_space_v1'"));assert(read('scripts/lex.js').includes("indexedDB.open('EnglishSpaceLex293',1)"));assert(read('service-worker.js').includes("english-space-v337"));assert(read('service-worker.js').includes('styles/update332.css'));
+assert(read('scripts/app.js').includes("const KEY='english_space_v1'"));assert(read('scripts/lex.js').includes("indexedDB.open('EnglishSpaceLex293',1)"));assert(read('service-worker.js').includes("english-space-v338"));assert(read('service-worker.js').includes('styles/update332.css'));
 console.log('PASS all block states, 50/75/100% transitions, isolated track/dash sizing, no circles or checks, unchanged progress and Lex storage identifiers');
