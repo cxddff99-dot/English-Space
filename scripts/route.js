@@ -74,10 +74,11 @@ function renderRoute(focus=false){
  const state=complete?'complete':doneCount?'partial':'empty'
  const progress=ids.length?100*doneCount/ids.length:0
  const label=(complete?'Блок пройден':doneCount?'Блок в процессе':'Блок не начат')+' · '+doneCount+' из '+ids.length+' юнитов'
- return '<details data-key="'+k+'" class="'+(complete?'block332-complete':'')+'" '+(open?'open':'')+'><summary><span class="block333-dot '+state+'" style="--block-progress:'+progress+'%" role="img" aria-label="'+esc(label)+'" title="'+esc(label)+'"></span><span class="block332-name">'+esc(title)+'</span></summary>'+ids.map(id=>{
+ return '<details data-key="'+k+'" '+(open?'open':'')+'><summary><span class="route334-track" data-route-state="'+state+'" style="--block-progress:'+progress+'%" role="img" aria-label="'+esc(label)+'" title="'+esc(label)+'"></span><span class="block332-name">'+esc(title)+'</span></summary><div class="route334-units">'+ids.map(id=>{
  const done=data.units.includes(id)
- return '<button class="lessonRow '+(done?'done':'')+'" data-route-unit="'+id+'" '+(id===n?'aria-current="true"':'')+'><i aria-hidden="true"></i><span>Unit '+id+' · '+shortTitle[id-1]+(status(id)&&!done?'<small>'+status(id)+'</small>':'')+'</span>'+(done?'<span class="doneLabel262">Пройден</span>':'')+'</button>'
- }).join('')+'</details>'
+ const current=id===n
+ return '<button class="lessonRow '+(done?'done':'')+'" data-route-unit="'+id+'" '+(current?'aria-current="true"':'')+'><span class="route334-unit-mark" aria-hidden="true"></span><span class="route334-unit-title">Unit '+id+' · '+shortTitle[id-1]+(status(id)&&!done?'<small>'+status(id)+'</small>':'')+'</span>'+(done?'<span class="doneLabel262">Пройден</span>':'')+'</button>'
+ }).join('')+'</div></details>'
  }).join('')+([2,5].includes(si)?'<div class="exam">'+action('stage:'+si,stageTest(si))+'</div>':'')
  }).join('')
  const group=blocks24.find(b=>b[1].includes(n)),index=blocks24.indexOf(group),si=learningStages.findIndex(s=>s.blocks.includes(group)),bi=learningStages[si].blocks.indexOf(group)

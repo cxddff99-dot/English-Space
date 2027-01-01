@@ -16,16 +16,24 @@ body.dark :is(input.field,textarea.field,select.field):focus,.field:focus-visibl
 .word-help34 summary::marker{content:''}
 .word-help34[open] summary{text-decoration:underline;text-underline-offset:3px}
 .word-help34 p{margin:0 0 8px}
-#routePanel .block332-complete>summary .block332-name{color:var(--green)}
+/* Course 3.3.4 — a quiet learning route, fixed-size markers with isolated styles. */
 #routePanel summary .block332-name{min-width:0;flex:1}
-/* Course 3.3.3 — primary block indicators and smaller, indented unit markers. */
-#routePanel summary .block333-dot{flex:0 0 18px;width:18px;height:18px;border:1px solid var(--muted);border-radius:50%;background:transparent;display:block}
-#routePanel summary .block333-dot.complete{background:var(--green);border-color:var(--green)}
-#routePanel summary .block333-dot.partial{border-color:var(--green);background:conic-gradient(var(--green) 0 var(--block-progress),transparent var(--block-progress) 100%)}
-#routePanel .lessonRow{padding-inline-start:15px}
-#routePanel .lessonRow i{width:12px;height:12px;flex:0 0 12px}
-#routePanel .lessonRow.done i{background:var(--green)}
-#routePanel .lessonRow[aria-current]:not(.done) i{border:2px solid var(--green2)}
+#routePanel summary .route334-track{
+ display:block;flex:0 0 4px;width:4px;min-width:4px;max-width:4px;height:24px;min-height:24px;max-height:24px;
+ padding:0;margin:0;border:0;border-radius:4px;box-sizing:border-box;
+ background:linear-gradient(to top,var(--green) 0%,var(--green) var(--block-progress),var(--line) var(--block-progress),var(--line) 100%);
+}
+#routePanel summary .route334-track[data-route-state="empty"]{background:var(--line)}
+#routePanel summary .route334-track[data-route-state="complete"]{background:var(--green)}
+#routePanel .route334-units{position:relative;margin:0 0 6px 6px;padding:0 0 0 12px;min-width:0}
+#routePanel .route334-units::before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:3px;background:var(--line);pointer-events:none}
+#routePanel .route334-units .lessonRow{padding-inline-start:6px;gap:8px;min-width:0}
+#routePanel .route334-unit-title{flex:1;min-width:0;overflow-wrap:anywhere}
+#routePanel .route334-unit-mark{
+ display:block;flex:0 0 10px;width:10px;min-width:10px;max-width:10px;height:3px;min-height:3px;max-height:3px;
+ padding:0;margin:0;border:0;border-radius:3px;box-sizing:border-box;background:var(--line)
+}
+#routePanel .lessonRow.done .route334-unit-mark,#routePanel .lessonRow[aria-current] .route334-unit-mark{background:var(--green)}
 /* Practice: one composer, one primary action. */
 #practiceIntro .practice332-nav{display:flex;justify-content:flex-end;align-items:center;min-height:44px;margin:-52px 0 16px}
 #practiceIntro .practice332-nav button{background:none;border:0;color:var(--green);font:inherit;font-weight:600;min-height:44px;padding:5px 0}
