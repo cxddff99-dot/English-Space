@@ -412,11 +412,13 @@ document.addEventListener('click',e=>{
 })
 lessons.forEach(l=>l[0]=l[0].split('.')[0])
 const modes=['Грамматика и тесты','Чтение','Перевод','Письмо','История']
-let mode=0,index=0,dir=0,size=0,pos=0
+let mode=0,index=0,dir=0,size=0,pos=0,focused332=false
 const root=$('studio'),ready=l=>l[2].every(n=>data.units.includes(n))
 const init=()=>data.studio??={drafts:{},history:[]}
 const opts=(a,v)=>a.map((s,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+esc(s)+'</option>').join('')
-function choose(m){
+function choose(m,selection){
+ focused332=Number.isInteger(selection)
+ if(focused332){index=selection<0?Math.max(0,lessons.findLastIndex(ready)):Math.min(selection,lessons.length-1);pos=0}
  mode=m
  root.hidden=!m
  if(m) draw()
@@ -430,9 +432,9 @@ function draw(){
  }
  const [level,title,units,en,ru,q,answers,task,range,words]=lessons[index]
  const missing=units.filter(n=>!data.units.includes(n))
- root.innerHTML='<label>Тема<select class="field" id="topic">'+opts(lessons.map(l=>l[0]+' · '+l[1]+(ready(l)?' ✓':'')),index)+'</select></label><div class="barrow"><span class="muted">'+(missing.length?'Для подготовки пройди юниты '+missing.join(', '):'✓ По твоему прогрессу')+'</span><button class="secondary" id="suggest">Подобрать по прогрессу</button></div><p class="note">'+units.map(n=>n+' · '+esc(allUnits[n-1].title)).join(' / ')+'</p><div id="work"></div>'
- $('topic').onchange=e=>{index=+e.target.value;pos=0;draw()}
- $('suggest').onclick=()=>{index=lessons.findLastIndex(ready);pos=0;draw()}
+ root.innerHTML=(focused332?'':'<label>Тема<select class="field" id="topic">'+opts(lessons.map(l=>l[0]+' · '+l[1]+(ready(l)?' ✓':'')),index)+'</select></label>')+'<div class="barrow"><span class="muted">'+(missing.length?'Для подготовки пройди юниты '+missing.join(', '):'✓ По твоему прогрессу')+'</span>'+(focused332?'':'<button class="secondary" id="suggest">Подобрать по прогрессу</button>')+'</div><p class="note">'+units.map(n=>n+' · '+esc(allUnits[n-1].title)).join(' / ')+'</p><div id="work"></div>'
+ if($('topic'))$('topic').onchange=e=>{index=+e.target.value;pos=0;draw()}
+ if($('suggest'))$('suggest').onclick=()=>{index=Math.max(0,lessons.findLastIndex(ready));pos=0;draw()}
  const w=$('work')
  if(mode===1){
  const list=answers.split('|'),correct=list[0]
@@ -440,12 +442,12 @@ function draw(){
  words.split('|').forEach(pair=>{
  const [en,ru]=pair.split('='),b=document.createElement('button')
  b.className='secondary';b.textContent=en+' — '+ru
- const sync=()=>{b.disabled=data.words.some(x=>x.en.toLowerCase()===en.toLowerCase());b.textContent=en+' — '+ru+(b.disabled?' ✓':' ＋')}
- b.onclick=()=>{data.words.push({id:Date.now(),en,ru,custom:true,added31:Date.now(),due:0,interval:0,seen:0});persist();render();sync()}
+ const sync=()=>{b.disabled=typeof vocabulary32!=='undefined'&&typeof vocabulary32.hasStoryWord==='function'?vocabulary32.hasStoryWord(en):data.words.some(x=>x.en.toLowerCase()===en.toLowerCase());b.textContent=en+' — '+ru+(b.disabled?' ✓':' ＋')}
+ b.onclick=()=>{if(typeof vocabulary32!=='undefined'&&typeof vocabulary32.importStory==='function')vocabulary32.importStory({title,source332:'Чтение',newWords:[{en,ru}]},true);else if(!data.words.some(x=>x.en.toLowerCase()===en.toLowerCase()))data.words.push({id:Date.now(),en,ru,custom:true,added31:Date.now(),due:0,interval:0,seen:0});persist();render();sync()}
  b.sync28=sync;sync();$('gloss').append(b)
  })
- shuffleArray(list).forEach(a=>{const b=document.createElement('button');b.className='secondary';b.textContent=a;b.onclick=()=>{(data.read31??=[]).unshift({date:Date.now(),title,answer:a,correct,q});persist();if(a===correct){(data.readTexts??={})[index]=true;persist()}$('answers').dataset.choice=a;$('checkRead').textContent=a===correct?'Правильно':'Прочитай ещё раз и попробуй другой ответ.'};$('answers').append(b)})
- $('toWrite').onclick=()=>choose(3)
+ shuffleArray(list).forEach(a=>{const b=document.createElement('button');b.className='secondary';b.textContent=a;b.onclick=()=>{(data.read31??=[]).unshift({date:Date.now(),title,answer:a,correct,q});persist();if(a===correct){(data.readTexts??={})[index]=true;if(typeof vocabulary32!=='undefined'&&typeof vocabulary32.importStory==='function')vocabulary32.importStory({title,en,source332:'Чтение',newWords:words.split('|').map(pair=>{const [en,ru]=pair.split('=');return {en,ru}})});persist();renderStats();renderHome();$('gloss').querySelectorAll('button').forEach(b=>b.sync28?.())}$('answers').dataset.choice=a;$('checkRead').textContent=a===correct?'Правильно':'Прочитай ещё раз и попробуй другой ответ.'};$('answers').append(b)})
+ $('toWrite').onclick=()=>choose(3,focused332?index:undefined)
  return
  }
  let single=false,instruction=task+' Объём '+range+' слов.',sample='',extra=''
@@ -524,5 +526,5 @@ function draw(){
  db.history.unshift(item);persist();$('saved').textContent='Работа добавлена в историю.';$('archive').disabled=true
  }
 }
-index=lessons.findLastIndex(ready);window.openStudio=choose
+index=Math.max(0,lessons.findLastIndex(ready));window.openStudio=choose;window.studioOptions332=()=>lessons.map((l,i)=>[i,l[0]+' · '+l[1]+(ready(l)?' ✓':'')])
 })()

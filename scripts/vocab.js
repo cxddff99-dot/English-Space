@@ -1,6 +1,6 @@
 (()=>{
 const body=$('vbody'), modal=$('vedit'), tabs=$('vtabs')
-const names=['Обзор','Мои слова','База слов','Повторение']
+const names=['Новые','Изучаю','Знаю']
 const defaults=[
  ['Путешествия','journey leave through everywhere between early'],
  ['Еда и напитки','breakfast enough enjoy'],
@@ -28,7 +28,7 @@ const example=w=>w.example?[w.example,w.exampleRu]:Object.hasOwn(knownExamples,n
 function edit(n=-1,phrase=null,create=false){
  const w=data.words[n],g=w?groups(w):folder>=0&&tab===1?[sets()[folder]]:[]
  const input=(key,label,value,req=true)=>'<label>'+label+'<input class="field" name="'+key+'" maxlength="300" '+(req?'required':'')+' value="'+esc(value||'')+'"></label>'
- modal.innerHTML='<form><h2>'+(create?'Новый набор':w?'Изменить слово':'Добавить в словарь')+'</h2>'+(create?input('title','Название',''):input('en','Слово или фраза',w?.en||phrase?.[0])+input('ru','Перевод',w?.ru||phrase?.[1])+input('example','Пример',w?.example,false)+input('exampleRu','Перевод примера',w?.exampleRu,false)+'<b>Наборы</b><div class="vchecks">'+sets().map((s,i)=>'<label><input type="checkbox" name="group" value="'+i+'" '+(g.includes(s)?'checked':'')+'> '+esc(s)+'</label>').join('')+'</div>')+'<div class="vbar"><button type="button" class="vb" id="vcancel">Отмена</button><button class="primary">Сохранить</button></div></form>'
+ modal.innerHTML='<form><h2>'+(create?'Новый набор':w?'Изменить слово':'Добавить в словарь')+'</h2>'+(create?input('title','Название',''):input('en','Слово или фраза',w?.en||phrase?.[0])+input('ru','Перевод',w?.ru||phrase?.[1])+'<details class="vextra332"><summary>Дополнительно</summary>'+input('example','Пример',w?.example,false)+input('exampleRu','Перевод примера',w?.exampleRu,false)+'<b>Наборы</b><div class="vchecks">'+sets().map((s,i)=>'<label><input type="checkbox" name="group" value="'+i+'" '+(g.includes(s)?'checked':'')+'> '+esc(s)+'</label>').join('')+'</div></details>')+'<div class="vbar"><button type="button" class="vb" id="vcancel">Отмена</button><button class="primary">Сохранить</button></div></form>'
  $('vcancel').onclick=()=>modal.close()
  modal.querySelector('form').onsubmit=e=>{
   e.preventDefault()
@@ -40,10 +40,14 @@ function edit(n=-1,phrase=null,create=false){
    const en=get('en'),ru=get('ru')
    if(!en||!ru)return alert('Укажи слово и перевод')
    if(find(en)>=0&&find(en)!==n)return alert('Такое слово уже есть в словаре')
-   const item=w||{id:Date.now(),custom:true,added31:Date.now(),seen:0,due:0,interval:0}
+   let id=Date.now();while(data.words.some(x=>x.id===id))id++
+   const item=w||{id,custom:true,added31:Date.now(),seen:0,due:0,interval:0}
    Object.assign(item,{en,ru,example:get('example'),exampleRu:get('exampleRu'),vGroups:f.getAll('group').map(i=>sets()[+i])})
    if(!w)data.words.push(item)
-   tab=1;screen='';folder=-1;query='';fav=false;filter='Все';chosen=norm(en);delete item.likely32;item.custom=true
+   if(data.removed32)data.removed32=data.removed32.filter(x=>x!==M.key(item))
+   tab=0;screen='';folder=-1;query='';fav=false;filter='Все';chosen=norm(en);item.custom=true
+   uStatus=M.category332(item);uQuery='';uLikely=false;uLimit=60
+
   }
   modal.close();saved();draw()
  }
@@ -75,11 +79,45 @@ const todayText=d=>new Date(d).toLocaleDateString('ru',{day:'numeric',month:'lon
 const types=['Перевод на русский','Перевод на английский','Слово в контексте','Ввод слова']
 const summary=()=>data.tests32?.find(r=>!r.short)
 let storyId
+// A single searchable list. Old sets, tests and history remain in an optional section.
+let uStatus='new',uQuery='',uLimit=60,uSelected='',uLikely=false
+const uLabels={new:'Новые',study:'Изучаю',known:'Знаю'}
+const uMeta=w=>w.source32||(w.sourceUnit?'Unit '+w.sourceUnit:'Мой словарь')
+const uMatches=(w,q)=>M.normalize(w.en+' '+w.ru).includes(q)
+const uWords=()=>data.words.filter(w=>M.category332(w)===uStatus&&(!uLikely||w.likely32))
+const uSort=(a,b)=>uStatus==='new'?(Number(!!a.likely32)-Number(!!b.likely32)||((b.added31||0)-(a.added31||0))||a.en.localeCompare(b.en,'en')):uStatus==='study'?((a.due||0)-(b.due||0)||a.en.localeCompare(b.en,'en')):a.en.localeCompare(b.en,'en')
+function uQueue(){
+ const items=uWords().sort(uSort),now=Date.now()
+ if(uStatus==='study')return items.filter(w=>!w.due||w.due<=now).slice(0,20)
+ return items.slice(0,20)
+}
+function unified(){
+ body.innerHTML='<div class="v332"><input class="field" id="searchV332" type="search" aria-label="Поиск по словарю и базе" placeholder="Найти слово в словаре или базе" value="'+esc(uQuery)+'"><div id="vList332"></div><details class="vextra332"><summary>Дополнительно</summary><div class="vextraLinks332">'+btn('start',data.test32?'Продолжить тест словарного запаса':'Проверить словарный запас')+btn('hist','История тестов')+btn('folders','Мои наборы')+btn('legacyFaves332','Избранное')+btn('legacyStory332','Рассказ дня')+'</div></details></div>'
+ $('searchV332').oninput=e=>{uQuery=e.target.value;uLimit=60;drawVList332()}
+ drawVList332()
+}
+function drawVList332(){
+ const q=M.normalize(uQuery),idx=M.makeMap(),categoryWords=uWords()
+ const matches=(q?data.words.filter(w=>uMatches(w,q)):categoryWords).sort(uSort)
+ const visible=matches.slice(0,uLimit)
+ const suggestions=q?[...M.list.filter(w=>!idx.has(w.en)&&uMatches(w,q)),...M.searchLocal332(q,idx)]:[]
+ const extra=suggestions.slice(0,Math.max(0,uLimit-visible.length))
+ const items=visible.map(w=>'<button type="button" class="vitem332" data-v="word332:'+data.words.indexOf(w)+'"><span><b>'+esc(w.en)+'</b><small>'+esc(w.ru)+'</small></span><span class="vsource332">'+esc(q?uLabels[M.category332(w)]:w.likely32?'Вероятно знаю':uMeta(w))+' <span aria-hidden="true">›</span></span></button>')
+ const baseItems=extra.map(w=>'<button type="button" class="vitem332" data-v="'+(w.id==null?'local332:'+encodeURIComponent(w.en):'base332:'+w.id)+'"><span><b>'+esc(w.en)+'</b><small>'+esc(w.ru)+'</small></span><span class="vsource332 blue332">Добавить +</span></button>')
+ const queue=uQueue()
+ $('vList332').innerHTML=(!q&&uStatus==='new'?'<p class="muted vnotice332">Слова автоматически пополняются из юнитов, упражнений и текстов Лекса.'+(uLikely?' · Только «Вероятно знаю»':'')+'</p>':'')+(!q&&uLikely?btn('allNew332','Показать все новые слова'):'')+(!q?'<small>'+count(categoryWords.length)+'</small>':'')+(!q&&uStatus!=='known'&&categoryWords.length?'<div class="vactions332">'+btn('review332',queue.length?(uStatus==='new'?'Разобрать новые':'Повторить')+' · '+count(queue.length)+' →':'Повторить сейчас →','primary')+'</div>':'')+items.join('')+(baseItems.length?'<h3 class="vbase332">Из базы слов</h3>'+baseItems.join(''):'')+(!items.length&&!baseItems.length?'<p class="muted">'+(q?'Ничего не найдено. Можно добавить слово вручную.':'В этой категории пока нет слов.')+'</p>':'')+(matches.length+suggestions.length>uLimit?btn('more332','Показать ещё'):'')
+}
+function word332(){
+ const w=data.words.find(w=>key(w)===uSelected)
+ if(!w){screen='';return draw()}
+ const n=data.words.indexOf(w),ctx=example(w)||[w.example332||M.contexts.get(key(w))?.text,M.contexts.get(key(w))?.ru],meta=dict.get(key(w)),k=known(w)
+ body.innerHTML='<div class="vword332">'+btn('unified332','← К словарю')+'<small>'+esc(uMeta(w))+(w.sourceTitle332?' · '+esc(w.sourceTitle332):'')+'</small><div class="wordTitle332"><h2 class="target32">'+esc(w.en)+'</h2>'+speak(w.en)+'</div>'+phon({...w,ipa:w.ipa||lex28[key(w)]?.[1]})+'<p class="translation332">'+esc(w.ru)+'</p>'+(ctx?.[0]?'<p>'+esc(ctx[0])+(ctx[1]?'<small>'+esc(ctx[1])+'</small>':'')+'</p>':'')+(meta?'<small>'+esc(meta.topic)+' · '+esc(meta.level)+'</small>':'')+(w.likely32?'<small>Вероятно знаю · знание ещё не подтверждено.</small>':'')+'<div class="vchoose332">'+btn('markStudy332:'+n,'Изучаю',!k&&M.category332(w)==='study'?'secondary':'secondary')+btn('markKnown332:'+n,k?'Знаю ✓':'Знаю','primary')+'</div><details class="vextra332"><summary>Дополнительно</summary><div class="vextraLinks332">'+btn('star332:'+n,w.favorite?'Убрать из избранного':'В избранное')+btn('edit:'+n,'Изменить')+btn('delete332:'+n,'Удалить')+'</div></details></div>'
+}
 function overview(){
  const idx=M.makeMap(),n=storyId??day(),[title,en,ru,ws,icon]=stories[n],words=ws.split(' '),left=words.filter(s=>!idx.has(s)||idx.get(s).likely32)
  const text=esc(en).replace(/[a-z]+/gi,s=>words.includes(norm(s))?'<mark>'+s+'</mark>':s)
  const k=data.words.filter(known).length
- body.innerHTML='<div class="split32"><section>'+art(icon)+'<div class="hint32">'+(n===day()?'Рассказ дня':'Рассказ')+' · A1</div><h2>'+title+' '+speak(en)+'</h2><p>'+text+'</p><details><summary>Показать перевод</summary><p>'+ru+'</p></details></section><aside class="soft32 story32"><h2>Слова из рассказа</h2>'+words.map(s=>row(speak(s)+'<div class="grow32"><b>'+s+'</b><small>'+esc(raw(s).ru)+'</small></div>',left.includes(s)?btn('from:'+s,'＋'):'<b>✓</b>')).join('')+btn(left.length?'bulk':'mine',left.length?'Добавить '+count(left.length):'Открыть мои слова →','primary')+'</aside></div>'+
+ body.innerHTML=btn('unified332','← К словарю')+'<div class="split32"><section>'+art(icon)+'<div class="hint32">'+(n===day()?'Рассказ дня':'Рассказ')+' · A1</div><h2>'+title+' '+speak(en)+'</h2><p>'+text+'</p><details><summary>Показать перевод</summary><p>'+ru+'</p></details></section><aside class="soft32 story32"><h2>Слова из рассказа</h2>'+words.map(s=>row(speak(s)+'<div class="grow32"><b>'+s+'</b><small>'+esc(raw(s).ru)+'</small></div>',left.includes(s)?btn('from:'+s,'＋'):'<b>✓</b>')).join('')+btn(left.length?'bulk':'mine',left.length?'Добавить '+count(left.length):'Открыть мои слова →','primary')+'</aside></div>'+
  row('<section><b>Знаю '+k+' из '+data.words.length+'</b>'+meter(k,data.words.length)+'</section>'+btn('start',data.test32?'Продолжить тест →':'Проверить словарный запас →','primary'),btn('tab:3','Повторить '+count(dueWords().length)+' →'))+
  row(btn('hist','История тестов'),summary()?'<span>Оценка · ≈ '+summary().estimate+' слов</span>':'')
 }
@@ -89,7 +127,7 @@ function addStory(s){
  item.story32=i
 }
 function personal(){
- body.innerHTML=row(search(),btn('fav',fav?'★ Избранное':'☆ Избранное')+btn('folders','Наборы'))+'<div class="pills32">'+['Все','Новые','Изучаю','Повторение','Знаю','Вероятно знаю'].map(s=>pill('filter:'+s,s,filter===s)).join('')+'</div><div id="mine32"></div>'
+ body.innerHTML=btn('unified332','← К словарю')+row(search(),btn('fav',fav?'★ Избранное':'☆ Избранное')+btn('folders','Наборы'))+'<div class="pills32">'+['Все','Новые','Изучаю','Повторение','Знаю','Вероятно знаю'].map(s=>pill('filter:'+s,s,filter===s)).join('')+'</div><div id="mine32"></div>'
  $('vsearch').oninput=e=>{query=e.target.value;maxRows=60;mine()}
  mine()
 }
@@ -194,18 +232,18 @@ function begin(a){
 let options=[]
 function cards(){
  const word=queue[pos]
- const top='<div class="pills32">'+['Карточки','Выбор перевода','Ввод слова'].map((s,i)=>pill('review:'+i,s,i===review)).join('')+'</div>'
- if(!word){body.innerHTML=top+art('proud')+subtitle(pos?'Повторение завершено':'На сейчас всё',btn('againAll','Повторить мои слова →'));return}
- const ex=example(word)||[M.contexts.get(key(word))?.text,M.contexts.get(key(word))?.ru],base=dict.get(key(word))
- const left=art(word.story32!=null?stories[word.story32][4]:word.en==='breakfast'?'table':review===2?'writing':'reading')
- const info='<div class="hint32">'+(base?esc(base.topic)+' · '+base.level:'Мои слова')+'</div><h2 class="target32">'+esc(review===2&&!back?word.ru:word.en)+' '+(review===2&&!back?'':speak(word.en))+'</h2>'
+ const top='<div class="reviewHead332">'+btn('unified332','← К словарю')+'<small>'+Math.min(pos,queue.length)+' / '+queue.length+'</small></div>'
+ if(!word){body.innerHTML=top+'<div class="reviewCard332"><h2>'+ (pos?'Повторение завершено':'На сейчас всё')+'</h2>'+btn('unified332','Вернуться к словарю','primary')+'</div>';return}
+ const ex=example(word)||[word.example332||M.contexts.get(key(word))?.text,M.contexts.get(key(word))?.ru],base=dict.get(key(word))
+ const info='<small>'+esc(uMeta(word))+'</small><div class="wordTitle332"><h2 class="target32">'+esc(review===2&&!back?word.ru:word.en)+'</h2>'+ (review===2&&!back?'':speak(word.en))+'</div>'
  if(review===1&&!back){
   const pool=shuffleArray(M.list.filter(w=>w.ru!==word.ru&&(!base||w.tags.includes(base.tags[0]))))
   const same=pool.filter(w=>w.topic===base?.topic)
   options=shuffleArray([word.ru,...[...new Set([...same,...pool].map(w=>w.ru))].slice(0,3)])
  }
- const task=back?'<h2>'+esc(word.ru)+'</h2>'+(ex?.[0]?'<p>'+esc(ex[0])+'<small>'+esc(ex[1]||'')+'</small></p>':''):review===0?btn('flip','Показать перевод','primary'):review===1?options.map((s,i)=>btn('pickRu:'+i,esc(s),'option32')).join(''):'<form id="typeReview"><input class="field" required id="revInput" placeholder="Напиши слово" autocomplete="off" spellcheck="false"><button class="primary">Проверить</button></form>'
- body.innerHTML=top+row('<b>На сегодня</b>',(pos+1)+' из '+queue.length)+meter(pos+1,queue.length)+'<div class="detail32 split32">'+left+'<section>'+info+task+'</section></div>'+(back?(review?row('<b>'+(back==='yes'?'Правильно':'Стоит повторить')+'</b>',btn(back==='yes'?'easy':'again','Дальше →','primary')):'<div class="pills32">'+btn('again','Ещё раз · 10 минут','pill32')+btn('hard','Сложно · завтра','pill32')+btn('easy','Легко · 3 дня','primary')+'</div>'):'')
+ const task=back?'<h2>'+esc(word.ru)+'</h2>'+(ex?.[0]?'<p>'+esc(ex[0])+(ex[1]?'<small>'+esc(ex[1])+'</small>':'')+'</p>':''):review===0?btn('flip','Показать перевод','primary'):review===1?options.map((s,i)=>btn('pickRu:'+i,esc(s),'option32')).join(''):'<form id="typeReview"><input class="field" required id="revInput" placeholder="Напиши слово" autocomplete="off" spellcheck="false"><button class="primary">Проверить</button></form>'
+ const actions=back?(review?'<div class="vchoose332"><b>'+(back==='yes'?'Правильно':'Стоит повторить')+'</b>'+btn(back==='yes'?'easy':'again','Дальше →','primary')+'</div>':'<div class="vchoose332">'+btn('again','Изучаю','secondary')+btn('easy','Знаю ✓','primary')+'</div>'):''
+ body.innerHTML=top+meter(pos,queue.length)+'<div class="reviewCard332">'+info+task+actions+'</div><details class="vextra332"><summary>Способ повторения</summary><div class="pills32">'+['Карточки','Выбор перевода','Ввод слова'].map((s,i)=>pill('review:'+i,s,i===review)).join('')+'</div></details>'
  if($('typeReview'))$('typeReview').onsubmit=e=>{e.preventDefault();back=M.accept(word,$('revInput').value,1)?'yes':'no';cards()}
 }
 function grade(k){
@@ -216,15 +254,19 @@ function grade(k){
  back=false;saved();cards()
 }
 function draw(){
- tabs.innerHTML=names.map((s,i)=>btn('tab:'+i,s,i===tab?'vb vsel':'vb')).join('')
- $('vadd').hidden=screen==='question'
+ const main=!screen&&tab!==3
+ tabs.hidden=!main
+ tabs.innerHTML=main?Object.entries(uLabels).map(([v,t])=>btn('ustatus:'+v,t,uStatus===v?'vb vsel':'vb')).join(''):''
+ $('vadd').hidden=!main
  body.className='voc32'
- const pages={folders,start:intro,question,hist:history,result:results,list:reviewResults}
- ;(pages[screen]||[overview,personal,bank,cards][tab])()
+ const pages={folders,start:intro,question,hist:history,result:results,list:reviewResults,word332,legacyOverview:overview,legacyMine:personal,legacyBank:bank}
+ ;(pages[screen]||(tab===3?cards:unified))()
 }
 function switchTab(n){
- screen='';tab=n;folder=-1;query='';filter='Все';fav=false;maxRows=60;storyId=undefined;picked.clear();window.scrollTo(0,0)
- if(n===3)return begin(dueWords())
+ screen='';tab=0;folder=-1;query='';filter='Все';fav=false;maxRows=60;storyId=undefined;picked.clear();window.scrollTo(0,0)
+ uQuery='';uLimit=60;uLikely=false
+ if(n===3){uStatus='study';return begin(dueWords().sort((a,b)=>(a.due||0)-(b.due||0)).slice(0,20))}
+ uStatus=['new','study','known'][n]||'new'
  draw()
 }
 $('vadd').onclick=()=>edit()
@@ -238,9 +280,27 @@ $('page-vocab').addEventListener('click',e=>{
  if(!b.dataset.v)return
  const [k,v]=b.dataset.v.split(':'),n=+v,w=data.words[n]
  switch(k){
+ case 'ustatus':uStatus=v;uQuery='';uLimit=60;uLikely=false;screen='';tab=0;break
+ case 'unified332':screen='';tab=0;break
+ case 'allNew332':uLikely=false;uLimit=60;break
+ case 'more332':uLimit+=60;drawVList332();return
+ case 'word332':uSelected=key(w);screen='word332';break
+ case 'base332':case 'local332':{
+  const entry=k==='base332'?M.list[n]:M.localWord332(decodeURIComponent(v));if(!entry)return
+  const item=M.put(entry,'База слов')
+  if(data.removed32)data.removed32=data.removed32.filter(x=>x!==entry.en)
+  uSelected=key(item);uStatus=M.category332(item);uQuery='';screen='word332';saved();break
+ }
+ case 'review332':{const q=uQueue();review=0;return begin(q.length?q:uWords().sort(uSort).slice(0,20))}
+ case 'markStudy332':M.put(w,'','study');saved();break
+ case 'markKnown332':M.put(w,'','yes');saved();break
+ case 'star332':w.favorite=!w.favorite;saved();break
+ case 'delete332':if(confirm('Удалить «'+w.en+'» из словаря?')){(data.removed32??=[]).push(key(w));data.words.splice(n,1);saved();screen='';tab=0}break
+ case 'legacyStory332':tab=0;screen='legacyOverview';break
+ case 'legacyFaves332':tab=1;screen='legacyMine';fav=true;folder=-1;query='';filter='Все';break
  case 'tab':return switchTab(n)
- case 'mine':return switchTab(1)
- case 'story':storyId=n;tab=0;screen='';break
+ case 'mine':tab=1;screen='legacyMine';folder=-1;query='';filter='Все';fav=false;break
+ case 'story':storyId=n;tab=0;screen='legacyOverview';break
  case 'from':addStory(v);saved();break
  case 'bulk':stories[storyId??day()][3].split(' ').forEach(addStory);saved();break
  case 'filter':filter=v;chosen='';maxRows=60;break
@@ -254,14 +314,14 @@ $('page-vocab').addEventListener('click',e=>{
  case 'edit':return edit(n)
  case 'folders':screen='folders';break
  case 'new':return edit(-1,null,true)
- case 'folder':folder=n;screen='';query='';filter='Все';fav=false;break
+ case 'folder':folder=n;tab=1;screen='legacyMine';query='';filter='Все';fav=false;break
  case 'deck':return begin(members(folder))
  case 'group':group=n;category='';query='';picked.clear();maxRows=60;break
  case 'start':case 'hist':case 'result':tab=0;screen=k;break
  case 'record':record=data.tests32[n];screen='result';break
  case 'resultList':sub=v;screen='list';break
  case 'wrong':return begin(record.wrong.map(s=>M.makeMap().get(s)).filter(Boolean))
- case 'maybe':filter='Вероятно знаю';folder=-1;fav=false;query='';tab=1;screen='';break
+ case 'maybe':uStatus='new';uLikely=true;uQuery='';uLimit=60;tab=0;screen='';break
  case 'correct':{
   if(!confirm('Подтвердить знание слова «'+v+'»?'))return
   const q=record.checked.find(r=>r.en===v)
@@ -282,11 +342,15 @@ $('page-vocab').addEventListener('click',e=>{
  }
  draw()
 })
-window.openVocabulary=i=>{M.importUnits();if(i!=null)switchTab(i);else if(tab===3&&pos>=queue.length)begin(dueWords());else draw()}
+function importAuto332(){
+ const count=M.importUnits()+M.importStories()
+ if(count){persist();renderStats();renderHome()}
+}
+window.openVocabulary=i=>{importAuto332();if(i!=null)switchTab(i);else if(tab===3&&pos>=queue.length){tab=0;screen='';draw()}else draw()}
 window.planWords=n=>{const seen=data.repeats?.[localDay()]||{};begin([...new Set([...dueWords(),...data.words.filter(w=>!w.likely32)])].filter(w=>!Object.hasOwn(seen,w.en)).slice(0,Math.max(0,n-Object.keys(seen).length)))}
-window.refreshVocabulary=()=>switchTab(0)
-window.openLikely32=()=>{switchTab(1);filter='Вероятно знаю';draw()}
+window.refreshVocabulary=()=>{if(!screen&&tab!==3)draw()}
+window.openLikely32=()=>{tab=0;screen='';uStatus='new';uLikely=true;uQuery='';uLimit=60;draw()}
 window.importWords32=M.importUnits
-M.importUnits()
+M.importUnits();if(M.importStories())persist()
 switchTab(0)
 })()

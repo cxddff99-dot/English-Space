@@ -1,0 +1,99 @@
+/* English Space 3.3.2 — same type and palette, simpler interactions. */
+/* One accessible blue focus treatment throughout the app, including iPad keyboard navigation. */
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+:is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=hidden],[type=button],[type=submit]),textarea,select):focus{
+ border-color:var(--green);outline:2px solid var(--green);outline-offset:1px;box-shadow:none
+}
+body.dark :is(input.field,textarea.field,select.field):focus,.field:focus-visible{border-color:var(--green);outline-color:var(--green);box-shadow:none}
+#unitExercises .word-help34,#bulkPractice .word-help34{padding:0;margin:3px 0 8px}
+#unitExercises .word-help34 summary,#bulkPractice .word-help34 summary{
+ display:inline-flex;align-items:center;width:auto;min-height:44px;
+ background:transparent!important;color:var(--green)!important;
+ border:0!important;border-radius:0;padding:4px 0;margin:0;font-size:14px;font-weight:500;
+ list-style:none;box-shadow:none
+}
+.word-help34 summary::-webkit-details-marker{display:none}
+.word-help34 summary::marker{content:''}
+.word-help34[open] summary{text-decoration:underline;text-underline-offset:3px}
+.word-help34 p{margin:0 0 8px}
+#routePanel .block332-complete>summary .block332-name{color:var(--green)}
+#routePanel summary .block332-name{min-width:0;flex:1}
+#routePanel summary .block332-check{flex:none;color:var(--green);font-weight:700;font-size:19px;margin-left:auto;line-height:1.2}
+#routePanel summary .block332-check+span{flex:none}
+/* Practice: one composer, one primary action. */
+#practiceIntro .practice332-nav{display:flex;justify-content:flex-end;align-items:center;min-height:44px;margin:-52px 0 16px}
+#practiceIntro .practice332-nav button{background:none;border:0;color:var(--green);font:inherit;font-weight:600;min-height:44px;padding:5px 0}
+#practiceIntro .practice332-tabs{display:flex;gap:clamp(16px,3vw,34px);border-bottom:1px solid var(--line);margin:0;flex-wrap:wrap}
+#practiceIntro .practice332-tabs button{position:relative;padding:11px 0 14px;min-height:44px;color:var(--muted);font-size:17px}
+#practiceIntro .practice332-tabs button[aria-pressed=true]{color:var(--ink);font-weight:650}
+#practiceIntro .practice332-tabs button[aria-pressed=true]:after{content:'';position:absolute;left:0;right:0;height:3px;bottom:-1px;background:var(--green);border-radius:4px}
+#practiceIntro .setup332{display:grid;gap:19px;max-width:820px;width:100%;margin-top:0}
+#practiceIntro .setupField332{display:grid;gap:7px;min-width:0}
+#practiceIntro .setupField332>span{font-size:15px;font-weight:600}
+#practiceIntro .setupField332 select{width:100%;min-height:46px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+#practiceIntro .setupPair332{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#practiceIntro .practice332-note{background:var(--green2);border-radius:12px;padding:15px 17px;display:grid;gap:4px}
+#practiceIntro .practice332-note small{font-size:15px}
+#practiceIntro .resume332{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:12px;padding:12px 15px;min-height:54px}
+#practiceIntro .resume332>span:first-child{display:grid;gap:4px}
+#practiceIntro .resume332>span:last-child{color:var(--green);font-size:15px;text-align:right}
+#practiceIntro .start332{width:100%;min-height:48px}
+#practiceIntro .estimate332{text-align:center;margin-top:-10px}
+#practiceIntro .unitPick332{display:grid;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px}
+#practiceIntro #unitPick332{display:grid;max-height:300px;overflow:auto;overscroll-behavior:contain}
+#practiceIntro .pickRow332{display:flex;align-items:center;gap:10px;padding:11px 3px;border-bottom:1px solid var(--line);min-height:44px}
+#practiceIntro .pickRow332 input{width:18px;height:18px;accent-color:var(--green);flex:none}
+#practiceIntro .pickRow332:last-child{border-bottom:0}
+#practiceIntro .pickRow332 span{overflow-wrap:anywhere}
+#practiceIntro .setup332 p{margin:0}
+#page-practice .hub31 .start332:disabled{opacity:.5;cursor:default}
+#page-practice:not(.intro) #practiceReturn:not([hidden]){display:inline-flex!important;min-height:44px;margin:0 0 10px}
+#page-practice #practiceReturn{color:var(--green)}
+/* Dictionary — three statuses and the same search for the personal collection and built-in base. */
+#page-vocab #vtabs[hidden]{display:none}
+#page-vocab #vtabs{gap:clamp(18px,4vw,36px);margin-bottom:20px;overflow:visible}
+#page-vocab #vtabs button{font-size:17px;min-height:44px}
+#page-vocab .v332{display:grid;gap:15px;max-width:900px}
+#page-vocab .v332 #searchV332{width:100%;min-height:46px;background:var(--paper)}
+#page-vocab .vnotice332{font-size:15px;line-height:1.5;margin:0 0 10px}
+#page-vocab .vitem332{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:14px 0;min-height:64px;width:100%;text-align:left;color:var(--ink)}
+#page-vocab .vitem332:hover{background:var(--soft)}
+#page-vocab .vitem332>span:first-child{display:grid;gap:1px;min-width:0}
+#page-vocab .vitem332 b{font-size:17px;font-weight:650}
+#page-vocab .vitem332 small{font-size:15px;margin:2px 0 0}
+#page-vocab .vsource332{font-size:14px;color:var(--muted);text-align:right;max-width:42%;overflow-wrap:anywhere}
+#page-vocab .vsource332.blue332{color:var(--green)}
+#page-vocab .vbase332{margin:18px 0 0;font-size:18px}
+#page-vocab .vactions332{margin:12px 0 15px}
+#page-vocab .vactions332 button{width:100%;min-height:48px}
+#page-vocab .vextra332,#vedit .vextra332{border-top:1px solid var(--line);padding:9px 0;margin-top:8px}
+#page-vocab .vextra332 summary,#vedit .vextra332 summary{background:transparent;color:var(--green);border:0;padding:8px 0;min-height:44px;cursor:pointer;font-size:15px;font-weight:500;margin:0}
+#page-vocab .vextraLinks332{display:flex;flex-wrap:wrap;gap:9px 20px}
+#page-vocab .vextraLinks332 .vb{font-size:15px;font-weight:500}
+#page-vocab .vword332,#page-vocab .reviewCard332{display:grid;gap:14px;max-width:680px;padding:5px 0 14px}
+#page-vocab .vword332 p,#page-vocab .reviewCard332 p{margin:0}
+#page-vocab .wordTitle332{display:flex;align-items:center;gap:12px;color:var(--ink)}
+#page-vocab .wordTitle332 .target32{font-size:clamp(25px,4vw,34px);overflow-wrap:anywhere;margin:0}
+#page-vocab .translation332{font-size:21px}
+#page-vocab .vchoose332{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center}
+#page-vocab .vchoose332 button{min-height:46px;text-align:center}
+#page-vocab .reviewHead332{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#page-vocab .reviewCard332{border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px}
+#page-vocab .reviewCard332 .wordTitle332{margin:12px 0}
+#page-vocab .reviewCard332 .primary{min-height:46px}
+#page-vocab #typeReview{display:grid;gap:12px}
+#page-vocab .vword332 .target32{line-height:1.2}
+#vedit .vextra332 label{display:grid;gap:4px;margin:8px 0}
+#vedit .vextra332 .vchecks label{display:flex;align-items:center;gap:7px;margin:0}
+@media(max-width:640px){
+ #practiceIntro .practice332-tabs{gap:20px}
+ #practiceIntro .practice332-tabs button{font-size:16px}
+ #practiceIntro .setupPair332{grid-template-columns:1fr}
+ #practiceIntro .setup332{gap:16px}
+ #page-vocab #vtabs button{font-size:16px}
+ #page-vocab .vsource332{font-size:13px}
+ #page-vocab .reviewCard332{padding:18px}
+}
+
+.largeText #practiceIntro .practice332-tabs button,.largeText #page-vocab #vtabs button,.largeText #page-vocab .vitem332 b {font-size:20px}
+.smallText #practiceIntro .practice332-tabs button,.smallText #page-vocab #vtabs button,.smallText #page-vocab .vitem332 b {font-size:14px}

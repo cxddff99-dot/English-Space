@@ -49,7 +49,7 @@ for(const u of courseUnits){
    if(q.type==='fix'){el.t0.value=q.target;assert(evaluateQuestion(q,0,'t').ok,'short rejected '+q.id)}
    if(q.type==='fill'){el.t0.value=q.sentence;assert(evaluateQuestion(q,0,'t').ok,'full rejected '+q.id)}
   }
-  if(q.type==='translate'){assert(q.ru);assert(renderQuestion(q,0,'t').includes('Подсказка: слова'))}
+  if(q.type==='translate'){assert(q.ru);assert(renderQuestion(q,0,'t').includes('<summary>Подсказка</summary>'))}
  }
  for(const q of old){assert.equal(question31(n,q.id).sentence,q.sentence,'historical ID '+q.id)}
  const cycle=Array.from({length:5},()=>choose31([n],15)).flat()

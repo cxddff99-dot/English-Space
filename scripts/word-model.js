@@ -50,13 +50,14 @@ for(const unit of allUnits){
  lessonWords.set(unit.n,[...ws])
 }
 const makeMap=()=>new Map(data.words.map(w=>[key(w),w]))
-let lastId=Date.now()
+let lastId=data.words.reduce((n,w)=>Number.isFinite(+w.id)?Math.max(n,+w.id):n,Date.now())
 function put(word,source,state='',index=makeMap()){
  const en=key(word);let w=index.get(en)
  if(!w){
   const added=Date.now()
   lastId=Math.max(lastId+1,added)
   w={id:lastId,en:en==='i'?'I':en,ru:word.ru,added31:added,source32:source,seen:0,due:0,interval:0,custom:false}
+  if(word.ipa)w.ipa=word.ipa
   data.words.push(w);index.set(en,w)
  }
  if(state==='yes'){
@@ -77,6 +78,79 @@ function importUnits(){
  data.imported32=old.concat(missing)
  if(!persist()){data.words.length=before;data.imported32=old;return 0}
  return data.words.length-before
+}
+// Keep personal words in the existing collection; never overwrite a translation or manual status.
+const wordSkip332=new Set('the are can would should will have must may could might has was did not very here there now then too been being were does had get got and but for with from into onto than when where which who whom whose this that these those your their them they you our her his she him its one some any each all both such because while until how what why yes'.split(' '))
+const wordToken332=s=>String(s||'').toLowerCase().replace(/’/g,"'").match(/[a-z]+(?:'[a-z]+)*/g)||[]
+function localWord332(s){
+ const en=normalize(s),entry=Object.hasOwn(lex28,en)?lex28[en]:null
+ if(!entry||!/[а-яё]/i.test(String(entry[0]||'')))return null
+ return {en,ru:String(entry[0]),ipa:String(entry[1]||'')}
+}
+const candidate332=(s)=>{
+ const w=dict.get(lemma(s))||dict.get(s)
+ if(w)return w.en.length>=3&&!wordSkip332.has(w.en)&&w.tags.some(t=>['n','v','a','r'].includes(t))?w:null
+ const en=lemma(s)
+ return en.length>=3&&!wordSkip332.has(en)&&!en.includes("'")?localWord332(en):null
+}
+const storyKey332=s=>{
+ const word=normalize(s),base=lemma(word)
+ return dict.has(word)?word:dict.has(base)||localWord332(base)?base:word
+}
+function searchLocal332(q,index=makeMap()){
+ if(q.length<2)return []
+ const result=[],exact=localWord332(q)
+ if(exact&&!dict.has(exact.en)&&!index.has(exact.en))result.push(exact)
+ for(const en of Object.keys(lex28)){
+  if(result.length>=160)break
+  if(en===q||dict.has(en)||index.has(en)||lemma(en)!==en||!(/^[a-z]+(?:[-' ][a-z]+)*$/).test(en))continue
+  const entry=lex28[en]
+  if(!en.includes(q)&&!normalize(String(entry[0]||'')).includes(q))continue
+  const w=localWord332(en);if(w)result.push(w)
+ }
+ return result
+}
+const category332=w=>known(w)?'known':w.likely32||(!w.seen&&w.known!==false)?'new':'study'
+function hasStoryWord(s,index=makeMap()){return index.has(normalize(s))||index.has(storyKey332(s))}
+function importStory(t,manual=false,index=makeMap()){
+ let added=0
+ const removed=new Set(data.removed32||[])
+ for(const x of Array.isArray(t?.newWords)?t.newWords:[]){
+  const original=normalize(x?.en),en=storyKey332(original),ru=String(x?.ru||'').trim()
+  if(!/^[a-z]+(?:[-' ][a-z]+)*$/.test(en)||!/[а-яё]/i.test(ru)||ru.length>150||/[<>]/.test(ru))continue
+  if(hasStoryWord(original,index))continue
+  if(!manual&&(removed.has(en)||removed.has(original)))continue
+  const local=dict.get(en)||localWord332(en),w=put({en,ru:en!==original&&local?local.ru:ru,ipa:local?.ipa},t?.source332==='Чтение'?'Чтение':'Текст Лекса','',index)
+  if(t?.title)w.sourceTitle332=String(t.title).slice(0,100)
+  if(t?.en&&wordToken332(t.en).includes(original))w.example332=String(t.en).split(/(?<=[.!?])\s+/).find(s=>wordToken332(s).includes(original))?.slice(0,250)
+  if(manual&&data.removed32)data.removed32=data.removed32.filter(s=>s!==en&&s!==original)
+  added++
+ }
+ return added
+}
+function importStories(){
+ const idx=makeMap()
+ let added=0
+ for(const t of data.trans31||[])added+=importStory(t,false,idx)
+ return added
+}
+function observeQuestions(rows,questions){
+ const idx=makeMap(),removed=new Set(data.removed32||[])
+ let added=0
+ for(let i=0;i<rows.length;i++){
+  const r=rows[i],q=questions[i]
+  if(r.state!==1||!q)continue
+  const candidates=new Set(wordToken332(q.sentence).map(candidate332).filter(Boolean))
+  for(const entry of candidates){
+   if(removed.has(entry.en))continue
+   let w=idx.get(entry.en)
+   if(!w){w=put(entry,'Unit '+q.unit,'',idx);w.sourceUnit=q.unit;added++}
+   // A correct recognition or fill is exposure, not proof of vocabulary mastery.
+   const refs=w.exposure332??=[]
+   if(q.id&&!refs.includes(q.id)&&refs.length<5)refs.push(q.id)
+  }
+ }
+ return added
 }
 const eligible=w=>w.en.length>=3&&['n','a','v','r'].includes(w.tags[0])&&/^[а-яё -]{3,30}$/i.test(russian(w.ru)[0])
 function test(short=false){
@@ -142,5 +216,5 @@ function apply(result){
  ;(data.tests32??=[]).unshift(result);delete data.test32
 }
 function lessonWordsBoost(en){return data.units.some(n=>lessonWords.get(n)?.includes(en))?120:0}
-return {estimate,roles,levels,list,dict,key,known,status,contexts,lemma,normalize,put,makeMap,test,outcome,apply,accept,importUnits,lessonWords}
+return {estimate,roles,levels,list,dict,key,known,status,contexts,lemma,normalize,put,makeMap,test,outcome,apply,accept,importUnits,lessonWords,category332,importStory,importStories,hasStoryWord,observeQuestions,localWord332,searchLocal332}
 })()

@@ -69,7 +69,8 @@ function renderRoute(focus=false){
  const level=si===0?'A1':si===3?'A2':si===6?'A2+':''
  return (level?'<h3>'+level+'</h3>':'')+s.blocks.map(([title,ids],bi)=>{
  const k=j++,open=opened.has(String(k))||((focus||first)&&ids.includes(n))
- return '<details data-key="'+k+'" '+(open?'open':'')+'><summary>'+title+'</summary>'+ids.map(id=>{
+ const complete=ids.length>0&&ids.every(id=>data.units.includes(id))
+ return '<details data-key="'+k+'" class="'+(complete?'block332-complete':'')+'" '+(open?'open':'')+'><summary><span class="block332-name">'+esc(title)+'</span>'+(complete?'<span class="block332-check" role="img" aria-label="Блок пройден">✓</span>':'')+'</summary>'+ids.map(id=>{
  const done=data.units.includes(id)
  return '<button class="lessonRow '+(done?'done':'')+'" data-route-unit="'+id+'" '+(id===n?'aria-current="true"':'')+'><i aria-hidden="true"></i><span>Unit '+id+' · '+shortTitle[id-1]+(status(id)&&!done?'<small>'+status(id)+'</small>':'')+'</span>'+(done?'<span class="doneLabel262">Пройден</span>':'')+'</button>'
  }).join('')+'</details>'

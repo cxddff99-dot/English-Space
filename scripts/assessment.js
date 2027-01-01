@@ -141,7 +141,7 @@ function renderQuestion(q,i,prefix){
     prompt=esc(q.incorrect);control=(q.revision===34?context34(q.ru):'')+'<p class="note">Можно написать исправленное слово, фразу или предложение целиком.</p>'+fieldHtml(key,kind);
   }else if(q.type==='rewrite'){prompt=q.transform?esc(q.incorrect):esc(q.pre)+'<u>'+esc(q.wrong)+'</u>'+esc(q.post);control=(q.transform?'<p class="note">'+esc(q.instruction)+' Напиши всё предложение.</p>':'')+fieldHtml(key,kind);
   }else if(q.type==='translate'){
-    prompt=esc(q.ru);control=q.revision===34?'<p class="note">Переведи всё предложение, сохранив изученную конструкцию. Если твой вариант не распознаётся, воспользуйся подсказкой.</p><details class="word-help34"><summary>Подсказка: слова</summary><p class="note">'+q.words.map(esc).join(' / ')+'</p></details>'+fieldHtml(key,kind):q.alts.length?fieldHtml(key,kind):'<p class="note">Составь перевод из данных слов (можно использовать сокращения): '+q.words.map(esc).join(' / ')+'</p>'+fieldHtml(key,kind);
+    prompt=esc(q.ru);control=q.revision===34?'<p class="note">Переведи всё предложение, сохранив изученную конструкцию. Если твой вариант не распознаётся, воспользуйся подсказкой.</p><details class="word-help34"><summary>Подсказка</summary><p class="note">'+q.words.map(esc).join(' / ')+'</p></details>'+fieldHtml(key,kind):q.alts.length?fieldHtml(key,kind):'<p class="note">Составь перевод из данных слов (можно использовать сокращения): '+q.words.map(esc).join(' / ')+'</p>'+fieldHtml(key,kind);
   }else{
     prompt=q.words.map(esc).join(' / ');control=(q.revision===34?context34(q.ru)+'<p class="note">Используй все слова и составь фразу целиком.</p>':'')+fieldHtml(key,kind);
   }

@@ -17,25 +17,58 @@ const unitName=n=>'Unit '+n+' · '+shortTitle[n-1]
 const date=t=>new Date(t).toLocaleDateString('ru',{day:'numeric',month:'long'})
 function show(content,h=false){
  page.classList.add('intro');$('pHome').hidden=false;$('session26').hidden=$('report').hidden=true
- root.innerHTML='<nav class="esTabs"><button aria-pressed="'+!h+'">Практика</button><button aria-pressed="'+h+'">История</button></nav><section class="hub31">'+content+'</section>'
- root.querySelectorAll('nav button').forEach((b,i)=>b.onclick=i?()=>history():home)
+ root.innerHTML='<nav class="practice332-nav"><button type="button" class="esLink">'+(h?'← К тренировкам':'История')+'</button></nav><section class="hub31">'+content+'</section>'
+ root.querySelector('.practice332-nav button').onclick=h?home:history
  if(activePage==='practice')window.scrollTo(0,0)
 }
-const modes={0:[['units','Выбрать юниты'],['blocks','По блокам'],['done','Все пройденные юниты']],4:[['themes','Тематические тесты'],['stage:2','Экзамен A1'],['stage:5','Экзамен A2']],5:[['review','Пора повторить'],['weak','Слабые темы'],['v','Повторить слова']]}
-function direction(i){
- if(i===1)return translation()
- if(i===2||i===3)return openStudio(i===2?1:3)
- show(btn('ph31','← К тренировкам')+'<h2>'+links[i]+'</h2>'+modes[i].map(([k,t])=>'<button class="esChoice" data-kind="'+k+'">'+t+'<span>›</span></button>').join(''))
- $('ph31').onclick=home
- root.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>b.dataset.kind==='v'?(goto('vocab'),openVocabulary(3)):api.select(b.dataset.kind))
-}
+let mode332=0,grammar332='recommended',count332=null,textKind332=0,dir332=0,topic332=1,size332=1,exam332='stage:2',topicTest332=0,block332=0,studioTopic332=-1,chosen332=new Set(),find332=''
+const field332=(id,label,options,value)=>'<label class="setupField332"><span>'+label+'</span><select class="field" id="'+id+'">'+options.map(([k,t])=>'<option value="'+esc(k)+'" '+(String(k)===String(value)?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
+const weak332=()=>routeUnits.filter(n=>{const a=data.skills24?.[n]||[];return a.at(-1)===0||a.length>=3&&a.filter(x=>!x).length>=2&&a.filter(Boolean).length/a.length<.8})
+const blocks332=()=>learningStages.flatMap((s,si)=>s.blocks.map((b,i)=>({key:'block:'+si+':'+i,name:b[0],ns:b[1]})))
 function home(){
- const n=dueReviewUnits()[0]||[...data.units].filter(k=>data.skills24?.[k]?.includes(0)).sort((a,b)=>data.skills24[b].filter(x=>!x).length-data.skills24[a].filter(x=>!x).length)[0]||selectedUnit()
- const d=records().find(r=>r.pending),count=size31()
- show('<article class="banner31">'+lexArt('pen','cat31')+'<section><b class="blue31">Лекс рекомендует</b><h2>'+esc(shortTitle[n-1])+'</h2><span class="muted">Unit '+n+' · '+count+' заданий · около '+Math.round(count*.7)+' мин</span></section>'+btn('start31','Начать →','primary')+'</article><h2>Виды практики</h2><section class="grid31">'+links.map((l,i)=>'<button data-hub="'+i+'">'+art(i)+'<strong>'+l+'</strong><span class="muted">'+subtitles[i]+'</span></button>').join('')+'</section>'+(d?'<h2>Продолжить</h2>'+btn('resume31',esc(d.title)+'<span>'+esc(d.result)+'　›</span>','resume31'):''))
- $('start31').onclick=()=>api.launch('units',unitName(n),[n],[],count)
- root.querySelectorAll('[data-hub]').forEach((b,i)=>b.onclick=()=>direction(i))
- if(d)$('resume31').onclick=d.open
+ const due=dueReviewUnits(),weak=weak332(),recommended=due[0]||weak[0]||selectedUnit()
+ const count=count332??(count332=size31()),blocks=blocks332()
+ const d=records().find(r=>r.pending)
+ let content='<div class="practice332-tabs" role="group" aria-label="Вид практики">'+['Грамматика','Тексты','Экзамены'].map((t,i)=>'<button type="button" data-mode332="'+i+'" aria-pressed="'+(mode332===i)+'">'+t+'</button>').join('')+'</div>'
+ if(d)content+='<button type="button" id="resume332" class="resume332"><span><small>Продолжить</small><b>'+esc(d.title)+'</b></span><span>'+esc(d.result)+' ›</span></button>'
+ let settings='',ns=[],key='units',name='',run
+ if(mode332===0){
+  settings=field332('grammar332','Темы',[['recommended','Рекомендовано · '+shortTitle[recommended-1]],['done','Все пройденные юниты'],['units','Выбрать юниты'],['block','По блокам'],['review','Темы, которые пора повторить'],['weak','Слабые темы']],grammar332)
+  key=grammar332==='recommended'?'units':grammar332
+  if(grammar332==='recommended'){ns=[recommended];name=unitName(recommended);settings+='<div class="practice332-note"><b>'+esc(shortTitle[recommended-1])+'</b><small>Unit '+recommended+' · '+(due.includes(recommended)?'Пора повторить':weak.includes(recommended)?'Стоит закрепить':'Рекомендовано по маршруту')+'</small></div>'}
+  if(grammar332==='done'){ns=routeUnits.filter(n=>data.units.includes(n));name='Все пройденные юниты'}
+  if(grammar332==='review'){ns=due;name='Повторение'}
+  if(grammar332==='weak'){ns=weak;name='Слабые темы'}
+  if(grammar332==='block'){const b=blocks[block332]||blocks[0];key=b.key;name=b.name;ns=b.ns;settings+=field332('block332','Блок',blocks.map((x,i)=>[i,x.name]),block332)}
+  if(grammar332==='units'){ns=routeUnits.filter(n=>chosen332.has(n));name='Тренировка по юнитам';settings+='<div class="unitPick332"><input class="field" type="search" id="find332" placeholder="Найти юнит" aria-label="Найти юнит" value="'+esc(find332)+'"><div id="unitPick332"></div><small id="picked332"></small></div>'}
+  settings+=field332('count332','Количество заданий',[15,16,17,18,19,20].map(n=>[n,n+' заданий']),count)
+  if(grammar332!=='units'&&grammar332!=='recommended')settings+='<p class="muted">'+(ns.length?'Выбрано юнитов: '+ns.length:'Пока нет подходящих юнитов')+'</p>'
+  run=()=>api.launch(key,name,grammar332==='units'?routeUnits.filter(n=>chosen332.has(n)):ns,[],count)
+ }else if(mode332===1){
+  settings=field332('textKind332','Вид тренировки',[[0,'Перевод текста'],[1,'Чтение с вопросами'],[2,'Письмо с Лексом']],textKind332)
+  if(textKind332===0)settings+=field332('dir332','Направление перевода',directions.map((t,i)=>[i,t]),dir332)+'<div class="setupPair332">'+field332('topic332','Тема',topics.map((t,i)=>[i,t]),topic332)+field332('size332','Длина текста',sizes.map((t,i)=>[i,t]),size332)+'</div><p class="muted">Лекс учитывает пройденную грамматику и знакомые слова.</p>'
+  else settings+=field332('studioTopic332','Тема',[[-1,'Рекомендовано по прогрессу'],...(window.studioOptions332?.()||[])],studioTopic332)+'<p class="muted">'+(textKind332===1?'Текст и вопросы по твоему уровню.':'Письменное задание с проверкой Лексом.')+'</p>'
+  run=()=>textKind332===0?translation(undefined,{dir:dir332,topic:topic332,size:size332},true):openStudio(textKind332===1?1:3,studioTopic332)
+ }else{
+  settings=field332('exam332','Экзамен или тест',[['stage:2','Экзамен A1'],['stage:5','Экзамен A2'],['theme','Тематический тест']],exam332)
+  if(exam332==='theme'){const b=practiceBlocks[topicTest332]||practiceBlocks[0];key='theme:'+topicTest332;name=b.title;ns=b.units;settings+=field332('topicTest332','Тема',practiceBlocks.map((x,i)=>[i,x.title]),topicTest332)}
+  else{key=exam332;name=key==='stage:2'?'Экзамен A1':'Экзамен A2';ns=routePracticeNumbers(key)}
+  settings+='<div class="practice332-note"><b>'+esc(name)+'</b><small>'+(exam332==='theme'?count+' заданий':ns.length+' заданий · для зачёта 85%')+'</small>'+(data.tests24?.[key]!=null?'<small>Лучший результат · '+data.tests24[key]+'%</small>':'')+'</div>'
+  run=()=>api.launch(key,name,ns,[],count)
+ }
+ content+='<div class="setup332">'+settings+'<button type="button" class="primary start332" id="start332" '+(mode332!==1&&!ns.length?'disabled':'')+'>'+(mode332===1?'Начать с Лексом →':mode332===2?'Начать тест →':'Начать тренировку →')+'</button>'+(mode332===0?'<small class="estimate332">'+count+' заданий · около '+Math.round(count*.7)+' мин</small>':'')+'</div>'
+ show(content)
+ root.querySelectorAll('[data-mode332]').forEach(b=>b.onclick=()=>{mode332=+b.dataset.mode332;home()})
+ if(d)$('resume332').onclick=d.open
+ for(const [id,set] of Object.entries({grammar332:v=>grammar332=v,count332:v=>count332=+v,block332:v=>block332=+v,textKind332:v=>textKind332=+v,dir332:v=>dir332=+v,topic332:v=>topic332=+v,size332:v=>size332=+v,exam332:v=>exam332=v,topicTest332:v=>topicTest332=+v,studioTopic332:v=>studioTopic332=+v}))if($(id))$(id).onchange=e=>{set(e.target.value);home()}
+ if($('find332')){
+  const draw=()=>{const term=find332.trim().toLowerCase();$('unitPick332').innerHTML=routeUnits.filter(n=>!term||(/^\d+$/.test(term)?String(n).startsWith(term):(unitName(n)+' '+allUnits[n-1].title).toLowerCase().includes(term))).map(n=>'<label class="pickRow332"><input type="checkbox" value="'+n+'" '+(chosen332.has(n)?'checked':'')+'><span>'+esc(unitName(n))+(data.units.includes(n)?' <span class="blue31">✓</span>':'')+'</span></label>').join('')||'<p class="muted">Совпадений нет.</p>';update()}
+  const update=()=>{$('picked332').textContent='Выбрано: '+chosen332.size;$('start332').disabled=!chosen332.size}
+  $('find332').oninput=e=>{find332=e.target.value;draw()}
+  $('unitPick332').onchange=e=>{if(e.target.type==='checkbox'){chosen332[e.target.checked?'add':'delete'](+e.target.value);update()}}
+  draw()
+ }
+ $('start332').onclick=run
 }
 function records(){
  const out=[]
@@ -287,7 +320,7 @@ function showWords313(t){
   const row=document.createElement('div'),word=document.createElement('b'),meaning=document.createElement('span'),add=document.createElement('button')
   word.textContent=en;meaning.textContent=ru;add.type='button'
   function sync(){
-   const exists=data.words.some(w=>!w.likely32&&w.en.toLowerCase().trim().replace(/’/g,"'")===en)
+   const exists=typeof vocabulary32!=='undefined'&&typeof vocabulary32.hasStoryWord==='function'?vocabulary32.hasStoryWord(en):data.words.some(w=>w.en.toLowerCase().trim()===en)
    add.disabled=exists;add.textContent=exists?'✓':'+'
    add.title=exists?'В словаре':'Добавить в словарь'
    add.setAttribute('aria-label',add.title+' — '+en)
@@ -296,24 +329,34 @@ function showWords313(t){
   sync()
   add.onclick=()=>{
    if(sync())return
-   const probable=data.words.find(w=>w.likely32&&vocabulary32.key(w)===en)
-   if(probable){vocabulary32.put(probable,'','study');persist();sync();renderHome();renderStats();return}
-   let id=Date.now()
-   while(data.words.some(w=>w.id===id))id++
-   data.words.push({id,en,ru,custom:true,added31:Date.now(),added:Date.now(),due:0,interval:0,seen:0})
-   if(!persist()){data.words.pop();return}
-   sync();renderStats();renderHome();window.refreshVocabulary?.()
+   if(typeof vocabulary32!=='undefined'&&typeof vocabulary32.importStory==='function')vocabulary32.importStory({newWords:[{en,ru}]},true)
+   else{
+    let id=Date.now();while(data.words.some(w=>w.id===id))id++
+    data.words.push({id,en,ru,custom:true,added31:Date.now(),seen:0,due:0,interval:0})
+   }
+   persist();sync();renderStats();renderHome();window.refreshVocabulary?.()
   }
   row.append(word,meaning,add);box.append(row)
  }
  $('src31').after(box)
 }
-function store(t){(data.trans31??=[]).unshift(t);persist();translation(t)}
+function autoStory332(t){return typeof vocabulary32!=='undefined'&&typeof vocabulary32.importStory==='function'?vocabulary32.importStory(t):0}
+function store(t){(data.trans31??=[]).unshift(t);const added=autoStory332(t);persist();if(added){renderStats();renderHome()}translation(t)}
 function repeat(t){store({...t,date:Date.now(),edits:null,answer:'',summary:'',fav:false})}
+function formatKey332(s){
+ return String(s??'').normalize('NFC').replace(/\.(?=\s*\p{L})/gu,' ').replace(/[\s\u00a0\u202f]+/g,' ').replace(/\s*([.,!?;:])\s*/g,'$1').trim().replace(/\.+$/,'').trim()
+}
+function cosmetic332(e){
+ return typeof e?.from==='string'&&typeof e?.to==='string'&&formatKey332(e.from)===formatKey332(e.to)
+}
+function realEdits332(edits){return (edits||[]).filter(e=>!cosmetic332(e))}
+function summary332(t,edits=realEdits332(t.edits)){
+ return !edits.length&&t.edits?.length?'Перевод принят. Незначительное оформление не влияет на результат.':t.summary||'Отлично!'
+}
 function normalizeEdits(t,r){
  if(!Array.isArray(r.edits))throw Error('Не удалось получить разбор.')
  let end=0
- return r.edits.map(e=>{
+ return realEdits332(r.edits).map(e=>{
   if(typeof e.from!=='string'||!e.from||typeof e.to!=='string'||typeof e.why!=='string'||!t.answer.includes(e.from)||t.answer.indexOf(e.from)!==t.answer.lastIndexOf(e.from))throw Error('Не удалось точно сопоставить правки. Черновик сохранён.')
   const pos=t.answer.indexOf(e.from)
   let {from,to}=e
@@ -325,19 +368,19 @@ function normalizeEdits(t,r){
    const len=from.indexOf(' ')+1;skip+=len;from=from.slice(len);to=to.slice(len)
   }
   return {why:e.why,from,to,pos:pos+skip}
- }).sort((a,b)=>a.pos-b.pos).map(e=>{
+ }).filter(e=>!cosmetic332(e)).sort((a,b)=>a.pos-b.pos).map(e=>{
   if(e.pos<end)throw Error('Получены пересекающиеся исправления. Черновик сохранён.')
   end=e.pos+e.from.length;return e
  })
 }
 function score(t){
  const parts=t.answer.match(/[^.!?]+[.!?]*\s*/g)||[t.answer];let i=0,right=0
- for(const part of parts){if(!t.edits.some(e=>e.pos<i+part.length&&e.pos+e.from.length>i))right++;i+=part.length}
+ for(const part of parts){if(!realEdits332(t.edits).some(e=>e.pos<i+part.length&&e.pos+e.from.length>i))right++;i+=part.length}
  return right+' из '+parts.length+' без исправлений'
 }
-function translation(t){
+function translation(t,initial={},autostart=false){
  const checked=!!t?.edits
- show('<header class="row31">'+btn('trBack','←')+'<h2>Перевод текстов</h2>'+(checked?'<label><input id="toggleEdits" type="checkbox" checked> Показать правки</label>':'')+btn('generate31','↻ Новый текст')+'</header><section class="filters31">'+select('dir31',directions,t?.dir)+select('topic31',topics,t?.topic)+select('length31',sizes,t?.size)+'</section><section class="texts31"><article><small>Оригинал</small><h2 id="story31"></h2><p id="src31"></p></article><article><small>Мой перевод</small><h2> </h2>'+(checked?'<div id="trAnswer"></div>':'<textarea id="trAnswer" maxlength="3000" spellcheck="false" placeholder="Напиши свой перевод…"></textarea>')+'</article></section><section class="banner31" id="answer31" role="status"></section><footer class="row31"><small id="save31"></small>'+btn('send31',checked?'Готово':t?'Проверить перевод →':'Создать текст →','primary')+'</footer>')
+ show('<header class="row31">'+btn('trBack','←')+'<h2>Перевод текстов</h2>'+(checked?'<label><input id="toggleEdits" type="checkbox" checked> Показать правки</label>':'')+btn('generate31','↻ Новый текст')+'</header><section class="filters31">'+select('dir31',directions,t?.dir??initial.dir)+select('topic31',topics,t?.topic??initial.topic)+select('length31',sizes,t?.size??initial.size)+'</section><section class="texts31"><article><small>Оригинал</small><h2 id="story31"></h2><p id="src31"></p></article><article><small>Мой перевод</small><h2> </h2>'+(checked?'<div id="trAnswer"></div>':'<textarea id="trAnswer" maxlength="3000" spellcheck="false" placeholder="Напиши свой перевод…"></textarea>')+'</article></section><section class="banner31" id="answer31" role="status"></section><footer class="row31"><small id="save31"></small>'+btn('send31',checked?'Готово':t?'Проверить перевод →':'Создать текст →','primary')+'</footer>')
  const a=$('trAnswer'),status=$('answer31'),send=$('send31'),save=$('save31')
  const shownUnits=t?.scope311||knowledge().units
  const help311=document.createElement('details')
@@ -358,17 +401,18 @@ function translation(t){
  a.disabled=true;$('generate31').hidden=true;save.textContent='Доступно тем — '+data.units.length}
  if(t&&!checked){a.value=t.answer;send.disabled=!a.value.trim();a.oninput=()=>{t.answer=a.value;send.disabled=!a.value.trim();persist();save.textContent='✓ Черновик сохранён'}}
  if(checked){
+  const edits=realEdits332(t.edits)
   save.textContent='✓ Сохранено в истории'
   const explain=i=>{
-   status.innerHTML='<div id="face31"></div><section><strong>'+score(t)+'</strong><p>'+esc(t.edits[i]?.why||t.summary||'Отлично!')+'</p></section>'+(t.edits.length>1?btn('next31',(i+1)+' / '+t.edits.length+' →'):'')
+   status.innerHTML='<div id="face31"></div><section><strong>'+score(t)+'</strong><p>'+esc(edits[i]?.why||summary332(t,edits))+'</p></section>'+(edits.length>1?btn('next31',(i+1)+' / '+edits.length+' →'):'')
    $('face31').replaceChildren(lexUI.typing($('face31')).querySelector('svg'))
-   if($('next31'))$('next31').onclick=()=>explain((i+1)%t.edits.length)
+   if($('next31'))$('next31').onclick=()=>explain((i+1)%edits.length)
    a.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('focus31',j===i))
   }
   function mark(){
    const visible=$('toggleEdits').checked
    let end=0;a.replaceChildren()
-   t.edits.forEach((e,i)=>{
+   edits.forEach((e,i)=>{
     a.append(t.answer.slice(end,e.pos))
     if(visible){let b=document.createElement('button');b.innerHTML='<del>'+esc(e.from)+'</del> <ins>'+esc(e.to)+'</ins>';b.onclick=()=>explain(i);a.append(b);if(!data.prefs.still&&!matchMedia('(prefers-reduced-motion: reduce)').matches)b.animate([{opacity:0},{opacity:1}],{duration:280,delay:Math.min(i*130,800),fill:'backwards'})}
     else a.append(e.to)
@@ -436,15 +480,15 @@ function translation(t){
     if(controller.signal.aborted)return
     if(!story)throw Error(/достигнут дневной лимит/i.test(reason)?reason:storyIssue322(reason))
     const next={date:Date.now(),dir,topic,size,scope311:k.units,newWords:story.newWords,ru:story.ru,en:story.en,title:story.title,answer:''}
-    if(status.isConnected)store(next);else{(data.trans31??=[]).unshift(next);persist()}
+    if(status.isConnected)store(next);else{(data.trans31??=[]).unshift(next);const added=autoStory332(next);persist();if(added){renderStats();renderHome()}}
    }else{
     const k=knowledge()
     if(t.scope311)k.units=k.units.filter(n=>t.scope311.includes(n))
     const plan=profile311(k)
-    const r=await lexUI.task('correct',{grammar:grammar323(plan),scope:plan.scope,direction:directions[t.dir],original:source(t),reference:t.dir?t.ru:t.en,answer:t.answer},controller.signal)
+    const r=await lexUI.task('correct',{grammar:grammar323(plan),scope:plan.scope+' Оцени только грамматику, лексику и смысл. Не исправляй несколько пробелов, пробелы вокруг знаков и отсутствующую точку в конце предложения. Не меняй корректные варианты ради стиля.',direction:directions[t.dir],original:source(t),reference:t.dir?t.ru:t.en,answer:t.answer},controller.signal)
     if(controller.signal.aborted)return
     if(t.answer!==a.value)throw Error('Текст изменился. Проверь обновлённый перевод.')
-    t.edits=reviewed311(t,r,k);t.summary=String(r.summary||'');t.date=Date.now()
+    t.edits=reviewed311(t,r,k);t.summary=!t.edits.length&&r.edits?.length?'Перевод принят. Незначительное оформление не влияет на результат.':String(r.summary||'');t.date=Date.now()
     if(!t.dir&&!t.edits.length&&typeof vocabulary32!=='undefined'){
      const idx=vocabulary32.makeMap()
      for(const en of new Set(tokens(expand311(t.answer)))){
@@ -463,6 +507,7 @@ function translation(t){
  }
  $('generate31').onclick=()=>run(true)
  send.onclick=()=>checked?home():run(!t)
+ if(autostart&&!t)run(true)
 }
 window.practiceIntro=home;window.history31=history
 $('practiceReturn').onclick=home

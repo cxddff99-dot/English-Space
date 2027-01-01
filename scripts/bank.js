@@ -75,6 +75,7 @@ function record31(s,prefix){
   if(state&&answered)state.bad=[...state.bad.filter(x=>x!==q.id),...(ok?[]:[q.id])]
   return {n:q.unit,id:q.id,state:ok?1:answered?0:-1,answer:answer||'',type:q.type,...(q.type==='order'?{words:q.words}:{})}
  })
+ if(typeof vocabulary32!=='undefined')vocabulary32.observeQuestions(rows,s.questions)
  if(prefix==='uq'){
   const n=rows[0].n
   s.stamp??=Date.now()

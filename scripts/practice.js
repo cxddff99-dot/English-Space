@@ -22,7 +22,7 @@
   activeKey=key;menu.querySelectorAll('button[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===key)))
  }
  function studio(m){
-  tab('pHome');$('pHome').classList.add('picked');picker.hidden=true;mark('s'+m)
+  tab('pHome');$('practiceReturn').hidden=false;$('pHome').classList.add('picked');picker.hidden=true;mark('s'+m)
   $('studio').scrollTop=0
 
  }
@@ -108,7 +108,7 @@
   $('begin26').onclick=()=>launch(key,key==='units'?'Тренировка по юнитам':labels[key],ns.filter(n=>choice.has(n)))
  }
  function launch(key,name,ns,avoid=[],minutes=0){
-  if(!ns.length)return select('units')
+  if(!ns.length){window.practiceIntro?.();return}
   const exam=key==='stage:2'||key==='stage:5'
   ns=[...new Set(ns)]
   const count=exam?ns.length:minutes>=15&&minutes<=20?minutes:size31()
