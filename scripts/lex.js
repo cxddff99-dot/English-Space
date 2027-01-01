@@ -383,10 +383,23 @@ const vv=window.visualViewport;
 const mobile=()=>document.documentElement.classList.contains('phone');
 const app=document.querySelector('.app');
 let snapshot=null,welcome=false,pressTimer,longPress=false,dragStart;
+let dockSize337=null;
 function layout(){
  if(panel.hidden||closing)return;
  const phone=mobile(),modal=phone||full;
- const w=vv?.width||innerWidth,h=vv?.height||innerHeight;
+ // In split view the lesson owns its keyboard. Only the chat composer
+ // should resize the dock to the visual viewport above the keyboard.
+ const doc=document.documentElement;
+ const active=document.activeElement;
+ const editingLesson=active!==input&&active?.matches?.('input,textarea,[contenteditable="true"]');
+ const baseWidth=doc.clientWidth||innerWidth,baseHeight=doc.clientHeight||innerHeight;
+ if(modal)dockSize337=null;
+ else if(!dockSize337||dockSize337.width!==baseWidth||(!editingLesson&&active!==input)||baseHeight>dockSize337.height)
+   dockSize337={width:baseWidth,height:baseHeight};
+ const docked=!modal&&(active!==input||!vv||dockSize337.height-vv.height<120);
+ const viewport=docked?null:vv;
+ const w=viewport?.width||baseWidth;
+ const h=docked?dockSize337.height:(viewport?.height||baseHeight);
  const rail=full&&!phone?document.querySelector('main').getBoundingClientRect().left:0;
  const width=modal?w-rail:Math.round(Math.min(w*.46,Math.max(334,w*.36)));
  const height=phone&&!full&&h>520?Math.round(h*.67):h;
@@ -399,7 +412,7 @@ function layout(){
  input.placeholder=full?'Написать Лексу…':'Задать вопрос…';
  panel.setAttribute('aria-modal',String(phone));
  q('.shade').hidden=!phone||full;
- Object.assign(panel.style,{width:width+'px',height:height+'px',top:((vv?.offsetTop||0)+h-height)+'px',left:((vv?.offsetLeft||0)+w-width)+'px'});
+ Object.assign(panel.style,{width:width+'px',height:height+'px',top:((viewport?.offsetTop||0)+h-height)+'px',left:((viewport?.offsetLeft||0)+w-width)+'px'});
 }
 function maximize(on){
  full=on;panel.classList.toggle('expanded',full);
@@ -496,6 +509,8 @@ observer.observe(document.querySelector("main"),{childList:true,subtree:true,att
 observer.observe(course,{attributes:true,attributeFilter:['class']});
 observer.observe(lesson,{attributes:true,attributeFilter:['hidden','data-unit']});
 new ResizeObserver(layout).observe(document.getElementById('blockSide'));
+input.addEventListener('focus',layout);
+input.addEventListener('blur',()=>requestAnimationFrame(layout));
 window.addEventListener('resize',layout);vv?.addEventListener('resize',layout);vv?.addEventListener('scroll',layout);
 trigger.disabled=true;ready.then(()=>{render();trigger.disabled=false});
 })();

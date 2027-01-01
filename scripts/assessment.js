@@ -134,57 +134,188 @@ function renderQuestion(q,i,prefix){
   }else if(q.type==='fill'){
     prompt=esc(q.pre)+'<b>___</b>'+esc(q.post);
     const variants=shuffleArray([q.target,q.wrong]);
-    control=(q.revision===34?context34(q.ru)+cue34(q,q.unit)+'<p class="note">Введи форму или всё предложение.</p>':'<p class="note">Используй одну из форм: '+variants.map(esc).join(' / ')+'</p>')+fieldHtml(key,kind);
+    control=(q.revision===34?context34(q.ru)+cue34(q,q.unit)+'<p class="note">Можно ввести слово, фразу с ним или всё предложение.</p>':'<p class="note">Используй одну из форм: '+variants.map(esc).join(' / ')+'</p>')+fieldHtml(key,kind);
   }else if(q.type==='choice'){
     control=(q.revision===34?context34(q.ru):'')+'<div class="choice-options">'+q.options.map((o,j)=>'<label class="choice-option"><input type="radio" name="'+key+'" value="'+j+'"> <span>'+esc(o)+'</span></label>').join('')+'</div>';
   }else if(q.type==='fix'){
     prompt=esc(q.incorrect);control=(q.revision===34?context34(q.ru):'')+'<p class="note">Можно написать исправленное слово, фразу или предложение целиком.</p>'+fieldHtml(key,kind);
-  }else if(q.type==='rewrite'){prompt=q.transform?esc(q.incorrect):esc(q.pre)+'<u>'+esc(q.wrong)+'</u>'+esc(q.post);control=(q.transform?'<p class="note">'+esc(q.instruction)+' Напиши всё предложение.</p>':'')+fieldHtml(key,kind);
+  }else if(q.type==='rewrite'){prompt=q.transform?esc(q.incorrect):esc(q.pre)+'<u>'+esc(q.wrong)+'</u>'+esc(q.post);control=(q.transform?'<p class="note">'+esc(q.instruction)+'</p>':'')+fieldHtml(key,kind);
   }else if(q.type==='translate'){
-    prompt=esc(q.ru);control=q.revision===34?'<p class="note">Переведи всё предложение, сохранив изученную конструкцию. Если твой вариант не распознаётся, воспользуйся подсказкой.</p><details class="word-help34"><summary>Подсказка</summary><p class="note">'+q.words.map(esc).join(' / ')+'</p></details>'+fieldHtml(key,kind):q.alts.length?fieldHtml(key,kind):'<p class="note">Составь перевод из данных слов (можно использовать сокращения): '+q.words.map(esc).join(' / ')+'</p>'+fieldHtml(key,kind);
+    prompt=esc(q.ru);control=q.revision===34?'<p class="note">Можно ввести перевод или только часть из «Короткого ответа».</p><details class="word-help34"><summary>Подсказка</summary><p class="note">'+q.words.map(esc).join(' / ')+'</p></details>'+fieldHtml(key,kind):q.alts.length?fieldHtml(key,kind):'<p class="note">Составь перевод из данных слов (можно использовать сокращения): '+q.words.map(esc).join(' / ')+'</p>'+fieldHtml(key,kind);
   }else{
-    prompt=q.words.map(esc).join(' / ');control=(q.revision===34?context34(q.ru)+'<p class="note">Используй все слова и составь фразу целиком.</p>':'')+fieldHtml(key,kind);
+    prompt=q.words.map(esc).join(' / ');control=(q.revision===34?context34(q.ru)+'<p class="note">Собери фразу или открой «Короткий ответ».</p>':'')+fieldHtml(key,kind);
   }
-  const note=q.note?'<p class="note">'+esc(q.note)+'</p>':'';
+  if(['translate','order','rewrite'].includes(q.type))control=hint335(q)+control;
+  const note=q.note&&q.type!=='rewrite'?'<p class="note">'+esc(q.note)+'</p>':'';
   return '<div class="exercise-set assessment-question" id="'+key+'-question"><b>'+ (i+1)+'. '+kind+'</b>'+(prompt?'<p class="question-prompt">'+prompt+'</p>':'')+note+control+'<div class="item-feedback" id="'+key+'-feedback" hidden aria-live="polite"></div></div>';
 }
 function targetedCorrection(q){
   return esc(q.pre)+'<u>'+esc(q.target)+'</u>'+esc(q.post);
 }
-// Mark words missing or changed in full-sentence answers, not the entire sentence.
-function sentenceCorrection(expected,given,q){
-  const a=expected.split(/\s+/),b=String(given).trim().split(/\s+/);
-  const an=a.map(normalizeAnswer),bn=b.map(normalizeAnswer);
-  const dp=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
-  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)dp[i][j]=an[i]===bn[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
-  const keep=new Set();let i=0,j=0;
-  while(i<a.length&&j<b.length){if(an[i]===bn[j]){keep.add(i);i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
-  // If only extra words were supplied, highlight the grammar target and show the correct model.
-  if(!keep.size||keep.size===a.length)return targetedCorrection(q);
-  return a.map((w,k)=>keep.has(k)?esc(w):'<u>'+esc(w)+'</u>').join(' ');
+function tokens335(s){return normalizeAnswer(s).split(' ').filter(Boolean)}
+function gap335(p,unit){
+  return {...p,type:'fill',unit,revision:34,sentence:p.pre+p.target+p.post,incorrect:p.pre+p.wrong+p.post}
+}
+// A fragment must cover the assessed span. Include an anchor for deletions.
+function span335(q){
+  const words=tokens335(q.sentence),a=tokens335(q.target),b=tokens335(q.wrong)
+  let start=tokens335(q.pre).length,end=start+a.length
+  if(['fix','rewrite'].includes(q.type)){
+    let l=0,r=0
+    while(l<Math.min(a.length,b.length)&&a[l]===b[l])l++
+    while(r<Math.min(a.length,b.length)-l&&a.at(-1-r)===b.at(-1-r))r++
+    if(l+r<a.length){start+=l;end-=r}
+    else if(q.transform){start=Math.max(0,l-1);end=Math.min(words.length,l+1)}
+  }
+  if(q.transform&&q.revision===34&&end-start===words.length){
+    const focus={22:'is being repaired',39:'it was',42:'so do',46:'who is she',47:'which shirt do you',49:'where the bathroom is',53:'asked tom to open',63:'myself',64:"the children's",69:'the book',80:'every house has',83:'how many books',85:'happy children',89:"isn't as warm as",98:'when i finish'}
+    const part=focus[q.unit]
+    if(part){
+      const size=tokens335(part).length
+      const pos=words.findIndex((_,i)=>words.slice(i,i+size).join(' ')===part)
+      if(pos>=0){start=pos;end=pos+size}
+    }
+  }
+  if(q.type==='order'&&end-start===1){
+    if(end<words.length)end++
+    else if(start)start--
+  }
+  return {words,start,end}
+}
+function hint335(q){
+  const {words,start,end}=span335(q)
+  if(end-start>=words.length)return ''
+  return '<details class="word-help34"><summary>Короткий ответ</summary><p class="note">Введи только часть на месте пропуска.</p><p>'+esc([...words.slice(0,start),'___',...words.slice(end)].join(' '))+'</p></details>'
 }
 function shortCorrection(q,given){
-  const value=normalizeAnswer(given);
-  if(!value||value===normalizeAnswer(q.wrong))return false;
-  const valid=s=>q.revision===34?matches34(s,q.sentence,q.alts,q):matchesAnswer(s,q.sentence,q.alts);
-  if(valid(q.pre+given+q.post))return true;
-  // Compare only the changed span, restoring shared context before grading.
-  const a=normalizeAnswer(q.target).split(' '), b=normalizeAnswer(q.wrong).split(' ');
-  let l=0,r=0;
-  while(l<a.length&&a[l]===b[l])l++;
-  while(r<Math.min(a.length,b.length)-l&&a[a.length-1-r]===b[b.length-1-r])r++;
-  if(!l&&!r||l+r===a.length)return false;
-  return valid(q.pre+[...a.slice(0,l),given,...a.slice(a.length-r)].join(' ')+q.post);
+  const g=normalizeAnswer(given)
+  if(!g||g===normalizeAnswer(q.incorrect)||g===normalizeAnswer(q.wrong))return false
+  const {words,start,end}=span335(q)
+  const n=tokens335(g).length
+  if(!n||end<=start)return false
+  for(let size=Math.max(end-start,n-2);size<=Math.min(words.length,n+3);size++){
+    for(let i=Math.max(0,end-size);i<=Math.min(start,words.length-size);i++){
+      const expected=words.slice(i,i+size).join(' ')
+      if(g===expected)return true
+      if((size===n||/['’]|\bcannot\b/.test(g+expected))&&matches34(g,expected,[],q))return true
+    }
+  }
+  return false
+}
+function accepts335(q,given){
+  if(!normalizeAnswer(given))return false
+  if(q.type==='choice')return given===q.sentence
+  if(matches34(given,q.sentence,q.alts||[],q))return true
+  const s=normalizeAnswer(q.sentence)
+  if(/\b(?:a|the) [a-z]+ nearby$/.test(s)){
+    const alt=s.replace(/(\w+) nearby$/,'nearby $1')
+    if(normalizeAnswer(given)===alt||q.type==='order'&&alt.endsWith(' '+normalizeAnswer(given))&&tokens335(given).length>=3)return true
+  }
+  return shortCorrection(q,given)
+}
+// Minimum edits, retaining the positions of both moved and replaced words.
+function changes335(a,b){
+  const d=Array.from({length:a.length+1},()=>Array(b.length+1))
+  for(let i=a.length;i>=0;i--)for(let j=b.length;j>=0;j--)
+    d[i][j]=i===a.length?b.length-j:j===b.length?a.length-i:a[i]===b[j]?d[i+1][j+1]:1+Math.min(d[i+1][j+1],d[i+1][j],d[i][j+1])
+  let i=0,j=0,edits=[]
+  while(i<a.length||j<b.length){
+    if(i<a.length&&j<b.length&&a[i]===b[j]){i++;j++;continue}
+    const at=i,cost=d[i][j]-1
+    if(i<a.length&&j<b.length&&a[i]===b[j+1]&&b[j]===a[i+1]&&d[i+2][j+2]+2===d[i][j]){
+      edits.push({at,to:a.slice(i,i+2).join(' '),from:b.slice(j,j+2).join(' '),swap:true});i+=2;j+=2
+    }else if(i<a.length&&j<b.length&&d[i+1][j+1]===cost)edits.push({at,to:a[i++],from:b[j++]})
+    else if(i<a.length&&d[i+1][j]===cost)edits.push({at,to:a[i++]})
+    else edits.push({at,from:b[j++]})
+  }
+  return edits
+}
+function reason335(e,a){
+  const {at:i,from:f,to:t}=e,prev=a[i-1],next=a[i+1]
+  if(e.swap){
+    if(t.endsWith(' left'))return 'Здесь left означает «оставшиеся» и ставится после существительного. Пиши «'+t+'».'
+    return 'Поменяй слова местами. Правильный порядок — «'+t+'».'
+  }
+  if(!f)return 'Добавь «'+t+'»'+(prev?' после «'+prev+'»':next?' перед «'+next+'»':'')+'.'
+  if(!t)return 'В образце нет слова «'+f+'»'+(prev?' после «'+prev+'»':'')+'.'
+  if(t==='many'&&f==='much')return 'Здесь нужно '+(prev==='how'?'how ':'')+'many. '+(next?'«'+next+'» — ':'Это ')+'исчисляемое существительное во множественном числе. Much используют с неисчисляемыми.'
+  if(t==='much'&&f==='many')return 'Здесь речь о количестве, которое не считают поштучно. Используй much с неисчисляемым существительным.'
+  if(['a','an'].includes(t)&&['a','an'].includes(f)&&next)return 'Перед «'+next+'» нужен артикль '+t+', потому что первый звук '+(t==='an'?'гласный':'согласный')+'.'
+  if(['is','are','was','were'].includes(t)&&(prev==='there'||next==='there')&&['is','are','was','were','am'].includes(f)){
+    const plural=['are','were'].includes(t)
+    const noun=prev==='there'?a.slice(i+1).find(w=>!['some','any','a','an','two','three','no','not','many','four'].includes(w)):a[i-2]==='many'?prev:null
+    return 'В конструкции с there '+(noun?'«'+noun+'» ':'')+(plural?'требует формы множественного числа':'требует формы единственного числа')+' — '+t+'.'
+  }
+  if(['i','you','he','she','it','we','they'].includes(prev)&&['am','is','are','has','have','do','does','was','were'].includes(t))
+    return 'С местоимением «'+prev+'» здесь нужна форма «'+t+'». Получается «'+prev+' '+t+'».'
+  if(['did','does','can','must','should','will'].includes(prev)&&[t+'s',t+'ed',t+'es',t+'ing'].includes(f))
+    return 'После '+prev+' глагол стоит в начальной форме — «'+t+'».'
+  if(['in','on','at','to','for','from','of','by','with','about'].includes(t)&&next)
+    return 'В этом выражении нужен предлог '+t+'. Запомни сочетание «'+a.slice(Math.max(0,i-1),i+3).join(' ')+'».'
+  return 'Вместо «'+f+'» в образце стоит «'+t+'»'+(prev||next?' в сочетании «'+a.slice(Math.max(0,i-1),i+2).join(' ')+'»':'')+'.'
+}
+function feedback335(q,given){
+  if(!normalizeAnswer(given))return {why:'Пропуск не заполнен.',correction:targetedCorrection(q)}
+  const {words:a,start,end}=span335(q)
+  let b=tokens335(given)
+  // Rebuild context omitted in short attempts before identifying mistakes.
+  if(b.length<a.length&&q.type!=='choice'){
+    let l=0,r=0
+    for(let n=Math.min(start,b.length-1);n>0;n--)if(b.slice(0,n).join(' ')===a.slice(start-n,start).join(' ')){l=n;break}
+    for(let n=Math.min(a.length-end,b.length-l-1);n>0;n--)if(b.slice(-n).join(' ')===a.slice(end,end+n).join(' ')){r=n;break}
+    if(b.length-l-r<=end-start||l+r>0&&b.length-l-r<=end-start+1)
+      b=[...a.slice(0,start-l),...b,...a.slice(end+r)]
+  }
+  const edits=changes335(a,b),marked=new Set(),notes=[]
+  for(const e of edits){
+    if(e.to)marked.add(e.at)
+    if(e.swap)marked.add(e.at+1)
+    if(!e.from){
+      const other=edits.find(x=>!x.to&&x.from===e.to&&!x.used)
+      if(other){
+        other.used=true
+        notes.push('Переставь «'+e.to+'» '+(a[e.at+1]?'перед «'+a[e.at+1]+'»':'в конец фразы')+'.')
+      }
+    }
+  }
+  for(const e of edits){
+    if(e.used||(!e.from&&edits.some(x=>x.used&&x.from===e.to)))continue
+    notes.push(reason335(e,a))
+  }
+  const raw=q.sentence.split(/(\s+)/)
+  let k=0
+  const correction=raw.map(w=>{
+    const n=tokens335(w).length,hit=Array.from({length:n},(_,i)=>marked.has(k+i)).some(Boolean)
+    k+=n
+    return hit?'<u>'+esc(w)+'</u>':esc(w)
+  }).join('')
+  const exact=normalizeAnswer(given)===normalizeAnswer(q.incorrect)||normalizeAnswer(given)===normalizeAnswer(q.wrong)
+  const why=exact&&q.why&&!q.why.startsWith('В этом контексте')&&q.type!=='order'?q.why:
+    [...new Set(notes)].slice(0,3).join(' ')||'Сравни свой вариант с образцом.'
+  return {correction,why}
+}
+function review335(q,answer){
+  if(!answer)return 'Нет ответа.'
+  if(q.parts){
+    const vals=answer.split(/\s*\/\s*|\s*·\s*/)
+    return q.parts.map((p,j)=>{
+      const part=gap335(p,q.unit),v=vals[j]||''
+      return accepts335(part,v)?'':String.fromCharCode(65+j)+'. '+feedback335(part,v).why
+    }).filter(Boolean).join(' ')||'Оба ответа подходят.'
+  }
+  if(q.type==='multi')return q.why
+  return accepts335(q,answer)?'Этот вариант засчитывается. Результат прошлой попытки сохранён.':feedback335(q,answer).why
 }
 function evaluateQuestion(q,i,prefix){
   const key=prefix+i;
   if(q.type==='multi'){
     const vals=q.targets.map((_,j)=>$(key+'-'+j).value.trim());
     if(vals.every(x=>!x)||(!q.revision&&vals.some(x=>!x)))return {answered:false,ok:false};
-    const checks=q.targets.map((target,j)=>q.revision===34?(matches34(vals[j],target,[],q)||matches34(q.parts[j].pre+vals[j]+q.parts[j].post,q.parts[j].pre+target+q.parts[j].post,[],q)):matchesAnswer(vals[j],target));
+    const checks=q.targets.map((target,j)=>q.revision===34?accepts335(gap335(q.parts[j],q.unit),vals[j]):matchesAnswer(vals[j],target));
     if(q.revision===34){
-      const correction=q.parts.map((p,j)=>'<div><b>'+String.fromCharCode(65+j)+'. '+(checks[j]?'Правильно':vals[j]?'Неправильно':'Пропуск не заполнен')+'</b><br>'+esc(p.pre)+(checks[j]?esc(p.target):'<u>'+esc(p.target)+'</u>')+esc(p.post)+'</div>').join('');
-      return {answered:vals.every(Boolean),partial:vals.some(Boolean)&&!vals.every(Boolean),ok:checks.every(Boolean),correction,why:q.parts.filter((_,j)=>!checks[j]).map((p)=>p.why).join(' ')};
+      const details=q.parts.map((p,j)=>checks[j]?null:feedback335(gap335(p,q.unit),vals[j]));
+      const correction=q.parts.map((p,j)=>'<div><b>'+String.fromCharCode(65+j)+'. '+(checks[j]?'Правильно':vals[j]?'Неправильно':'Пропуск не заполнен')+'</b><br>'+(checks[j]?esc(p.pre+p.target+p.post):details[j].correction)+'</div>').join('');
+      return {answered:vals.every(Boolean),partial:vals.some(Boolean)&&!vals.every(Boolean),ok:checks.every(Boolean),correction,why:details.map((d,j)=>d?String.fromCharCode(65+j)+'. '+d.why:'').filter(Boolean).join(' ')};
     }
     return {answered:true,ok:checks.every(Boolean),correction:q.segments.map((s,j)=>esc(s)+(j<q.targets.length?(checks[j]?esc(q.targets[j]):'<u>'+esc(q.targets[j])+'</u>'):'')).join('')};
   }
@@ -194,9 +325,8 @@ function evaluateQuestion(q,i,prefix){
     given=radio?q.options[+radio.value]:'';
   }else given=$(key).value.trim();
   if(!given)return {answered:false,ok:false};
-  const match=(v,e,a)=>q.revision===34?matches34(v,e,a,q):matchesAnswer(v,e,a);
-  const ok=q.type==='choice'?given===q.sentence:(match(given,q.sentence,q.alts)||(['fix','rewrite'].includes(q.type)&&!q.transform&&shortCorrection(q,given))||(q.type==='fill'&&match(q.pre+given+q.post,q.sentence,q.alts)));
-  return {answered:true,ok,correction:q.type==='fill'||q.type==='choice'?targetedCorrection(q):sentenceCorrection(q.sentence,given,q)};
+  const ok=accepts335(q,given);
+  return {answered:true,ok,...(ok?{}:feedback335(q,given))};
 }
 function evaluateSet(session,prefix,summaryId){
   let right=0,answered=0;session.scores={};

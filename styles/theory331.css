@@ -16,10 +16,7 @@
 #unitTheory .theory331-table tbody tr:nth-child(even) {background:var(--soft)}
 #unitTheory .theory331-sub {display:block;color:var(--muted);margin-top:4px}
 #unitTheory .theory331-tip {background:var(--green2);border-left:3px solid var(--green);padding:12px 14px;border-radius:8px;margin:0}
-#unitTheory.theory331 .example,#unitExamples .theory331-detail .example {background:var(--soft);border-left-color:var(--green);overflow-wrap:anywhere}
-#unitTheory .theory331-detail,#unitExamples .theory331-detail {padding:10px 0;border-bottom:1px solid var(--line);margin:0}
-#unitTheory .theory331-detail summary,#unitExamples .theory331-detail summary {cursor:pointer;font:inherit;font-weight:600;color:var(--green);min-height:44px;padding:10px 0}
-#unitTheory .theory331-detail .theory-block {border-bottom:0;padding:10px 0}
+#unitTheory.theory331 .example {background:var(--soft);border-left-color:var(--green);overflow-wrap:anywhere}
 #unitTheory .theory331-formula {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #unitTheory .theory331-formula span {background:var(--green2);padding:8px 12px;border-radius:8px;font-weight:650;color:var(--green)}
 #unitTheory .theory331-formula .theory331-plus {background:none;padding:0;color:var(--muted)}
@@ -43,7 +40,7 @@
 #unitTheory .theory331-feedback {margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 #unitTheory .theory331-feedback.is-right>b {color:var(--green)}
 #unitTheory .theory331-feedback.is-wrong>b {color:var(--red)}
-#unitTheory .theory331-answer:focus-visible,#unitTheory .theory331-table:focus-visible,#unitTheory summary:focus-visible,#unitExamples summary:focus-visible {outline:2px solid var(--green);outline-offset:3px}
+#unitTheory .theory331-answer:focus-visible,#unitTheory .theory331-table:focus-visible {outline:2px solid var(--green);outline-offset:3px}
 /* Compact content columns, including iPad split view and the Lex panel.
    Keep the same 14px table text; allow horizontal scroll instead of shrinking. */
 @container(max-width:440px) {

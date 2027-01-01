@@ -79,7 +79,7 @@ function openUnit(n){
   }
   theory+='<div class="theory-block"><h3>Типичные ошибки</h3>'+theoryMistakes(u).map(([bad,good,why])=>'<div class="mistake"><p><span class="error-text">'+esc(bad)+'</span></p><p><b>'+esc(good)+'</b></p><p class="note">'+esc(why)+'</p></div>').join('')+'</div>';
   const example=revised.examples[0];
-  if(example)theory+='<div class="theory-block"><h3>Проверь себя</h3><p>'+esc(example.ru)+'</p><p>'+esc(example.pre)+'<b>___</b>'+esc(example.post)+'</p><details class="word-help34"><summary>Посмотреть ответ и объяснение</summary><p><b>'+esc(sentenceFor(example))+'</b></p><p class="note">'+esc(revised.focus)+'</p></details></div>';
+  if(example)theory+='<div class="theory-block"><h3>Проверь себя</h3><p>'+esc(example.ru)+'</p><p>'+esc(example.pre)+'<b>___</b>'+esc(example.post)+'</p><p><b>'+esc(sentenceFor(example))+'</b></p><p class="note">'+esc(revised.focus)+'</p></div>';
   $('unitTheory').innerHTML=(n===103?timeGuide:'')+theory;
   const fresh=revised.examples.slice(1).map(x=>[sentenceFor(x),x.ru]);
   const examples=[...new Map([...fresh,...theoryExamples(u)].map(x=>[x[0],x])).values()];

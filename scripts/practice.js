@@ -156,7 +156,7 @@
  function supplied(q,i){
   const inputs=fields(i)
   if(q.type==='choice')return q.options[inputs.findIndex(x=>x.checked)]||''
-  if(q.type==='multi')return q.segments.map((s,j)=>s+(inputs[j]?.value||'')).join('')
+  if(q.type==='multi')return inputs.map(x=>x.value).join(' / ')
   const v=inputs[0].value.trim()
   return v
  }
@@ -216,9 +216,9 @@
  }
  function review(q,r,num){
   const prompt={rewrite:q.transform?q.incorrect+' · '+q.instruction:q.incorrect,fix:q.incorrect,translate:q.ru,choice:q.options?.join(' / '),order:r.words?.join(' / ')||'Порядок слов не сохранён',fill:q.pre+'___'+q.post,multi:q.revision===34?q.parts.map((p,i)=>String.fromCharCode(65+i)+'. '+p.pre+'___'+p.post).join(' · '):q.segments?.join('___')}[q.type]
-  const accepted=r.state===0&&q.type==='fix'&&shortCorrection(q,r.answer)
+  const accepted=r.state===0&&q.type!=='multi'&&accepts335(q,r.answer)
   const cell=(label,v)=>'<div><small>'+label+'</small>'+v+'</div>'
-  return '<article class="reviewItem"><b><span>№ '+num+'</span>'+esc(exerciseTypes[q.type])+'</b><div class="compare261">'+cell('Задание',esc(prompt))+cell('Твой ответ',r.state===-1?(r.answer?esc(r.answer)+' (не все поля)':'Пропущено'):accepted?'<ins>'+esc(r.answer)+'</ins>':'<del>'+esc(r.answer)+'</del>')+cell('Правильный ответ','<ins>'+esc(q.sentence)+'</ins>')+'</div><small>'+(accepted?'Теперь такой короткий ответ засчитывается. Результат прошлой попытки сохранён. ': '')+esc(q.why)+'</small></article>'
+  return '<article class="reviewItem"><b><span>№ '+num+'</span>'+esc(exerciseTypes[q.type])+'</b><div class="compare261">'+cell('Задание',esc(prompt))+cell('Твой ответ',r.state===-1?(r.answer?esc(r.answer)+' (не все поля)':'Пропущено'):accepted?'<ins>'+esc(r.answer)+'</ins>':'<del>'+esc(r.answer)+'</del>')+cell('Правильный ответ','<ins>'+esc(q.sentence)+'</ins>')+'</div><small>'+esc(review335(q,r.answer))+'</small></article>'
  }
  function report(h,play){
   lastReport=h;tab('report')

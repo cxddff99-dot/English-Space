@@ -98,7 +98,7 @@ function render(root){
   out+=metric([['Ошибки',q.total-q.right,'из '+q.total+' ответов'],['Точность',percent(q.right,q.total),''],['Разобрано ошибок',mistakes.length,'С историей попыток'],['Сложная тема',topics.length?'Unit '+weak:'—','']])
   out+=pair(list('Точность по типу задания',types.map(([t,a])=>row(exerciseTypes[t],a.filter(r=>r.state===1).length+' / '+a.length+'　'+ratio(a)))),list('Ошибки по темам',topics.map(k=>row(name(k),by(k,mistakes).length,'filter:'+k)))+(focus?btn('Все ошибки','filter:0'):''))
   const r=filtered[ix],task=r&&question31(r.n,r.id)
-  if(task)out+=tip('<b>'+name(r.n)+'</b><p><del>'+esc(r.answer)+'</del> → <ins>'+esc(task.sentence)+'</ins></p><p>'+esc(task.why)+'</p>'+btn('‹','less')+' '+(ix+1)+' из '+filtered.length+' '+btn('›','more')+'　'+btn('Разобрать с Лексом','chat:'+r.n),btn('Отработать ошибки','retry','primary'))
+  if(task)out+=tip('<b>'+name(r.n)+'</b><p><del>'+esc(r.answer)+'</del> → <ins>'+esc(task.sentence)+'</ins></p><p>'+esc(review335(task,r.answer))+'</p>'+btn('‹','less')+' '+(ix+1)+' из '+filtered.length+' '+btn('›','more')+'　'+btn('Разобрать с Лексом','chat:'+r.n),btn('Отработать ошибки','retry','primary'))
   if(mistakes.length<q.total-q.right)out+='<small>У части ранних ответов сохранён только итог.</small>'
  }else{
   const jan=new Date(year,0,1,12),ds=Array.from({length:366},(_,i)=>date(jan,i)).filter(d=>d.getFullYear()===year),pad=(jan.getDay()+6)%7
